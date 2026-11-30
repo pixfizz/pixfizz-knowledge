@@ -931,7 +931,7 @@ Export custom field definitions from CMS admin for each object type:
    __custom_field_definitions_[object_type].yml
    ```
 
-4. Import via CMS admin: Settings > Custom Fields > Import
+4. Import at Settings > Custom Fields > Import, `https://admin.pixfizz.com/site/<site>/admin/custom_field_schemas` (not `admin/custom_field_definitions`). *Confirmed by Pixfizz, 2026-11-30.*
 
 ---
 
@@ -1171,3 +1171,4 @@ hides it. Test on one collection before promising it to a client.
 - 2026-11-09: Fields Seen Live: collection `unpublished` hides only the Shop All tile. Key Notes: collection `features` and description run HTML on a `pdp_layout` product page; boolean save differs on a Collection admin form (stores `false`, pending confirmation). Collection: `collection_pdp_filters` row (five fields, Liquid, drives product page rows without `pdp_layout`), `options` falls back from product to collection (not verified by source), new `url_path` row (breadcrumb href). Service Posts: index cards need `service_thumbnail`.
 - 2026-11-21: Key Notes: product booleans as the string `"false"`, checkout example (`shipping_unavailable` blocks delivery) and the fix by importing the definitions, no re-save; Product Attributes is the Product object. Product: CORRECTED `do_not_save` (project still created and added to the cart, only kept out of saved projects; product-level only); `shipping_unavailable` string caveat. Collection: `help_video` is the entry-card slot on `pdp_layout` size pages; `hide_pricing` does not reach static product cards.
 - 2026-11-27: Key Notes: type change narrowed (delete and recreate is the safe route; an in-place change worked on an empty field and on a field with values (kept), pending confirmation for every type pair); a `snippet` user field is not in the admin user form; custom type codes take underscores, not dashes.
+- 2026-11-30: Definition archives: import screen given as the confirmed `custom_field_schemas` URL.

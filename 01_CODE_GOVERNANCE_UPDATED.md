@@ -282,8 +282,8 @@ boolean produces a render-time failure on every page. See
 
 ## Custom Type Instance Archive Packaging Rule
 
-A different format on a different import path (Website → Custom Types →
-*type* → Import). Confirmed against a real export and a real re-import.
+A different format on a different import path (Custom Types index,
+`https://admin.pixfizz.com/site/<site>/admin/custom_types` → *type* → Import). Confirmed against a real export and a real re-import.
 
 ```
 ./assets/  ./fonts/  ./glb_files/  ./images/  ./pdfs/     (all empty)
@@ -778,3 +778,4 @@ second; the alternative is trusting that nobody renamed anything.
 - 2026-10-17: Scoping Rule for `{% dynamic %}`: do not rely on a dynamic block reading snippet parameters or earlier variables (observed live 2026-10-14; a nested snippet call was a second cause, so the dynamic-only cause is not verified). Whether variables set inside are visible after it stays pending.
 - 2026-10-22: Liquid String Quoting Rule: the typographic apostrophe as an alternative to rephrasing. Custom Type Instance Archive: `page_content` also renders `assign`, `split`, `for` and `asset_url` with size and format on a variable, with the parent asset fallback.
 - 2026-11-09: The Collections Export Format: identical collection ids mean shared records under Products inheritance (partly resolves the ids question); the import keeps `custom:` values that have a definition on the target (no token needed); a hand-written collections YAML returned 500, with the form fallback. New section: Parent CSS Must Scope Platform Components (scope every `px-*` selector, no unscoped `!important`, list every context, regression set, one child first).
+- 2026-11-30: Custom Type Instance Archive: import path given as the confirmed Custom Types index URL.

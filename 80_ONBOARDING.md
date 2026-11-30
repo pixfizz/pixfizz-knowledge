@@ -727,6 +727,7 @@ build that consumes it behaves as though the customer never filled it in.
 So on any new site, in this order:
 
 1. Import or create the **custom field definitions**, on each object that needs them.
+   Site-wide import: `https://admin.pixfizz.com/site/<site>/admin/custom_field_schemas`.
 2. **Only then** create or edit the records that carry values in those fields.
 
 Two things that make this worse than it sounds:
@@ -750,10 +751,12 @@ Installing a custom design tool on a new site is **two steps**, and **getting th
 wrong produces no error** — the tool simply never appears, which sends people to the tool's
 own code rather than to the site's configuration.
 
-1. Import the **template-option custom field schema**, which creates `custom_script` on the
+1. Import the **template-option custom field schema**
+   (`https://admin.pixfizz.com/site/<site>/admin/custom_field_schemas`), which creates `custom_script` on the
    child site. Definitions do not inherit from the parent, so this is the step most often
    missed and the most likely cause of a tool that never renders.
-2. Import the **template export**, which carries the tool's options, its variants and the
+2. Import the **template export** (Import Template on
+   `https://admin.pixfizz.com/site/<site>/admin/print_theme/index`), which carries the tool's options, its variants and the
    mount block.
 
 Then set prices and verify on the live URL. There is no third step: since 11 September 2026 a
@@ -853,3 +856,4 @@ After any domain change, repoint payment-provider webhooks that carry the old do
 - 2026-11-13: New section New Shopper Children: shared catalog data with the old site, custom_script definition missing prints mounts as text, admin slug can differ, clear To on customer emails, test the FTP login, missing languages and currencies.
 - 2026-11-21: Email Notification Templates: check DMARC and SendGrid DKIM before using a client domain as From. Kiosk Storefront Prerequisites: `kiosk-remove-captcha` can hide the robot check while the server still validates it, test one real walk-in order.
 - 2026-11-27: Post-Import Checks: a custom CMS site re-pointed to Shopper 24 inherits `no-index` TRUE at once; the Pixfizz connector needs the site re-verified after the switch. Phase 3: unverified email domain warning badge and where the sending domain's CNAME records are listed. Pre-launch checklist: every live domain on the reCAPTCHA key.
+- 2026-11-30: Definitions before values and Custom design tool install order: confirmed import screen URLs.

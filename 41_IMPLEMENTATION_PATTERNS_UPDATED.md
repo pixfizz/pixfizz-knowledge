@@ -1202,6 +1202,26 @@ On a site with the currency switcher, any text node holding a price ("$12.00") i
 
 ---
 
+# Checklist snippets on the photo prints page: what is in scope
+
+Platform-level scope rule, seen on the Shopper parent's `product/photo-prints`. *Verified by
+query on a customer site, 2026-11-28.*
+
+- `product/photo-prints` reads `admin/checklist/prints-autoselect` with
+  `{% capture %}{% snippet %}`, then `strip | downcase`. Only the exact value `false` turns
+  autoselect off; anything else, stray text from an override included, turns it on.
+- Inside that nested checklist snippet, `collection` and `collection.id` are **not**
+  available: a gate on either always falls to the `else` branch. `request.params.collection`
+  **is** available.
+- On the prints page the outer snippet's `collection.name` can return the display name, not
+  the handle. Gate per-collection behavior on `request.params.collection` (the URL handle).
+- **Per-collection autoselect without touching the parent**, in the child's override of
+  `admin/checklist/prints-autoselect` (one line, no other output):
+
+```liquid
+{%- if request.params.collection == '<handle>' and <not kiosk> -%}true{%- else -%}false{%- endif -%}
+```
+
 ## Changelog
 
 - 2026-03-12: Added `style onload` Re-injection Pattern section. Updated Dynamic UI Trigger Pattern.
@@ -1226,3 +1246,4 @@ On a site with the currency switcher, any text node holding a price ("$12.00") i
 - 2026-10-29: Added hit tests on a canvas with `object-fit: contain` (use the drawn rectangle, not the element box).
 - 2026-11-09: Canvas and Form Patterns: a WebGL canvas needs an explicit CSS size (measure the canvas, ResizeObserver). PhotoPrintsComponent hooks: health check (`loaded`, `state.theme_store`) and why a non-cut-print template empties the flow, `sessionStorage` state key, sub-collection grouping, per-size options only on Cropping & Options.
 - 2026-11-27: Canvas export: `asset_url` resolves to the CDN (CORS headers, test on a second origin). Added large tool pages as a JS asset with a small snippet, and the currency switcher wrapping prices after insertion.
+- 2026-11-30: New "Checklist snippets on the photo prints page": `collection` not in scope in the nested checklist snippet, gate on `request.params.collection`; per-collection autoselect override.

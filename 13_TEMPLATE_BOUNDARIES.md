@@ -89,7 +89,7 @@ Like custom fields, a **Custom Type** (its definition and its instances) belongs
 Moving a type between sites (platform-level, admin routes, *verified by query, 2026-10-04*):
 
 - **Export:** `GET /site/<slug>/admin/custom_types/export_all?custom_type_ids[]=<id>` returns a `.tar.gz` holding `__custom_types.yml`.
-- **Import:** `POST /site/<slug>/admin/custom_types/import`, multipart field `exported_file`. No CSRF token is needed with an admin session. A Pages type was imported from shopper24 onto a child this way.
+- **Import:** `POST /site/<slug>/admin/custom_types/import`, multipart field `exported_file`. No CSRF token is needed with an admin session. A Pages type was imported from shopper24 onto a child this way. The import URL is a form target, not a page: opened as a link, `custom_types/import` answers 404. By hand, import on the Custom Types index, `https://admin.pixfizz.com/site/<site>/admin/custom_types` (`18_ADMIN_NAVIGATION.md` § Admin import screens). *Confirmed by Pixfizz, 2026-11-30.*
 
 Importing a type onto a child changes that child's data model: treat it as a deliberate change that needs the site owner's sign-off, and never import in the other direction, from a child onto the parent.
 
@@ -128,3 +128,4 @@ On a child site, **Website → Snippets lists only the snippets that site has ov
 - 2026-10-06: Added Custom Types Are Per Site (export and import routes, never child to parent) and Email Notification Templates Are Per Site.
 - 2026-10-22: A Child Site's Snippet List Shows Only Its Overrides: `snippets/edit_by_name` redirects only when the child has its own copy.
 - 2026-11-09: Custom Types Are Per Site: Products inheritance shares records but brings no CMS content; re-pointing the Design parent needs the global super admin form. New section: Moving a Shopper Child Onto Another Admin (the CMS tar carries snippets and assets only; copy custom type definitions, instances, redirects and holiday calendars; check the old admin's default fulfillment and the products parent's shipping services).
+- 2026-11-30: Custom Types: `custom_types/import` is a form target (404 as a page); import by hand on the Custom Types index.

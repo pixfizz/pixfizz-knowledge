@@ -2682,6 +2682,36 @@ If a site is using a **custom eCommerce integration** (external storefront, not 
 ### "Live Finish on shared templates, rollback, test without saving"
 → **27_LIVE_FINISH_AND_3D_PREVIEWS.md** § 7. Installing on a site
 
+### "which admin URL do I import custom fields, custom types, a CMS backup or a template on?"
+→ **18_ADMIN_NAVIGATION.md** § Admin import screens (confirmed)
+
+### "custom_types/import 404, custom_field_definitions import, cms_snippets backup"
+→ **18_ADMIN_NAVIGATION.md** § Admin import screens (confirmed)
+
+### "variant type name on the product page, tool step label from admin, px-title hidden variant"
+→ **22_OPTION_VARIANT_RENDERING.md** § 6.3
+
+### "photo lost on size switch, lf_mount design-now URL write, preview mount vs tool mount"
+→ **22_OPTION_VARIANT_RENDERING.md** § 6.2
+
+### "AI feature off by default in a parent tool, ai status off:mount off:site, px-ai.js load"
+→ **26_CUSTOM_DESIGN_TOOLS.md** § AI image tools in a studio
+
+### "UV print on leatherette or bamboo, colored substrate ink, text on a path edit from cart"
+→ **26_CUSTOM_DESIGN_TOOLS.md** § Colored substrates and text on a path
+
+### "prints-autoselect per collection, collection empty in checklist snippet, request.params.collection"
+→ **41_IMPLEMENTATION_PATTERNS_UPDATED.md** § Checklist snippets on the photo prints page
+
+### "phone editor cart icon no label, Done button in mobile design tool header"
+→ **17_DESIGN_TOOL.md** § Editor Buttons and Per-Site CSS
+
+### "iPhone preparing photos spinner, picker looks frozen, ios-picker-notice"
+→ **40_PLAYBOOK_UPDATED.md** § iOS: Nothing Happens After Picking Many Photos
+
+### "move an existing product onto a provider template, print_product_id PUT"
+→ **61_PIXFIZZ_API.md** § 13g Create
+
 ---
 
 ## Changelog
@@ -2727,3 +2757,4 @@ If a site is using a **custom eCommerce integration** (external storefront, not 
 - 2026-11-25: Added the AI assistant setup route (`75_AI_ASSISTANT_SETUP.md`).
 - 2026-11-25: Added the route for AI tools outside the design tool (crop window, photo prints, auto-run) and for the AI image tool endpoint.
 - 2026-11-27: Added 119 routes for the 2026-11-27 sync (working notes 21 to 27 Nov, Phase 1 scan, captcha, Kiosk 1.0.7).
+- 2026-11-30: Added 10 routes for the 2026-11-30 sync (admin import screens, variant labels, preview mounts, AI switch, substrates, prints autoselect, phone cart button, iOS picker, provider template switch).

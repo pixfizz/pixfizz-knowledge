@@ -366,6 +366,8 @@ This applies to **all** Bootstrap 4.6 utility classes. When debugging a CSS over
 - `px-upload-dialog` shows a notice before the iOS picker opens. Its text and button are set by `ios-picker-notice-title`, `ios-picker-notice-text`, `ios-picker-notice-button-text` and `ios-picker-notice-button-class` (see `26_CUSTOM_DESIGN_TOOLS.md`). Translations live in the editor namespace.
 - Once iOS hands over the files, the dialog shows "Uploading n of m".
 - Studios built on the shared photo pick show local previews at once.
+- Nothing the page draws during the wait is visible: the picker sheet stays on top until the files are ready. `px-upload-dialog` also leaves the notice screen (`ios-picker-notice`) for `sources` the moment Choose photos is tapped, so anything placed inside the notice is gone before the picker opens. The notice shows once per page load, only when `show_ios_picker_notice` is on, `multiple` is set and the device is iOS. *Confirmed by Pixfizz (tested on an iPhone), 2026-11-30.*
+- **Do not build or promise a "Preparing your photos" spinner on iPhone.** The only lever is the text shown before the picker opens: tell the customer the picker may look frozen and closes by itself.
 
 **Advice for labs:** set the notice text in the store's language, suggest smaller batches, and offer My Galleries or the phone QR upload for very large sets. Local previews and background upload on the photo prints page are not shipped yet; they would shorten the wait after the hand-over, not the picker wait.
 
@@ -1047,3 +1049,4 @@ The render reports "Detected text with unsupported characters on pages: ...". Be
 - 2026-11-20: Guest Checkout: closing self-registration means closing the checkout create-account form too. New section: debug output on the live checkout shows only for debug-tagged accounts.
 - 2026-11-21: Symptom pointer: products vanish when a collection filter is ticked (field empty or undefined).
 - 2026-11-27: REPLACED the iOS HEIC entry with "iOS: Nothing Happens After Picking Many Photos" (picker wait on every iPhone and iPad, upload dialog notice, advice). New: page shows only header and footer from an inline script closed with `<\/script>`; a link crawl logs itself out; empty filter links after unpublishing a product family; registration and guest checkout broken after a domain change (reCAPTCHA domains); "unsupported characters" from hidden emoji or stacked hairline images.
+- 2026-11-30: iOS picker wait: nothing drawn by the page is visible, the notice screen is left on tap, when the notice shows; no spinner on iPhone.

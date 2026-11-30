@@ -292,9 +292,26 @@ A major upgrade shipped 2026-03-30 added:
 
 ## Custom Fields, Schema Order and Bulk Export/Import
 
+### Admin import screens (confirmed)
+
+The admin screen each import is run from. Give only these, or a URL read from the live admin;
+never build an import URL by pattern. *Confirmed by Pixfizz, 2026-11-30.*
+
+| Import | Admin screen |
+|---|---|
+| Custom field definitions (site-wide, all objects or a subset) | `https://admin.pixfizz.com/site/<site>/admin/custom_field_schemas` (Settings → Custom Fields) |
+| Custom types, and the instance import per type | `https://admin.pixfizz.com/site/<site>/admin/custom_types` (Custom Types index) |
+| CMS backup: download and import of the CMS tar | `https://admin.pixfizz.com/site/<site>/admin/pages` (Website screen) |
+| Templates: Import Template | `https://admin.pixfizz.com/site/<site>/admin/print_theme/index` |
+
+Not import screens, never send anyone there to import: `admin/custom_field_definitions` (the
+per-object definition list, used to check field names and by scripts), `admin/custom_types/import`
+(a form target; opened as a page it answers 404) and `admin/cms_snippets` (not the CMS backup
+screen).
+
 ### Settings → Custom Fields — one page for every definition
 
-A dedicated admin page at **Settings → Custom Fields** lists every custom field definition on
+A dedicated admin page at **Settings → Custom Fields** (`https://admin.pixfizz.com/site/<site>/admin/custom_field_schemas`) lists every custom field definition on
 the site, across object types. From it you can **export and import definitions for all
 supported object types, or a chosen subset**, in one pass instead of visiting each object's
 own custom fields screen.
@@ -314,9 +331,9 @@ definitions**. It exports the **type definitions only, not the instances** — c
 moved separately (for example with the `/v1/admin/custom_types/<id>/custom_type_instances`
 endpoint in `61_PIXFIZZ_API.md` § 13c).
 
-Both features were announced, week of 2026-09-21, alongside the
-staging release. Confirm they are present on the site before sending a customer to them. Not
-verified live.
+The index is `https://admin.pixfizz.com/site/<site>/admin/custom_types`; the import of types, and of the
+instances of each type, starts there. Both screens, Settings → Custom Fields and the Custom Types index, are
+confirmed. *Confirmed by Pixfizz, 2026-11-30.*
 
 ### Reordering product custom fields — Edit Schema
 
@@ -698,7 +715,7 @@ Platform-level (Pixfizz admin) unless marked. Post a whole form from the page it
 
 - **Import as Design takes large files.** Design tars of 94 MB and 106 MB imported in 17 and 18 s by posting `exported_file` to `/site/<site>/admin/print_theme/import_print_theme/<template id>`. *Verified by query, 2026-11-25.*
 - **Font upload:** `POST` multipart to `/site/<site>/admin/print_fonts` with `authenticity_token`, `print_font[name]` and `font_file`. The response URL is `print_fonts/<new id>` and the font is listed in `/v1/fonts.json?sitename=<site>` at once. A static TTF cut from a variable font was accepted. *Verified by query, 2026-11-25.*
-- **Full CMS backup with assets:** the Download button on the Website screen (admin pages) with "include assets" ticked; direct link `https://admin.pixfizz.com/site/<site>/admin/pages/backup_cms?assets=true`. *Read from the form, 2026-11-24.*
+- **Full CMS backup with assets:** the Download button on the Website screen (admin pages) with "include assets" ticked; direct link `https://admin.pixfizz.com/site/<site>/admin/pages/backup_cms?assets=true`. *Read from the form, 2026-11-24.* The CMS tar is imported on the same screen, `https://admin.pixfizz.com/site/<site>/admin/pages`. *Confirmed by Pixfizz, 2026-11-30.*
 - **Promo codes are deleted from the list, not the edit page:** `POST /site/<site>/admin/promocodes/destroy_multi` with `_method`, `authenticity_token` and `id[]` per code. *Verified by read-back, 2026-11-23.*
 - **Change a custom field definition's type:** `PATCH /site/<site>/admin/custom_field_definitions/<id>?instance_id=<custom type id>&type=CustomType` with `custom_field_definition[field_type]`. When and whether this is safe: `51_CUSTOM_FIELDS_REFERENCE.md`. *Verified by query: a custom type field with its values kept (2026-11-23) and an empty user field (2026-11-25).*
 - **Site holiday calendars:** `/site/<site>/admin/calendars`; create with Name and Code, then **Import Dates CSV** on the edit page; single dates on `edit_date?calendar_date_id=<n>`. Check the stored dates after a CSV import (`23_XML_CALENDAR_REFERENCE.md` § Site holiday calendars). The connector has no calendar tools: browser only.
@@ -732,3 +749,4 @@ Platform-level (Pixfizz admin) unless marked. Post a whole form from the page it
 - 2026-11-21: Marketing: Gift Vouchers are issued by the Orderline Fulfilled email's `promocode` tag (gates, To field, product setup). Translations: new Translation forms by route (per-object Translate page, English override, add one key, enabled locales). Collections: renaming a collection path. Product Attributes: change a variant export as text. Website Settings: Redirects admin route. Bulk Update Tools: CORRECTED the CSRF meta note, add one option to a design, option value plus substitution by script. Import and publish routes: design import without a token and from a dropped folder, designs from a seed, design export galleries, export modal ids, `print_themes` encoding limits, list never-published templates. More Admin Screens: email Subject 512-byte cap, design name suffix and rename, retyped tar bytes import silently wrong, a browser save is verified only by a fresh load. Import routes: a JSON `__print_product.yml` with media maps fails (symbol keys). Website Settings: admin-saved snippets come back with CRLF line endings.
 - 2026-11-26: Pixfizz Kiosk 1.0.7: external hard drives and PC folders (Photo sources, optional per-folder PIN) in the photo picker; 1.0.6 terminals get it via the update tab.
 - 2026-11-27: Orders: default status email ticks, order history Fulfillment log. Users: category field, blank-password accounts can reset. Taxes screen route. Automatic Discount form fields. Editor translation key format and finding missing keys; collection name and description per language; translation form locale ids. Template option Import button. Template import onto a child that inherits templates. Site-to-site template copy carries px_rates; designs owned by the parent brand. Publish: positions per template, publish by plain fetch, design list shows names not codes, many products into one new collection. Show other sites' collections. Email settings and template routes, email domain CNAMEs and the unverified domain badge. Design name suffix per brand. Shared designs edited on the owning site, layout routes, Backgrounds upload. Asset replace. Large design imports, font upload, full CMS backup link, promo code delete, custom field type change, site holiday calendars, copied product keeps description, tax_exempt, Log in as user password.
+- 2026-11-30: Custom Fields: new "Admin import screens (confirmed)" table (custom_field_schemas, custom_types, pages, print_theme/index) and the three URLs that are not import screens; Custom Types index URL confirmed; CMS tar import on the Website screen.
