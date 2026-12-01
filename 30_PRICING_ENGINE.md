@@ -49,6 +49,8 @@ Pricing formulas are set on the **Product Attribute** in the admin:
 ## Keep formulas basic
 Use established patterns; avoid “optimized” Ruby.
 
+**Enter a fixed price as a plain number.** Since November 2026 (What's New card "Faster store pages", 23 Nov), a price that is a plain number or simple math is worked out by a separate, much faster evaluator; Ruby formulas still go through the Ruby evaluator. The gain shows on collection pages listing many products and on large carts. So when a product, variant or option price is fixed, enter `12.50`, not a Ruby expression that returns 12.50, and keep Ruby for prices that need it (quantity breaks, page-based pricing). What exactly counts as "simple math" is not defined; do not rewrite working formulas to chase it. Platform-level (Pixfizz CMS stores). *From the core developer, 9 Nov 2026 technical call; confirmed for customer guidance by Pixfizz, 1 Dec 2026.*
+
 ## Canonical patterns (examples)
 ### Linear
 `0.85 * cut_print_quantity`
@@ -1034,3 +1036,4 @@ Template-level (Shopper uploader asset) with a product custom field.
 - 2026-11-20: Extra Fees, minimum order: the amount lives in the fee formula (twice), not the checklist snippet; pointer to the light cart pop-up bypass.
 - 2026-11-21: Automatic Discounts, Key rules: acts on the cart total only (line and page prices keep the full price), `auto_discounts` in `/v1/carts/_mine.json` only for applying discounts, formula history on the admin edit page, `regular_pricing` does not cover it, the Sale Prices extension (`px-sale`) and its one-cent rounding difference. Uploader Price Cards: every pricing mode ships in `pricing.js` the same release, with the three-step check including a till test.
 - 2026-11-27: Automatic Discounts, Key rules: `line.price` is the line total; a promo code guard also blocks gift voucher redemptions. Test Orders: gift voucher amount from the face value variant, issued at fulfillment.
+- 2026-12-01: Keep formulas basic: enter fixed prices as plain numbers, which use the faster simple-price evaluator (Faster store pages, 23 Nov).
