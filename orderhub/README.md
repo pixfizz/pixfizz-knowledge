@@ -4,7 +4,7 @@
 
 Mirror of the help articles inside OrderHub (orderhub.pixfizz.com). Updated automatically every night. The source of truth is OrderHub: edit articles there, not here. For the curated overview see `45_ORDERHUB.md`.
 
-73 articles.
+75 articles.
 
 ## Accounts
 
@@ -85,16 +85,18 @@ Mirror of the help articles inside OrderHub (orderhub.pixfizz.com). Updated auto
 
 ## Point of Sale (POS)
 
-- [Adding a Till and Connecting a Device](point-of-sale-pos/adding-a-till-and-connecting-a-device.md) (updated 2026-10-09)
-- [End of Day: Shifts, Floats and Reports](point-of-sale-pos/end-of-day-shifts-floats-and-reports.md) (updated 2026-10-09)
-- [POS Settings Explained](point-of-sale-pos/pos-settings-explained.md) (updated 2026-10-09)
-- [Pending Orders from the Till](point-of-sale-pos/pending-orders-from-the-till.md) (updated 2026-10-09)
-- [Selling Items That Don't Need Production](point-of-sale-pos/selling-items-that-don-t-need-production.md) (updated 2026-10-09)
-- [Setting Up Staff for the Till](point-of-sale-pos/setting-up-staff-for-the-till.md) (updated 2026-10-09)
-- [Signing In and Out at the Till](point-of-sale-pos/signing-in-and-out-at-the-till.md) (updated 2026-10-09)
-- [The Till Screensaver](point-of-sale-pos/the-till-screensaver.md) (updated 2026-10-09)
-- [Turning On Pixfizz POS](point-of-sale-pos/turning-on-pixfizz-pos.md) (updated 2026-10-09)
-- [What Is Pixfizz POS?](point-of-sale-pos/what-is-pixfizz-pos.md) (updated 2026-10-09)
+- [Adding a Till and Connecting a Device](point-of-sale-pos/adding-a-till-and-connecting-a-device.md) (updated 2026-12-02)
+- [End of Day: Shifts, Floats and Reports](point-of-sale-pos/end-of-day-shifts-floats-and-reports.md) (updated 2026-12-02)
+- [Express Check-In](point-of-sale-pos/express-check-in.md) (updated 2026-12-02)
+- [POS Settings Explained](point-of-sale-pos/pos-settings-explained.md) (updated 2026-12-02)
+- [Pending Orders from the Till](point-of-sale-pos/pending-orders-from-the-till.md) (updated 2026-12-02)
+- [Selling Items That Don't Need Production](point-of-sale-pos/selling-items-that-don-t-need-production.md) (updated 2026-12-02)
+- [Setting Up Staff for the Till](point-of-sale-pos/setting-up-staff-for-the-till.md) (updated 2026-12-02)
+- [Signing In and Out at the Till](point-of-sale-pos/signing-in-and-out-at-the-till.md) (updated 2026-12-02)
+- [Text Me When It's Ready](point-of-sale-pos/text-me-when-it-s-ready.md) (updated 2026-12-02)
+- [The Till Screensaver](point-of-sale-pos/the-till-screensaver.md) (updated 2026-12-02)
+- [Turning On Pixfizz POS](point-of-sale-pos/turning-on-pixfizz-pos.md) (updated 2026-12-02)
+- [What Is Pixfizz POS?](point-of-sale-pos/what-is-pixfizz-pos.md) (updated 2026-12-02)
 
 ## Products
 

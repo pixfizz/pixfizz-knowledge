@@ -2,7 +2,7 @@
 title: "Selling Items That Don't Need Production"
 id: "8e326dcf-b6cc-48ba-97ce-f5f0b903e049"
 category: "Point of Sale (POS)"
-updated_at: "2026-10-09T15:54:30.221Z"
+updated_at: "2026-12-02T17:00:59.935Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/8e326dcf-b6cc-48ba-97ce-f5f0b903e049"
 ---
 

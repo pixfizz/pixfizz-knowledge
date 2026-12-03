@@ -2,7 +2,7 @@
 title: "Signing In and Out at the Till"
 id: "589964ea-4cab-4952-b206-5ca49ce139ff"
 category: "Point of Sale (POS)"
-updated_at: "2026-10-09T15:54:30.221Z"
+updated_at: "2026-12-02T17:01:00.004Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/589964ea-4cab-4952-b206-5ca49ce139ff"
 ---
 

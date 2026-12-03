@@ -2,7 +2,7 @@
 title: "What Is Pixfizz POS?"
 id: "9f31bc13-1f0e-498d-8cad-c07d6b336f63"
 category: "Point of Sale (POS)"
-updated_at: "2026-10-09T15:54:30.221Z"
+updated_at: "2026-12-02T17:00:59.981Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/9f31bc13-1f0e-498d-8cad-c07d6b336f63"
 ---
 

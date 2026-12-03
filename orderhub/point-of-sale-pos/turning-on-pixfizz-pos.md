@@ -2,7 +2,7 @@
 title: "Turning On Pixfizz POS"
 id: "53b9b2bf-44b1-4f5d-8d69-d50434967bef"
 category: "Point of Sale (POS)"
-updated_at: "2026-10-09T15:54:30.221Z"
+updated_at: "2026-12-02T17:01:00.023Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/53b9b2bf-44b1-4f5d-8d69-d50434967bef"
 ---
 

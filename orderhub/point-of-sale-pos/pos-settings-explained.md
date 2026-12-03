@@ -2,7 +2,7 @@
 title: "POS Settings Explained"
 id: "e5029c7a-c2cd-47c7-82d0-7f7ed0cfe6c1"
 category: "Point of Sale (POS)"
-updated_at: "2026-10-09T15:54:30.221Z"
+updated_at: "2026-12-02T17:00:59.973Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/e5029c7a-c2cd-47c7-82d0-7f7ed0cfe6c1"
 ---
 

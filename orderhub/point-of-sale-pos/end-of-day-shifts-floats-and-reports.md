@@ -2,7 +2,7 @@
 title: "End of Day: Shifts, Floats and Reports"
 id: "ba3635b8-4652-4116-9dd3-3e9a6db054b5"
 category: "Point of Sale (POS)"
-updated_at: "2026-10-09T15:54:30.221Z"
+updated_at: "2026-12-02T17:01:00.017Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/ba3635b8-4652-4116-9dd3-3e9a6db054b5"
 ---
 

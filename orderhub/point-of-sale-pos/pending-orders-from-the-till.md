@@ -2,7 +2,7 @@
 title: "Pending Orders from the Till"
 id: "eed60a5f-fecb-42bf-8148-adc0255178c0"
 category: "Point of Sale (POS)"
-updated_at: "2026-10-09T15:54:30.221Z"
+updated_at: "2026-12-02T17:00:59.988Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/eed60a5f-fecb-42bf-8148-adc0255178c0"
 ---
 

@@ -2,7 +2,7 @@
 title: "The Till Screensaver"
 id: "738ed3b3-09e1-477c-ba20-f499186df70c"
 category: "Point of Sale (POS)"
-updated_at: "2026-10-09T15:54:30.221Z"
+updated_at: "2026-12-02T17:00:59.996Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/738ed3b3-09e1-477c-ba20-f499186df70c"
 ---
 

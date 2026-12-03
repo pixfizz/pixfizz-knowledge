@@ -2,7 +2,7 @@
 title: "Adding a Till and Connecting a Device"
 id: "66dfab21-78d8-4f18-bc31-96cd52566cb5"
 category: "Point of Sale (POS)"
-updated_at: "2026-10-09T15:54:30.221Z"
+updated_at: "2026-12-02T17:00:59.914Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/66dfab21-78d8-4f18-bc31-96cd52566cb5"
 ---
 

@@ -2,7 +2,7 @@
 title: "Setting Up Staff for the Till"
 id: "8526633a-4c3e-40b8-8c20-114289174729"
 category: "Point of Sale (POS)"
-updated_at: "2026-10-09T15:54:30.221Z"
+updated_at: "2026-12-02T17:00:59.988Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/8526633a-4c3e-40b8-8c20-114289174729"
 ---
 
