@@ -1108,6 +1108,12 @@ If a site is using a **custom eCommerce integration** (external storefront, not 
 ### "dynamic block variables empty, snippet params inside dynamic"
 → **01_CODE_GOVERNANCE_UPDATED.md** § Scoping Rule — Keep `{% dynamic %}` Blocks Narrow
 
+### "AI edit made the site slow, page cache broken, x-cms-cache-hit false, user or cart outside dynamic"
+→ **01_CODE_GOVERNANCE_UPDATED.md** § Scoping Rule — Keep `{% dynamic %}` Blocks Narrow
+
+### "faster store pages, plain number price, simple price evaluator, large cart slow"
+→ **30_PRICING_ENGINE.md** § Keep formulas basic
+
 ## Routes added 2026-10-22
 
 ### "Publish Products wizard, print_themes positions, 0-based, dot list, publish publishes nothing, print_theme_ids ignored"
@@ -2758,3 +2764,4 @@ If a site is using a **custom eCommerce integration** (external storefront, not 
 - 2026-11-25: Added the route for AI tools outside the design tool (crop window, photo prints, auto-run) and for the AI image tool endpoint.
 - 2026-11-27: Added 119 routes for the 2026-11-27 sync (working notes 21 to 27 Nov, Phase 1 scan, captcha, Kiosk 1.0.7).
 - 2026-11-30: Added 10 routes for the 2026-11-30 sync (admin import screens, variant labels, preview mounts, AI switch, substrates, prints autoselect, phone cart button, iOS picker, provider template switch).
+- 2026-12-01: Added 2 routes: AI edits breaking the page cache, and plain-number prices (Faster store pages).
