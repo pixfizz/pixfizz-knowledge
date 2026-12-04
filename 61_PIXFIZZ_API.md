@@ -660,6 +660,25 @@ GET /v1/admin/orders.json
 
 Special admin namespace — lists orders across the whole website. Only accessible to users with admin privileges for the website. This differs from the single-order endpoint below.
 
+Filter by status with the one-letter status code (`50_LIQUID_REFERENCE.md` § Order: `C` Confirmed, `D` Downloaded, `M` Manufactured, `S` Shipped, and so on):
+
+```
+GET /v1/admin/orders.json?status=D
+```
+
+`filter[status]=` is ignored and returns every order. Paging is not confirmed: `per_page` was ignored on a site with 29 orders, and `page=2` returned an empty list. *Verified by query, 2026-12-04.*
+
+### Reading an order with its orderlines (admin)
+
+```
+GET /v1/admin/orders/<id>.json
+GET /v1/admin/orders/<id>/orderlines.json
+```
+
+The admin read adds `user`, `orderlines` and `notes` to the order; `GET /v1/orders/<id>.json` returns the order without orderlines. Each orderline carries `book_id` (the project), `fulfillment_code`, `barcode`, `status`, `custom` (for example `external_line_id` from § 8), `options`, `template_options` and `theme_code`. No production file links. *Verified by query, 2026-12-04.*
+
+**Production files for a pull integration.** The files Pixfizz generates during order fulfillment are not exposed through the API: `GET /v1/books/<book_id>/files.json` returned `[]` for fulfilled orders. To pull PDFs, generate them per project with `POST /v1/books/<book_id>/files.json` (§ 5) after the order is approved, then poll for the links. *Verified by query, 2026-12-04.*
+
 ### Creating (from a cart)
 
 Given a Cart object with orderlines already added, create an order via:
@@ -1728,3 +1747,4 @@ customer has no access to the image or project.
 - 2026-11-25: New § 13j: AI image tool endpoint `POST /-/images/<image-id>/ai_tool_url.json` (parameters, signed URL behavior, upload by URL, error codes, token rules).
 - 2026-11-27: § 2 MCP connector: source labels replaced, JSON booleans for custom type writes, large snippet checksum rule; service user admin help text. § 3 multitext and typed user custom fields, merged custom hash on update, guest users (`user[guest]`). § 4 book timestamps, photos behind a cart line, unpublished variants in variants.json, open the editor by POST, tool state without a custom field, page `?t=` write times, single page render, cover spread test, guest calendar dates, re-adding a project sums the line quantity. § 6 field `file` answers 400. § 9 theme JSON has no calendar transformations; plain page render sizes and limits (admin-host conflict pending). § 13d super account webhook form. § 13h CORRECTED the eval note (no nonce reuse; run scripts outside the admin page), large snippet edit up to about 220 KB, option custom fields drawn by script, unpublish a variant type, snippet collection fields only on the live page. § 13i third snippet PUT observation, `/upload/resource` by FormData, photo frame masks. § 13j `prompt`, timing, caching, approximate size, guests, saving results, tools in practice, no advance AI probe.
 - 2026-11-30: § 13g Create: switch an existing product onto a provider template with `print_product_id`.
+- 2026-12-04: § 8a status filter on the admin orders list, admin order read with orderlines and the orderlines endpoint, fulfillment-generated files not exposed (pull integrations use § 5).
