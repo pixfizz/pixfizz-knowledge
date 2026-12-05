@@ -2,7 +2,7 @@
 title: "Ship Desk & Shipping Integrations"
 id: "c19c3ccc-2d29-467c-996d-01794039f89c"
 category: "Ship Desk"
-updated_at: "2026-10-09T15:54:30.221Z"
+updated_at: "2026-12-04T08:17:31.333Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/c19c3ccc-2d29-467c-996d-01794039f89c"
 ---
 

@@ -4,7 +4,7 @@
 
 Mirror of the help articles inside OrderHub (orderhub.pixfizz.com). Updated automatically every night. The source of truth is OrderHub: edit articles there, not here. For the curated overview see `45_ORDERHUB.md`.
 
-75 articles.
+76 articles.
 
 ## Accounts
 
@@ -113,7 +113,8 @@ Mirror of the help articles inside OrderHub (orderhub.pixfizz.com). Updated auto
 
 ## Ship Desk
 
-- [Ship Desk & Shipping Integrations](ship-desk/ship-desk-shipping-integrations.md) (updated 2026-10-09)
+- [Ship Desk & Shipping Integrations](ship-desk/ship-desk-shipping-integrations.md) (updated 2026-12-04)
+- [Shipping with EasyPost](ship-desk/shipping-with-easypost.md) (updated 2026-12-04)
 
 ## User Management
 
