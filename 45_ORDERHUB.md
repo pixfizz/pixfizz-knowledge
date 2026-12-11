@@ -399,6 +399,28 @@ unless the old values are mapped across.
 
 ---
 
+## Order Tags: Field Path, and the Checkbox That Reads Backwards
+
+Order tags are how a Pixfizz order field steers routing inside OrderHub Desktop — the worked case
+is a colour-correction opt-in on the Pixfizz product that has to land the job in a `CC-` prefixed
+folder so OrderHub Desktop routes it through the image-correction step. Two rules came out of
+setting one up on 8 Dec 2026, both easy to get wrong and neither self-evident from the form.
+
+- **In the tag's field path, leave `order.` off.** The field path is already evaluated on the
+  order, so the path for a custom field on the order is `custom.option1`, **not**
+  `order.custom.option1`. The longer form does not resolve.
+- **Check which way the Pixfizz option actually reads before writing the condition.** The first
+  attempt tagged on "option1 is true" meaning "colour correct this", but the lab's option was
+  worded as *print as is* — so true meant "do not correct", and the logic was inverted. The tag
+  fired on exactly the wrong half of the orders. Read the option's own label on the product, not
+  the field name, and confirm with one real order of each kind.
+- **A tag becomes a folder prefix.** If the order carries the tag, the prefix goes in front of the
+  job folder name, and OrderHub Desktop routes on that prefix. This is also how the renaming is
+  done when the generic OrderHub HTTP endpoint's own filename format cannot be used.
+
+Tool-level (OrderHub), configured per lab. *From a setup call, 8 Dec 2026; the field-path rule and
+the inverted condition were both observed live on that call. Not verified by query here.*
+
 ## HTTP Artwork Delivery and Partner Labs
 
 **HTTP artwork delivery.** Orders reach OrderHub by webhook through the global OrderHub HTTP fulfillment; job ids and the order id never change, so refulfillment is reliable. In OrderHub, Settings > General > Artwork delivery: HTTP switches OrderHub Desktop from FTP to HTTP (Desktop 1.29 or later). On the Pixfizz site, the site default fulfillment and every product's fulfillment code must be the OrderHub code (case-sensitive; `31_FULFILLMENT_ENGINE.md` § Fulfillment Code Resolution), except products routed elsewhere on purpose (for example a book printer). File-naming logic in an FTP destination's filename template and option custom fields do not carry over to HTTP (`31_FULFILLMENT_ENGINE.md` § Option choices in the file name); that logic belongs in OrderHub Desktop. *Confirmed by Pixfizz, 2026-11-26; not verified by query.*
@@ -515,3 +537,4 @@ Tools priced by a `px_rates` card (the third pricing type, `30_PRICING_ENGINE.md
 - 2026-11-09: Website Chat: the chat bubble (closed shadow root, fixed bottom left) can cover a tool's sticky bottom bar on phones; fix in the tool or the widget offset.
 - 2026-11-21: Repricing Custom Tool Lines: a mode missing from `pricing.js` cannot be priced at the till (the `px_price` fallback covers website orders only), till test pointer.
 - 2026-11-27: OHD: order JSON can land before the image in a synced hot folder. New HTTP Artwork Delivery and Partner Labs (switch to HTTP, codes must be the OrderHub code, FTP filename logic does not carry over, partner lab prerequisites; setup steps pending an OrderHub article).
+- 2026-12-11: New § Order Tags: Field Path, and the Checkbox That Reads Backwards — the field path omits `order.` (`custom.option1`), the lab's option wording can invert the condition, and a tag becomes a job-folder prefix OrderHub Desktop routes on. Shopify "orders arrive fully paid" NOT added: already covered, and more precisely, by `orderhub/orders/shopify-pos-integration.md` (it depends on whether the webhook is `orders/paid` or `orders/create`). Hot-folder 5-minute stabilization NOT added: covered by `orderhub/file-uploads/file-upload-workflow.md`.

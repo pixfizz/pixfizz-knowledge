@@ -5,7 +5,12 @@ _Part of the Pixfizz Tool Settings Reference. How the mount works, what Yes / Wi
 _Last updated: 2026-11-27_
 
 ## Current version
-0.5.2 live on the Shopper parent since 20 Nov 2026.
+0.6.11 reserved 10 Dec 2026. Previously 0.5.2, live on the Shopper parent since 20 Nov 2026.
+
+**New since 0.5.2 — `earliestStart` in `#cs-config`.** An optional `earliestStart` key, value
+`YYYY-MM`, sets the earliest month a calendar may start on. It lives in the `#cs-config` block in the
+Pages page content, not as a snippet argument. Use it to stop shoppers starting a calendar in a month
+the lab will not print. Tool-level. *From the release reservation, 10 Dec 2026; not verified live.*
 
 As recorded on 3 Nov 2026: Status: live, version 0.2.2 on the platform; 0.3.0 built and not yet released (as of the CHANGELOG). The settings are the same in both. Snippet: `product/calendar-studio`. Mount: not a template option. The studio sits on its own Pages page, whose page content is only the snippet tag. Prefix: `cs_`.
 
@@ -81,3 +86,4 @@ Not yet confirmed: Defaults come from the tool documentation and are not confirm
 
 - 2026-11-24: Page created from `28_TOOL_SETTINGS_REFERENCE.md` section 6 (one page per tool). Current version and changes since 3 Nov added from the tool source and CHANGELOG.
 - 2026-11-27: Own templates mode (0.6.x, self-serve) and `printLang`. New Known issues: Published tick ignored, template code length, site skin button weight.
+- 2026-12-11: Current version 0.6.11 (reserved 10 Dec 2026): optional `earliestStart` (`YYYY-MM`) in `#cs-config` sets the earliest month a calendar may start on.

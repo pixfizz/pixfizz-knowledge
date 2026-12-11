@@ -42,10 +42,26 @@ Replace each `00000` with a book product id on your site.
 | Setting | What it controls | Accepted values | Default | Can you change it? |
 |---|---|---|---|---|
 | `pbs_collection` | Design collection(s) holding the studio designs (codes `<w>x<h>-design-<style>-<hc/sc/lf>`) | Collection name(s), comma separated (for book types kept in separate collections) | none | **With care**: must name collections on your site that hold the studio designs |
-| `pbs_products` | Book products shown, in display order | Product ids, comma separated | none | **With care**: ids must be your real book products |
+| `pbs_products` | Book products shown, in display order | Product ids, comma separated | none | **With care**: ids must be your real book products. **Removing an id is also how you take a size off sale** — see below |
 | `pbs_types` | Book types shown, in order | Any of `hardcover`, `softcover`, `layflat`, comma separated | `hardcover` | **Yes**: only types you have products and designs for |
 | `pbs_default_product` | Product the studio opens on | A product id from `pbs_products` | first product | **Yes** |
 | `pbs_default_style` | Design the studio opens on | A design style key, or `gallery` to open on the design gallery | `gallery` | **Yes** |
+
+**Taking a book size off sale, reversibly.** Remove that size's product id from `pbs_products` on the
+site's book create page. The size disappears from the studio; no product, design or saved customer
+project is deleted, and the studio version does not change. Put the id back to bring the size back.
+This is the method used across 25 studio sites in December 2026 while book production moved between
+suppliers, and it is the right method whenever a lab loses a size temporarily. Two things to check
+when you do it:
+
+- **A site whose create page carries its own price script may hold the size's id in that script too.**
+  On at least one site both id lists had to be updated, not just `pbs_products`. Grep the page content
+  for the id, do not assume one list.
+- **Saved customer projects in a hidden size survive and are now unreachable through the studio.** Nine
+  existed across six sites in the December 2026 case. A customer who returns to finish one will not
+  find the size. Decide what to tell them before hiding, not after.
+
+*Done live across 25 sites, 10 Dec 2026.*
 | `pbs_default_hardcover` | Hardcover product picked when the shopper switches type | A product id | none | **Yes** |
 | `pbs_default_softcover` | Softcover product picked when the shopper switches type (when softcover is listed) | A product id | none | **Yes** |
 | `pbs_default_layflat` | Layflat product picked when the shopper switches type (when layflat is listed) | A product id | none | **Yes** |
@@ -92,3 +108,4 @@ Not yet confirmed: The default of `pbs_default_product` and the exact meaning of
 
 - 2026-11-24: Page created from `28_TOOL_SETTINGS_REFERENCE.md` section 6 (one page per tool). Current version and changes since 3 Nov added from the tool source and CHANGELOG.
 - 2026-11-27: Own books are self-serve (CORRECTED from "set up by Pixfizz"); how collections mode finds designs, `include` allow-list, default product first; Title and Subtitle matching (exact words to 4.0.7, by position from 4.0.8); page order from the template definition (4.0.10). New Known issues: Cover color in the cart, groups and page backgrounds not read.
+- 2026-12-11: `pbs_products`: removing an id is how a book size is taken off sale reversibly — new note on the method used across 25 studio sites on 10 Dec 2026, including the site whose create page holds the id in its own price script as well, and the saved customer projects left unreachable in a hidden size.

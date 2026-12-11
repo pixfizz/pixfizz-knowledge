@@ -28,6 +28,15 @@ Every order moves through defined statuses:
 
 Exception statuses: **Payment Failed**, **Error**, **Canceled**, **Refunded**.
 
+**A refulfilled order picks up a lowercase letter suffix on its code.** Each fulfillment retry of
+the same order appears with the order code plus a sequential letter: `EPH5-LVH51X`, then
+`EPH5-LVH51Xa`, `EPH5-LVH51Xb`, `EPH5-LVH51Xc` and so on. The order itself is one order; the
+suffixed codes are its repeated fulfillment attempts. Two consequences when reading logs or
+production folders: a list of fulfillment entries can contain several rows that are all the same
+order, and a count of entries is not a count of orders. Strip the trailing letter to group them.
+Platform-level (Pixfizz CMS). *Observed in production fulfillment data by the core developer,
+10 Dec 2026.*
+
 ### Pending orders do not auto-route to production
 
 An order sitting in **Pending** does not flow to production on its own. Nothing downstream fires — no artwork generation, no fulfillment delivery, no OrderHub job — until the order is moved to **Confirmed**.
@@ -527,3 +536,4 @@ nothing, because the cart stores the value freeform either way. Detail and the o
 - 2026-11-19: The Shopper email kit: the full kit (92 snippets copied from the Shopper parent, setup and customizing guide) now lives in `email-kit/` in this repository.
 - 2026-11-21: CORRECTED Which notification email fires when: gift vouchers are issued by the Orderline Fulfilled email (promocode tag gated on the Gift Vouchers category, To field from the recipient variant, product shape), not by Super Admin orderline scripts; gift voucher product display (no price on the button, text variants not in the cart). CORRECTED Custom Order & Orderline Fields: orderline scripts are not the gift voucher mechanism.
 - 2026-11-27: Which notification email fires when: a hand or API status change sends its email only when its box is ticked (Confirmed is unticked by default). Email templates: order emails are sent From the Orders Email; with auto confirm off, send Order Pending for every order and branch on payment method. Production Files: generate a production PDF before confirming; a kiosk pay-in-store order makes no files until confirmed.
+- 2026-12-11: Order Lifecycle Statuses: a refulfilled order picks up a sequential lowercase letter suffix on its code (`...Xa`, `...Xb`), so fulfillment entries are not a count of orders.

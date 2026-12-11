@@ -138,6 +138,37 @@ Flag this to clients during onboarding if they are European and expect tax-inclu
 
 The Taxes screen is `admin.pixfizz.com/site/<site>/admin/taxes/index` (`/admin/taxes` is a 404); menu Shipping > Taxes. It has only an Import CSV form. *Verified live, read-only, 2026-11-24.*
 
+### There are no tax-exempt products
+
+**Tax applies to every product in the cart; a single product cannot be marked tax-exempt.** Tax is
+matched by address against the tax CSV and added to the orderlines; there is no per-product exemption
+flag. This bites hardest on **gift certificates and gift vouchers**, which are taxed when bought and
+then taxed again on whatever they are redeemed against, so a customer who buys a voucher online and
+redeems it in store pays tax twice.
+
+- The only workaround seen is an **automatic discount** that matches the voucher product and deducts
+  the tax amount back off the cart total. Pixfizz does not recommend it: automatic discounts act on
+  the cart total rather than the line
+  (`30_PRICING_ENGINE.md` § Automatic Discounts), so it does not make the line itself exempt.
+- Proper support is **not built and is not scheduled**.
+- Do not promise a lab tax-exempt products or untaxed gift certificates. Say it is not supported.
+
+Platform-level (Pixfizz CMS). *Confirmed by Pixfizz,
+2026-12-07. A `tax_exempt` field is referenced in `18_ADMIN_NAVIGATION.md`; what it covers is
+**pending confirmation** and it is not a per-product exemption as far as this call established.*
+
+## Test checkout as a stranger, not as yourself
+
+**An admin account with a saved address will not reproduce a first-time customer's checkout.** A
+required shipping field that blocks a new customer passes silently for anyone whose address is
+already stored, because the stored address fills it. On one lab's site a required Province/State
+field stopped first-time customers from completing checkout and the lab owner only found it by
+watching a real customer fail; his own admin test orders had always worked.
+
+Launch and bug-check rule: run the checkout in a clean browser profile as a guest, or as a newly
+created account with no saved address, before calling a checkout working. *Reported by a lab,
+10 Dec 2026. The cause of that Province field being required is **pending confirmation**.*
+
 ## Guest checkout: configurable fields
 
 Guest checkout supports the following configuration:
@@ -319,3 +350,4 @@ On a child site, set the checklist keys with **Override Snippet** on the parent'
 - 2026-11-20: Tax rates take up to 6 decimals (was rounded to 2). Payment gateway notes: PayFast now sends a signature.
 - 2026-11-21: Kiosk mode: new Walk-in kiosk checkout subsection (gates, kiosk host equals main domain, `ncu-on` on kiosk hosts, reCAPTCHA and `kiosk-remove-captcha` server check, `kiosk-pay-in-store-only` on non-kiosk hosts, walk-in order shape). Shipping unavailable: missing Product definition stores `"false"` as a blocking string. Payment Gateway Notes: gateway set in Super Admin with the full list, `payment-gateway` key lowercase and `other` redirect, old Stripe child overrides, missing payment button means check shipping first.
 - 2026-11-27: New section Captcha on registration and guest checkout (required; reCAPTCHA keys must list every live domain, hCaptcha fallback, domain switch). Payment method selection: a method in `checkout/available-payment-methods` is only a candidate, bank transfer for everyone through the cash on delivery form, payment rows come from `request.params` (no server-side method from Liquid), weight-based delivery reads the template `<weight>`. Tax CSV: Taxes screen route. `checkout/extra-checkout-code`: conflicting observation on where it renders (pending confirmation).
+- 2026-12-11: Tax model: new § There are no tax-exempt products (gift certificates taxed twice, the automatic-discount hack, not built and not scheduled, `tax_exempt` pending confirmation). New § Test checkout as a stranger, not as yourself (a stored admin address masks a required shipping field).

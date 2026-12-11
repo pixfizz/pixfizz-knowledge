@@ -5,7 +5,14 @@ _Part of the Pixfizz Tool Settings Reference. How the mount works, what Yes / Wi
 _Last updated: 2026-11-24_
 
 ## Current version
-0.2.4, built 19 Nov 2026, not yet installed on a site. Snippet: `product/mug-studio`. Mount option: `ms_mount`. Prefix: `ms_`.
+0.2.5 reserved 10 Dec 2026, snippet `product/mug-studio-pack`. Previously 0.2.4, built 19 Nov 2026, not installed on a site. Snippet: `product/mug-studio`. Mount option: `ms_mount`. Prefix: `ms_`.
+
+**New in 0.2.5 — the handle side travels in `ms_spec`.** Which side of the mug the print sits on
+(right-handed, centered, left-handed) is written into `ms_spec` with the rest of the hand-off, so
+production receives it on the order line rather than it being a presentation-only choice. The
+equivalent on handled drinkware outside this studio is a `photo-side` option (see
+`tool-settings/tumbler-studio.md`). Tool-level. *From the release reservation, 10 Dec 2026; not
+verified live.*
 
 Make your own mug: the shopper adds photos, words and drawings and sees them on a live 3D mug. One product and one template per mug size.
 
@@ -51,3 +58,4 @@ The tool writes the hidden template options `ms_preview` (cart picture) and `ms_
 ## Changelog
 
 - 2026-11-24: Page created.
+- 2026-12-11: Current version 0.2.5 (reserved 10 Dec 2026), snippet `product/mug-studio-pack`: the handle side (right-handed / centered / left-handed) travels in `ms_spec` to production.

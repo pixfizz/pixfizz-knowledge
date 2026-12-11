@@ -5,7 +5,22 @@ _Part of the Pixfizz Tool Settings Reference. How the mount works, what Yes / Wi
 _Last updated: 2026-11-24_
 
 ## Current version
-1.16.0 released 4 Nov 2026 (upload standard).
+1.17.1 released 11 Dec 2026 (Liquid only, snippet `product/publication-upload`). Previously 1.16.0, 4 Nov 2026 (upload standard).
+
+**New in 1.17.1 — per-title colour check.** Each title can carry its own colour check, read from
+product fields rather than being set once for the whole mount:
+
+| Field | Values | Default |
+|---|---|---|
+| `pu_color_check` | `1C` or `4C` | no field, or blank, means the check is off (unchanged from before) |
+| `pu_color_action` | the action to take when the check fails | — |
+
+A mount argument still overrides the product field, so an existing install that sets the check on the
+mount keeps working. Tool-level. *From the release notes, 11 Dec 2026; not verified live here.*
+
+**Unrelated gotcha seen on the same product page, pre-existing and not the tool's:** the GA4
+`view_item` inline script throws a `SyntaxError` there. It does not break the uploader, but it will
+show up in the console while debugging and it is worth ruling out early.
 
 As recorded on 3 Nov 2026: Status: live on publishing-program sites, version 1.15.1 (per the CHANGELOG). Snippet: `product/publication-upload`. Mount option: `pu_mount` from 1.15.0 (older installs: the `custom_script` on the `pu_text` option). Prefix: `pu_`.
 
@@ -73,3 +88,4 @@ Not yet confirmed: The built-in defaults of `pu_text_code` and the other code se
 ## Changelog
 
 - 2026-11-24: Page created from `28_TOOL_SETTINGS_REFERENCE.md` section 6 (one page per tool). Current version and changes since 3 Nov added from the tool source and CHANGELOG.
+- 2026-12-11: Current version 1.17.1 (11 Dec 2026): per-title colour check from product fields `pu_color_check` (1C / 4C) and `pu_color_action`, no field or blank means off, a mount argument still overrides. Noted the pre-existing GA4 `view_item` SyntaxError on that product page.

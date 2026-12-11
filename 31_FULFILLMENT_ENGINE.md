@@ -71,6 +71,8 @@ A fulfillment code routes an orderline to the correct fulfillment destination. T
 - **Site default.** "Website default" resolves to the site setting `website[default_fulfillment]` (Settings → General). *Verified by query, 2026-10-14.*
 - **A fulfillment destination is not enough: the site default must name it.** A site can have a working destination and still fail every order. When Settings > General > Default Fulfillment Code (`website[default_fulfillment]`, a plain text field) is blank and products sit on "Website default", confirming an order sets it to status E with the note "Error: No fulfillment code on product: <product name> / ERROR: Failed generating files". Fix: type the destination code into Default Fulfillment Code, then Force Refulfill the errored orders (the refulfill generated and delivered the files in seconds). Launch check: confirm one test order and read its status and notes. The order history page (`/admin/orders/<code>/history`) shows the Fulfillment log with the FTP host and folder, which proves the files reached the FTP account (see "A Destination Record Does Not Prove the FTP Account Exists"). *Verified live on a customer site, 2026-11-24.*
 - **A fulfillment code is matched exactly, case included, and is typed by hand.** One wrong character raises no error: the order goes to whatever the code resolves to, or nowhere. After setting a code on a product (for example the OrderHub code), check that one test order arrives where expected. *Confirmed by Pixfizz, 2026-11-26.*
+- **The resolved fulfillment code is not stored on the order: it is generated fresh on every fulfillment.** There is no historical record of which code an order actually used, so a later question like "which orders went to destination X" cannot be answered exactly if any site's codes or fulfillment settings changed in between. Two further limits when reconstructing this from logs: **the fulfillment log does not print the fulfillment code** (it records the webservice URL, so a log search has to go by destination URL), and **fulfillment logs only reach back to 8 September 2026**. For an exact answer, query the database by destination rather than searching the log. Platform-level (Pixfizz CMS). *Stated by the core developer, 10 Dec 2026, while reconstructing one destination's order list; a first log-based list was wrong and a database query gave the correct one.*
+- **Raster / flattened PDF output is no longer a fulfillment option.** It existed previously and could be brought back if a lab genuinely needs it, but it is not currently selectable. A lab that needs flattened PDFs is handled downstream (OrderHub Desktop can raster) rather than at the Pixfizz fulfillment layer. Platform-level (Pixfizz CMS). *Stated by the core developer, 4 Dec 2026.*
 
 Practical effect: if a template carries its own fulfillment code, that code wins regardless of location or product configuration. Set a template-level code only when you intend to override location/product routing.
 
@@ -313,6 +315,31 @@ These patterns show up repeatedly across real integrations:
 - **Hotfolder manifests** that group by size/media/quantity and list file paths.
 
 Keep the Pixfizz Default schema simple, then implement these as adapter-level transforms.
+
+### Partner job tickets: four patterns from a wholesale print partner integration
+
+From a wholesale print partner (folders and badge products) integration closed 2 Dec 2026. Each
+point says what was verified and when. The patterns generalize to any partner whose ticket is
+built from a shared fulfillment template.
+
+- **An offset ink colour is read from inside the area, not from a design attribute.** For a
+  two-colour product where the partner needs the accent ink named, send `print_process` set to
+  `offset` plus `print_process_material_id` **in the area**. Reading it from a design attribute
+  does not reach the partner. *Verified with a test order, 2026-08-14.*
+- **Gate partner-specific blocks in a shared fulfillment template behind a SKU allow-list.** Hold
+  the list on the partner's site (for example a `folder_skus` custom field) and wrap the
+  partner-only blocks in a check against it, so tickets for every other product on the same
+  shared template are untouched. *Verified with the same test order.*
+- **Keep internal-only values out of a partner JSON with `skip_keys`.** Without it, internal
+  references leak into the ticket: a `db:` asset reference (a logo file) and a hex colour both
+  reached a partner payload before `skip_keys` was applied. Check a real generated ticket for
+  `db:` and for raw hex values before going live. *Verified with the same test order.*
+- **A production OAuth failure to a partner can be a mismatched token URL and scope pair.** The
+  fix was to use the matching production pair rather than a non-production one. Date not recorded.
+
+Known open on that integration, carried as **pending confirmation**: `item_parts` `"id"` comes
+back empty (`""`) on folder and approved-badge orders, and setting a custom field
+`item_parts_id` did not change it. Whether the partner needs that field populated is unconfirmed.
 
 ---
 
@@ -1179,3 +1206,4 @@ Print-on-demand partner integration (Advertek, Phoenix API v2), the global Adver
 - 2026-11-13: A destination record does not prove the FTP account exists: log in with the stored credentials and run a test order.
 - 2026-11-21: New sections: Server-Side PDF Color Conversion (Ghostscript pdfwrite keeps spot plates when converting to CMYK, Gray strategy works for 1C, check with tiffsep not inkcov, ICC in .csf files, use a preflight engine for spot-to-process) and Advertek Phoenix API (v2) field limits (customer_item_number 20 chars, product_code per environment, null company, asset types, endpoints, page ranges).
 - 2026-11-27: Fulfillment Code Resolution: a blank Default Fulfillment Code errors every order (fix and refulfill), codes are case-sensitive and a typo misroutes silently. Filename tags: FTP filename logic does not survive OrderHub HTTP; option custom fields never travel with the line. CraftMyPDF pattern: the order summary template's field names. Where No Production File Is Rendered: the global OrderHub HTTP destination sends renders and uploaded files, so custom tool sets stay `fulfillment="false"`.
+- 2026-12-11: Fulfillment Code Resolution: the resolved code is generated fresh per fulfillment and never stored (so no historical record), the fulfillment log prints the webservice URL not the code, logs reach back only to 8 Sep 2026, and raster/flattened PDF output is no longer a fulfillment option. Provider patterns: new § Partner job tickets: four patterns from a wholesale print partner integration (offset ink from the area, SKU allow-list gating, `skip_keys` for internal values, OAuth token URL and scope pair), with empty `item_parts` id pending.

@@ -5,7 +5,11 @@ _Part of the Pixfizz Tool Settings Reference. How the mount works, what Yes / Wi
 _Last updated: 2026-11-24_
 
 ## Current version
-1.3.1 live on one pilot site (23 Nov 2026). Older versions on other installs. 2.0.0 built and tested, not released.
+1.3.3 reserved 10 Dec 2026. Previously 1.3.1 live on one pilot site (23 Nov 2026). Older versions on other installs. 2.0.0 built and tested, not released.
+
+**New since 1.3.1 — `facefan_upscale_always`.** A mount argument that forces upscaling on every
+hand-off rather than only when the uploaded photo falls short. Tool-level. *From the release
+reservation, 10 Dec 2026; not verified live, and what it costs in hand-off time is not measured.*
 
 As recorded on 3 Nov 2026: Status: beta, version 1.2.0 (built, being rolled out to sites; older installs still use the pre-1.0 settings page, see below). Snippet: `product/face-fan-designer`. Mount option: `facefan_mount`. Prefix: `facefan_`.
 
@@ -76,3 +80,4 @@ Things that are not set here
 ## Changelog
 
 - 2026-11-24: Page created from `28_TOOL_SETTINGS_REFERENCE.md` section 6 (one page per tool). Current version and changes since 3 Nov added from the tool source and CHANGELOG.
+- 2026-12-11: Current version 1.3.3 (reserved 10 Dec 2026): mount argument `facefan_upscale_always` forces upscaling on every hand-off.

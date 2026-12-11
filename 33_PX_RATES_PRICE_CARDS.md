@@ -100,6 +100,50 @@ Recognised by `cover.prints` and a `bindery` table. Per booklet:
 7. **Area cards: every `extras[].values` entry needs a `"label"` that matches the variant value name on the product** (for example `"2ft":{"grommet":0.75,"label":"Every 2 ft"}` for the value "Every 2 ft"). OrderHub matches the order line's value to the card by code or label; a value whose name is not its code and has no label is refused with reason `order-line`, while the website still prices it. *Verified by test on pricing.js v4 and v5, 2026-11-24 (an extra whose values "None" and "Corners" priced while "Every 2 ft" and "Every 3 ft" were refused until labels were added; prices unchanged).*
 8. **Before saving, run the order-line check:** for each choice, build the line the website writes (`PxPricing.variants`) and price it back with `PxPricing.priceOrderLine`; every combination must give the same total as `PxPricing.price`.
 
+### 5a. `min` is applied per copy, not per line
+
+**A card's `min` is charged on every copy, not once for the job.** On an `area` card with a $30
+minimum, a line of 5x5 at quantity 2 was charged $60 rather than $30. This follows from the line
+being unit price x quantity (§ 3): the minimum raises the *unit* price, then quantity multiplies it.
+The same applies to a per-line setup charge expressed as an option rather than in the card — a cut
+path option priced $15 is charged per copy too.
+
+- **Workaround until the engine changes:** enter the job as **quantity 1** and express the run in
+  the measured dimension instead — for a length-based product, `Length` = piece length x number of
+  pieces. The minimum then applies once.
+- A fix is wanted on both the website and OrderHub (minimum once per line, and round the line
+  total). **Not built as of 11 Dec 2026.**
+
+Tool-level standard on the shared engine. *Reported by a lab against a live card and confirmed by
+the workaround, 4 to 10 Dec 2026. Verified by reading the engine source 11 Dec 2026: `price()` raises
+the item to `stock.min`, then `totalCents = unitCents * qty`.*
+
+**The engine does not read a `floor` key.** No area engine in the source has one: a `floor` written
+into a card is ignored without any error, and the card prices from its tiers alone. What that means
+for the price at a band edge depends on `tiering`:
+
+- **`graduated` (the default):** each band of area is charged at its own rate and the bands are
+  added up, so with non-negative rates a bigger piece never costs less than a smaller one. This
+  already gives "the 50+ price cannot fall below the 49 price". Use this instead of `floor`.
+- **`whole`:** the whole area is charged at the rate of the band it falls in. If a band's rate is
+  lower than the band before it, the price **drops** at that edge (50 sq ft can cost less than 49).
+  Do not combine `whole` with falling rates on a live card.
+
+*Verified by reading source, 2026-12-11: pricing-area.js (area engine v1), the custom-print 0.5.1
+bundle (area engine v2) and pricing.js (main engine v5 with area v2). The engine file live on a
+site was not read.*
+
+**Still unconfirmed — do not promise either.** Both are **pending confirmation**:
+
+- **`summary_production`** — what it renders when set `true` (it defaults to `false`). The lab wants
+  the run plan shown in the product form's summary box and on the OrderHub job order, and nobody has
+  confirmed that is what it does.
+
+Also unconfirmed: **how a sheet-imposed card chooses between 1-up and 2-up** — whether it always
+takes the cheaper layout or prefers the larger sheet. In one observed job a 54-page 8.5x11 run was
+planned 2-up on 11x17 at $38.00 when 1-up would have been $40.50, which is consistent with "cheaper
+wins" but is a single data point.
+
 ## 6. Check before and after saving
 
 1. The JSON parses and `PxPricing.canPrice(card).ok` is true (reasons: `bad-engine`, `engine`, `mode`, `unpriced`).
@@ -116,3 +160,5 @@ Whole cents inside the engine. Booklets: the per-booklet price is rounded half u
 - 2026-11-24: Editing rules 7 and 8: area extras need labels matching the variant value names, and the order-line round-trip check.
 - 2026-11-24: Page created. Price card location and fallback, engine versions 1 to 5 and the compatibility rules, the six modes, booklet cards (simple and saddle stitch with covers) with a worked check, editing rules and the check list.
 - 2026-11-27: § 2 version 5.1 (folded brochures, `px_fold`) and rule 5, swap `pricing.js` in OrderHub and the POS together. § 3 `area` has no fixed-size table or quantity tiers; a lab's per-size price list is a priced size variant.
+- 2026-12-11: New § 5a `min` is applied per copy, not per line (with the quantity-1 workaround), plus three pending-confirmation items: whether the engine reads `floor`, what `summary_production` renders, and how a sheet card picks 1-up vs 2-up.
+- 2026-12-11: § 5a corrected: the engine does not read `floor` (graduated tiering is the way to keep a larger band from pricing below a smaller one; `whole` with falling rates drops at the edge); `min` per copy now verified by reading source.

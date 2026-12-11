@@ -1024,6 +1024,27 @@ Since the store moved to its own domain, registration and guest checkout fail at
 The render reports "Detected text with unsupported characters on pages: ...". Besides a character missing from the font (`19_XML_TEMPLATE_REFERENCE.md`), two causes seen in customer projects: an emoji or other invisible character pasted into a text element (it shows as nothing in the editor), and the same image placed several times on top of itself at near-zero width. Fix: open the project, clear and retype the affected text, delete the stacked hairline images, save, then refulfill the order. *Confirmed by Pixfizz, 2026-11-24.*
 
 
+## A Lab Cannot Edit a Shared Template: It Needs Its Own Copy
+
+A lab asks to change something on a template it sells — the output format, the artwork, a setting —
+and reports that the template does not appear in its own Templates list at all. That is the symptom
+of a **shared template owned elsewhere** (an MSP set, or any template provided by a parent or by
+Pixfizz). A consumer site sells it but cannot edit it, and editing the shared original would change
+it for every other lab selling it.
+
+Fix: **copy the templates to the lab, unpublish the shared originals, then publish the copies.** The
+lab then owns editable templates and the change is theirs alone. Ask first whether the lab wants to
+keep inheriting future updates to the shared set, because a copy stops receiving them.
+
+Related gotcha on the same shape: an MSP set and a lab's own set of the same product are separate
+templates, and **each size and orientation needs its own template with a product linked to it**, so
+the same card type can show up as many separate products in OrderHub (one lab saw 12 for 5x7 and 7x5
+across flat one-sided, flat two-sided and folded, in both the regular and the MSP set). Merging an MSP
+design set into a lab's own set is possible but is not a setting; it is work. Whether `is_group` can
+collapse them for the lab's view is **pending confirmation** — it was asked and not answered.
+
+*Reported by a lab and answered, 9 to 10 Dec 2026.*
+
 ## Changelog
 - 2026-03-21: Initial content from platform documentation export.
 - 2026-04-23: Added CSS snippet logs diagnostic note, password reset Liquid deprecation pattern, fulfillment template DPI failure, URL reserved parameter 404 gotcha, Stripe pending-without-payment issue, FTP original files intermittent failure.
@@ -1050,3 +1071,4 @@ The render reports "Detected text with unsupported characters on pages: ...". Be
 - 2026-11-21: Symptom pointer: products vanish when a collection filter is ticked (field empty or undefined).
 - 2026-11-27: REPLACED the iOS HEIC entry with "iOS: Nothing Happens After Picking Many Photos" (picker wait on every iPhone and iPad, upload dialog notice, advice). New: page shows only header and footer from an inline script closed with `<\/script>`; a link crawl logs itself out; empty filter links after unpublishing a product family; registration and guest checkout broken after a domain change (reCAPTCHA domains); "unsupported characters" from hidden emoji or stacked hairline images.
 - 2026-11-30: iOS picker wait: nothing drawn by the page is visible, the notice screen is left on tap, when the notice shows; no spinner on iPhone.
+- 2026-12-11: New § A Lab Cannot Edit a Shared Template: It Needs Its Own Copy (copy, unpublish the shared originals, republish; a copy stops inheriting updates; MSP and own sets are separate templates per size and orientation; `is_group` pending).

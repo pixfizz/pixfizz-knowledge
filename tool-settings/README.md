@@ -2,7 +2,7 @@
 
 **Authority Scope:** the settings (the mount) of every Pixfizz studio, custom design tool, order builder and product preview, one page each. How the mount works, the Yes / With care / No rating and how to change a setting safely: `28_TOOL_SETTINGS_REFERENCE.md` sections 1 to 5. Template-level (Shopper) unless a page says otherwise.
 
-_Last updated: 2026-11-24_
+_Last updated: 2026-12-11_
 
 Each page gives the current version, what changed since 3 Nov 2026, an example mount with generic values, and every setting with its accepted values, default and whether you can change it yourself. Settings marked **No** or **Ask Pixfizz** need a Pixfizz staff member.
 
@@ -11,11 +11,11 @@ Each page gives the current version, what changed since 3 Nov 2026, an example m
 | Tool | Page | Status |
 |---|---|---|
 | Business Cards | `business-cards.md` | 3.7.2 is the newest release (name cards, Nov 2026). Which version each site runs is not checked here: the console start-up line shows it. |
-| Greeting Card Studio | `greeting-card-studio.md` | 0.7.3 on the Shopper parent; 0.7.9 on My Picture Perfect; 0.7.11 and 0.7.12 built, not live (24 Nov 2026). |
-| Calendar Studio | `calendar-studio.md` | 0.5.2 live on the Shopper parent since 20 Nov 2026. |
+| Greeting Card Studio | `greeting-card-studio.md` | 0.7.41 reserved 11 Dec 2026. Two-sided (`flat2`) was paused and restored twice in Dec 2026: see the page. |
+| Calendar Studio | `calendar-studio.md` | 0.6.11 reserved 10 Dec 2026 (adds `earliestStart`). |
 | Collage Studio | `collage-studio.md` | beta, version 1.1.0 built 3 Nov 2026 (as of the release notes; the repo marks every release folder unreleased, so live status is not verified). Snippet: `product/collage-st |
 | Puzzle Studio | `puzzle-studio.md` | 0.6.0 live on the Shopper parent since 5 Nov 2026. |
-| Stationery Studio | `stationery-studio.md` | 0.4.0 live on the Shopper parent since 19 Nov 2026. |
+| Stationery Studio | `stationery-studio.md` | 0.5.1 reserved 10 Dec 2026 (adds a page mount, `product/stationery-studio-page`). |
 | Creative Studio (Make your own notebook cover) | `creative-studio.md` | 0.1.5 live on the Shopper parent (5 Nov 2026); 0.1.8 built. |
 | Pet Studio | `pet-studio.md` | live, version 0.4.1 (as of the CHANGELOG; snippet 0.4.1, asset 0.4.0). Snippet: `product/pet-studio`. Mount option: `px_mount` (hidden Text template option, one per templat |
 | Photo Book Studio | `photo-book-studio.md` | 4.0.5 live on the Shopper parent since 19 Nov 2026; 4.0.6 (Serbian wording) on one site only. |
@@ -23,7 +23,7 @@ Each page gives the current version, what changed since 3 Nov 2026, an example m
 | Custom Sized Prints | `custom-sized-prints.md` | live, version 0.4.1 on the shopper24 parent; 0.5.0 (metric) built, not yet released. Snippet: `product/custom-print`. Mount option: `px_mount` (hidden Text template option, |
 | TilePix Wall Studio (Wall Designer) | `tilepix-wall-studio.md` | 0.6.12 live on the Shopper parent since 9 Nov 2026. Asset-only releases: mounts unchanged. |
 | Wall Design Studio (metal and acrylic walls) | `wall-design-studio.md` | 0.8.9 live on the Shopper parent since 9 Nov 2026. |
-| Fan Face (face fan designer) | `fan-face.md` | 1.3.1 live on one pilot site (23 Nov 2026). Older versions on other installs. 2.0.0 built and tested, not released. |
+| Fan Face (face fan designer) | `fan-face.md` | 1.3.3 reserved 10 Dec 2026 (adds `facefan_upscale_always`). 2.0.0 built and tested, not released. |
 | Custom Framing | `custom-framing.md` | built, version 0.4.0; not yet moved to the mount standard. Snippet: `product/framing`. |
 
 ## Print and cut tools
@@ -67,7 +67,9 @@ Each page gives the current version, what changed since 3 Nov 2026, an example m
 | Tool | Page | Status |
 |---|---|---|
 | Golf Ball Studio | `golf-ball-studio.md` | 1.0.0, built 23 Nov 2026. Being installed on experience.pixfizz.com as the demo; not yet on a customer site. Snippet: `product/golf-ball-studio`. Mount option: `gb_mount`. Prefix:  |
-| Mug Studio | `mug-studio.md` | 0.2.4, built 19 Nov 2026, not yet installed on a site. Snippet: `product/mug-studio`. Mount option: `ms_mount`. Prefix: `ms_`. |
+| Mug Studio | `mug-studio.md` | 0.2.5 reserved 10 Dec 2026, snippet `product/mug-studio-pack` (handle side in `ms_spec`). Not yet installed on a site. Mount option: `ms_mount`. Prefix: `ms_`. |
+| Tumbler Studio | `tumbler-studio.md` | 0.6.0 reserved 10 Dec 2026. **Stub page**: records the `photo-side` option only; the mount has not been read. |
+| Coaster Studio | `coaster-studio.md` | 1.0.0 reserved 10 Dec 2026. **Stub page**: setting names only, values unconfirmed. Prefix `cs_`, shared with Calendar Studio. |
 | T-shirt Studio | `tshirt-studio.md` | 0.2.3, built 23 Nov 2026, not yet installed on a customer site. Snippet: `product/tshirt-studio` (product page) and `product/tshirt-studio-page` (a studio page). Mount option: `ts_ |
 | Jewelry Box | `jewelry-box.md` | 0.1.3, built and tested on baseline 18 Nov 2026; demo install on experience; not yet on a customer site. Snippet: `product/jewelry-box`. Mount option: `px_mount`. Prefix: `jb_`. Ne |
 | Starring You | `starring-you.md` | 0.1.x, prototype and demo on experience.pixfizz.com (Nov 2026), not on customer sites. Snippet: `product/starring-you`. Mount option: `sy_mount`. |
@@ -76,3 +78,4 @@ Each page gives the current version, what changed since 3 Nov 2026, an example m
 ## Changelog
 
 - 2026-11-24: Folder created from `28_TOOL_SETTINGS_REFERENCE.md` section 6.
+- 2026-12-11: Two new stub pages, `tumbler-studio.md` and `coaster-studio.md`. Status updated for Greeting Card Studio, Calendar Studio, Stationery Studio, Fan Face and Mug Studio.

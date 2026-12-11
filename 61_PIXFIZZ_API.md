@@ -78,6 +78,18 @@ Behavior seen in use (Pixfizz MCP connector, tool-level):
 ### HTTP Basic Auth (server-to-server, recommended)
 Use an admin user's **API key** (above), or, as the legacy form, the admin user's email and password. Required for all admin endpoints.
 
+> **Move every integration off email and password onto an API key.** In December 2026, failed-login
+> throttling was extended to HTTP Basic auth as part of a run of authentication hardening. The first,
+> blunter version of the throttle **broke live integrations that authenticated with an email and
+> password**: an automation using one stopped for several hours and had to be restarted by hand after
+> the fix. The throttle was then reworked to be more fine-grained and redeployed. Pixfizz's position:
+> switch every integration (Make scenarios included) to API keys, because HTTP Basic auth with a plain
+> email and password is expected to stop being supported. Treat email and password Basic auth as on its way out, not merely
+> legacy, and expect no warning the next time throttling tightens. An API key is not subject to the
+> same failure, and a **service user** (above) cannot log in with a password at all. Platform-level
+> (Pixfizz CMS). *Stated by the core developer, 11 Dec 2026; the breakage and the restart are from the
+> same thread.*
+
 ```
 curl --user admin@example.com:password https://<subdomain>.pixfizz.com/v1/admin/orders.json
 ```
@@ -469,6 +481,22 @@ This route still answered 200 when tested by query on 2026-09-15 and 2026-09-17,
 - **The copy keeps PNG transparency** (a 640 px sticker copied by URL kept corner alpha 0 and center 255), and **the source can be another site's asset on `cdn.pixfizz.com`**. So a tool can keep its print artwork as assets on one site and copy it into each customer's project gallery, with no per-site image ids in its configuration. *Verified by query on a test site, 2026-10-29.*
 
 **File field name: two observations.** `data` worked on 2026-10-04, 2026-10-06 and on 2026-10-23 with `gallery_id` on a test site. On 2026-10-26 `POST /upload/image?gallery_id=<project gallery>` also accepted the field **`Filedata`** (plus `name`) and kept the pixel size (1725 x 2625 PNG in and out); `file`, `image` and `upload` answered 400 "failed to parse file from the request". Neither test tried the other name. Safe rule: send `data`; `Filedata` is a known working alternative. *Verified by query, 2026-10-23 and 2026-10-26.* Use: a tool that renders artwork in a canvas creates the project (§ 4), reads the gallery id from `/v1/books/<id>/gallery.json`, uploads the canvas PNG and then fills a placeholder.
+
+**Upload hardening, 10 Dec 2026 — three new refusals on this route.** Three changes landed on the
+file store on 10 Dec 2026 that tighten what `/upload/image` and the URL form accept:
+
+- **Files that are not images are refused in `/upload/image` before being stored.** Any tool that
+  used this route to park a non-image payload (a PDF, a JSON sidecar, an archive) will now fail. Use
+  a `file_upload` option for non-image files instead.
+- **Internal addresses are refused when downloading an upload from a URL.** The
+  `POST /upload/image?url=...` form will not fetch an internal or private address. A tool that passed
+  an internal host, or a URL that resolves to one, has to pass a publicly reachable URL.
+- **Stored blobs are served with headers that stop them from running scripts.** This affects anything
+  that relied on a stored file being served as active content; it does not affect normal image use.
+
+Platform-level (Pixfizz CMS), file store. *Read from the commit series on the file store, 10 Dec 2026;
+not verified by query. If a tool of yours uploads anything that is not an image through this route,
+test it.*
 - **The field name `file` returns 400.** A drag-and-drop uploader that posts the image under `file` gets HTTP 400 from `POST /upload/image`; rename the field to `data` (or `Filedata`). This is an open issue; a platform change to accept `file` has been requested. *Confirmed by Pixfizz, 2026-11-26.*
 
 **A PDF uploaded through `/upload/image` becomes an image.** It is rasterized at 300 dpi of its page size (a 5.25 x 7.25 in page gave 1575 x 2175 px), fills an image placeholder and prints in the fulfillment render. A PDF page with no white fill is transparent, so whatever sits below it shows through. *Verified by query on a test site, 2026-10-23.*
@@ -678,6 +706,13 @@ GET /v1/admin/orders/<id>/orderlines.json
 The admin read adds `user`, `orderlines` and `notes` to the order; `GET /v1/orders/<id>.json` returns the order without orderlines. Each orderline carries `book_id` (the project), `fulfillment_code`, `barcode`, `status`, `custom` (for example `external_line_id` from § 8), `options`, `template_options` and `theme_code`. No production file links. *Verified by query, 2026-12-04.*
 
 **Production files for a pull integration.** The files Pixfizz generates during order fulfillment are not exposed through the API: `GET /v1/books/<book_id>/files.json` returned `[]` for fulfilled orders. To pull PDFs, generate them per project with `POST /v1/books/<book_id>/files.json` (§ 5) after the order is approved, then poll for the links. *Verified by query, 2026-12-04.*
+
+**Two limits on that pattern, and when it does not work at all.** *Stated by the core developer, 4 Dec 2026, correcting the pull-integration steps above.*
+
+- **Files generated this way are generated outside the order context, so any fulfillment transformation that references the order does not run.** A product whose transformation stamps the order number, a QR code or anything else drawn from the order will come out of `POST /v1/books/<book_id>/files.json` without it. This rules the pattern out for those products. It works for products whose transformations do not reference the order (plain cards, for example).
+- **Order (re)fulfillment is not exposed through the API and has to be done in the admin.** There is no endpoint to re-run fulfillment for an order, so a pull integration cannot recover a failed delivery by itself.
+
+Decide per product, not per site: check each product's fulfillment transformations for order references before promising a partner that the API route covers their whole catalog.
 
 ### Creating (from a cart)
 
@@ -1641,6 +1676,21 @@ Platform-level. *Verified by query, 2026-11-10 unless marked.*
 
 ## 13j. AI Image Tool Endpoint (2026-11)
 
+> **Not a supported public API. It can change or disappear without notice.** A Pixfizz note of
+> 24 Nov 2026 marked this endpoint internal and said it should not be documented publicly; it was
+> published here on 25 Nov 2026. It is kept documented for one reason: it is called from the
+> storefront in the customer's own browser session, so it is already visible to anyone who opens
+> devtools on a page that uses an AI tool, and the platform's own components call it exactly as
+> described below. Documenting it adds no exposure. What the internal label does mean is that
+> **nothing here is a stability guarantee**: do not build a customer integration on it, do not
+> quote it to a customer as an API they can rely on, and expect no deprecation notice. Use the
+> `<px-image-upload>` attributes and the photo prints component settings (`17_DESIGN_TOOL.md`)
+> wherever they will do the job instead of calling this directly.
+>
+> **Pending confirmation:** whether this section stays public. Asked on 11 Dec 2026 and not
+> resolved. If Pixfizz confirms it should come out, move it to pixfizz-internal `tech/ai-tools.md`
+> and leave a pointer here.
+
 `POST /-/images/<image-id>/ai_tool_url.json`
 
 The endpoint behind the AI image tools in the design tool and on the storefront (crop window,
@@ -1748,3 +1798,4 @@ customer has no access to the image or project.
 - 2026-11-27: § 2 MCP connector: source labels replaced, JSON booleans for custom type writes, large snippet checksum rule; service user admin help text. § 3 multitext and typed user custom fields, merged custom hash on update, guest users (`user[guest]`). § 4 book timestamps, photos behind a cart line, unpublished variants in variants.json, open the editor by POST, tool state without a custom field, page `?t=` write times, single page render, cover spread test, guest calendar dates, re-adding a project sums the line quantity. § 6 field `file` answers 400. § 9 theme JSON has no calendar transformations; plain page render sizes and limits (admin-host conflict pending). § 13d super account webhook form. § 13h CORRECTED the eval note (no nonce reuse; run scripts outside the admin page), large snippet edit up to about 220 KB, option custom fields drawn by script, unpublish a variant type, snippet collection fields only on the live page. § 13i third snippet PUT observation, `/upload/resource` by FormData, photo frame masks. § 13j `prompt`, timing, caching, approximate size, guests, saving results, tools in practice, no advance AI probe.
 - 2026-11-30: § 13g Create: switch an existing product onto a provider template with `print_product_id`.
 - 2026-12-04: § 8a status filter on the admin orders list, admin order read with orderlines and the orderlines endpoint, fulfillment-generated files not exposed (pull integrations use § 5).
+- 2026-12-11: HTTP Basic Auth: failed-login throttling now covers Basic auth; the first version broke live email+password integrations and the core developer expects plain email/password Basic auth to stop being supported — move integrations to API keys. Production files for a pull integration: AMENDED — files generated with `POST /v1/books/<id>/files.json` run outside the order context so order-referencing fulfillment transformations do not run, and order (re)fulfillment is not exposed through the API. § 6 upload: non-images refused in `/upload/image`, internal addresses refused for the URL form, blobs served with script-blocking headers. § 13j: added a "not a supported public API" banner — kept public because the endpoint runs in the customer's own browser session so documenting it adds no exposure, but it carries no stability guarantee; whether it stays public is pending Pixfizz confirmation.

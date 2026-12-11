@@ -309,6 +309,46 @@ per-object definition list, used to check field names and by scripts), `admin/cu
 (a form target; opened as a page it answers 404) and `admin/cms_snippets` (not the CMS backup
 screen).
 
+### Imports and exports became background tasks (Dec 2026)
+
+A rework of the admin import/export machinery landed on `master` between 4 and 9 Dec 2026. It
+changes how every import and export screen behaves, so treat earlier notes in this section as
+describing the pre-December synchronous behavior until each is re-checked on a live site.
+Platform-level (Pixfizz CMS). *Read from the commit series on `master`, 4 to 9 Dec 2026; no
+screen in this section has been re-verified live since. Re-check before relying on any of it.*
+
+What the series says changed:
+
+- **Imports and exports now run as background tasks, not in the request.** Template, design,
+  collection, custom field, custom type and option-type imports and exports were each converted
+  to an async task, with an `ImportExportTask` record behind them. A task is considered **stale
+  after running for 15 minutes**. Workers watch a dedicated `import_export` queue. Practical
+  effect: the browser no longer holds the import open, so the old habit of batching uploads to
+  stay under a request timeout may no longer be the real constraint — but the browser upload
+  size cap is a separate limit and is unchanged.
+- **Three import modes: `add`, `merge` and `replace`,** offered in the import modal. Option-type
+  imports take all three. This is the part most likely to change documented behavior: the note
+  below that *"re-importing the same site-wide file changes nothing"* was written when `add` was
+  the only behavior. Do not assume `merge` or `replace` is safe on a live site until it has been
+  tried on a throwaway site. **Unverified and potentially destructive — `replace` has not been
+  tested here at all.**
+- **Dry run mode for imports.** Use it before any `merge` or `replace` on a site that matters.
+- **Template options and variants import into each other.** An export of template options can be
+  imported as variants and the reverse; both now use the same import method, and import order is
+  kept for option types and other ordered types.
+- **An invalid `cut_print` flag aborts the entire import,** rather than importing part of the set.
+- **The print product query is scoped to the current website** on import, which is the fix for
+  cross-site bleed when importing onto a child site.
+- **Export modal lists past exports** for every type, and a worker deletes old import and export
+  tasks. There is a **drag-and-drop area for imports**, and a select all/none checkbox in the
+  export modals.
+- **CMS backups use the new export framework.** Re-check the full CMS backup link in § More Admin
+  Screens before relying on it for a backup tar.
+- **Export files use a new standard with YAML frontmatter,** and exported YAML uses **string keys
+  instead of symbols**. This matters for anything that reads or writes those files by script: the
+  note elsewhere in this file that a JSON `__print_product.yml` with symbol keys fails was written
+  against the old format.
+
 ### Settings → Custom Fields — one page for every definition
 
 A dedicated admin page at **Settings → Custom Fields** (`https://admin.pixfizz.com/site/<site>/admin/custom_field_schemas`) lists every custom field definition on
@@ -750,3 +790,4 @@ Platform-level (Pixfizz admin) unless marked. Post a whole form from the page it
 - 2026-11-26: Pixfizz Kiosk 1.0.7: external hard drives and PC folders (Photo sources, optional per-folder PIN) in the photo picker; 1.0.6 terminals get it via the update tab.
 - 2026-11-27: Orders: default status email ticks, order history Fulfillment log. Users: category field, blank-password accounts can reset. Taxes screen route. Automatic Discount form fields. Editor translation key format and finding missing keys; collection name and description per language; translation form locale ids. Template option Import button. Template import onto a child that inherits templates. Site-to-site template copy carries px_rates; designs owned by the parent brand. Publish: positions per template, publish by plain fetch, design list shows names not codes, many products into one new collection. Show other sites' collections. Email settings and template routes, email domain CNAMEs and the unverified domain badge. Design name suffix per brand. Shared designs edited on the owning site, layout routes, Backgrounds upload. Asset replace. Large design imports, font upload, full CMS backup link, promo code delete, custom field type change, site holiday calendars, copied product keeps description, tax_exempt, Log in as user password.
 - 2026-11-30: Custom Fields: new "Admin import screens (confirmed)" table (custom_field_schemas, custom_types, pages, print_theme/index) and the three URLs that are not import screens; Custom Types index URL confirmed; CMS tar import on the Website screen.
+- 2026-12-11: New § Imports and exports became background tasks (Dec 2026): async ImportExportTask with a 15-minute stale cut-off and an `import_export` queue, import modes add/merge/replace, dry run, template options and variants importing into each other, invalid `cut_print` aborting the whole import, print product query scoped to the current website, past-exports list, drag-and-drop imports, CMS backups on the new export framework, YAML frontmatter with string keys. Read from the commit series, not verified live.

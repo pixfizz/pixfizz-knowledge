@@ -2714,6 +2714,59 @@ If a site is using a **custom eCommerce integration** (external storefront, not 
 
 ---
 
+## Routes added 2026-12-11
+
+### "website not defined in price formula, website global removed, price formula parsed once per process, batch loading Liquid"
+→ **30_PRICING_ENGINE.md** § What is in scope, and what was removed (Nov 2026 batch-loading series)
+
+### "import is async, import mode, add merge replace, dry run import, ImportExportTask, past exports, drag and drop import, import stuck 15 minutes, export yaml string keys"
+→ **18_ADMIN_NAVIGATION.md** § Imports and exports became background tasks (Dec 2026)
+
+### "which orders went to a fulfillment code, fulfillment code history, fulfillment log how far back, raster pdf, flattened pdf fulfillment"
+→ **31_FULFILLMENT_ENGINE.md** § Fulfillment Code Resolution and Precedence
+
+### "partner job ticket, offset ink colour, print_process, skip_keys, SKU allow-list in a shared fulfillment template, partner OAuth token url scope"
+→ **31_FULFILLMENT_ENGINE.md** § Partner job tickets: four patterns from a wholesale print partner integration
+
+### "order code with a letter on the end, refulfilled order code suffix, duplicate orders in the fulfillment log"
+→ **32_ORDER_LIFECYCLE.md** § Order Lifecycle Statuses
+
+### "basic auth throttled, integration stopped working, Make scenario stopped, too many failed logins API, move integration to API key"
+→ **61_PIXFIZZ_API.md** § HTTP Basic Auth (server-to-server, recommended)
+
+### "pull integration misses the order number, QR code missing from API generated file, refulfill by API, re-run fulfillment endpoint"
+→ **61_PIXFIZZ_API.md** § Production files for a pull integration
+
+### "upload/image rejects my file, cannot upload a pdf to upload/image, upload by url refused, internal address refused"
+→ **61_PIXFIZZ_API.md** § 6 (Upload hardening, 10 Dec 2026)
+
+### "tax exempt product, gift certificate tax, voucher taxed twice, untaxed product"
+→ **21_SHOPPER_CHECKOUT_POLICY.md** § There are no tax-exempt products
+
+### "checkout works for me but not for customers, province required, state required, first time customer cannot check out"
+→ **21_SHOPPER_CHECKOUT_POLICY.md** § Test checkout as a stranger, not as yourself
+
+### "301 from pixfizz subdomain, redirect pixfizz host to custom domain, robots.txt on the pixfizz host, reCAPTCHA key does not cover pixfizz.com"
+→ **81_SEO_AND_GEO_REFERENCE.md** § Part (custom domain still serves on `<code>.pixfizz.com`)
+
+### "px_rates minimum charged twice, minimum per copy, floor key, summary_production, 1-up or 2-up"
+→ **33_PX_RATES_PRICE_CARDS.md** § 5a `min` is applied per copy, not per line
+
+### "order tag field path, custom.option1, CC folder prefix, colour correction routing, tag logic reversed"
+→ **45_ORDERHUB.md** § Order Tags: Field Path, and the Checkbox That Reads Backwards
+
+### "two-sided card prints lines, empty boxes on the back of a card, flat2 paused, letter spacing wider in the studio"
+→ **tool-settings/greeting-card-studio.md** § Two-sided cards: the back-photo hand-off
+
+### "hide a book size, take a book size off sale, pbs_products remove id, saved projects in a hidden size"
+→ **tool-settings/photo-book-studio.md** § Settings (`pbs_products`)
+
+### "template not in my Templates list, cannot edit an MSP template, shared template read only, MSP cards show as 12 products"
+→ **40_PLAYBOOK_UPDATED.md** § A Lab Cannot Edit a Shared Template: It Needs Its Own Copy
+
+### "earliestStart, facefan_upscale_always, pu_color_check, photo-side, handle side, ms_spec, stationery-studio-page, cs_mount"
+→ **tool-settings/** the tool's own page: `calendar-studio.md`, `fan-face.md`, `publication-upload.md`, `tumbler-studio.md`, `mug-studio.md`, `stationery-studio.md`, `coaster-studio.md`
+
 ## Changelog
 - 2026-03-13: Added Shopify Integration section and Shopify scope warning.
 - 2026-03-26: Added MyPixfizz section pointing to 70/71/72 files.
@@ -2758,3 +2811,4 @@ If a site is using a **custom eCommerce integration** (external storefront, not 
 - 2026-11-25: Added the route for AI tools outside the design tool (crop window, photo prints, auto-run) and for the AI image tool endpoint.
 - 2026-11-27: Added 119 routes for the 2026-11-27 sync (working notes 21 to 27 Nov, Phase 1 scan, captcha, Kiosk 1.0.7).
 - 2026-11-30: Added 10 routes for the 2026-11-30 sync (admin import screens, variant labels, preview mounts, AI switch, substrates, prints autoselect, phone cart button, iOS picker, provider template switch).
+- 2026-12-11: Added 17 routes for the 2026-12-11 sync (1 to 11 Dec window): price formula scope, async imports/exports, fulfillment code history and raster PDF, partner job tickets, refulfil order code suffixes, Basic auth throttling, pull-integration limits, upload hardening, tax-exempt products, guest checkout testing, the pixfizz host question, px_rates minimum, OrderHub order tags, two-sided cards, hiding a book size, shared templates, and the new tool settings keys.

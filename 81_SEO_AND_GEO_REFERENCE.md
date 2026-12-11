@@ -149,6 +149,29 @@ This is the platform-truth section. Map each signal to what the platform and tem
 ### Crawlable
 - `[PLATFORM]` Built-in crawler at **Admin → Website Crawls** (`/admin/website_crawls`) generates `sitemap.xml` and `product-feed.json`. The `/site/sitemap` path does not exist; do not assume it. The crawler can be set to run automatically every 24 hours; once existing crawl errors are cleared, leaving it on a daily schedule keeps SEO health maintained without manual re-runs. **Schedule Website Crawl** regenerated `sitemap.xml` within minutes on a 400-URL site, and the crawl report lists products missing a LD+JSON `description` (verified by query, 2026-10-14). A design unpublished from a collection row drops out of `sitemap.xml` at the next crawl; a Pages instance with `admin_only` is left out of it but still renders by direct URL (`50_SHOPPER_TEMPLATE_REFERENCE.md` § 14).
 - `[PLATFORM]` **A site with a custom domain still serves the whole site on `<code>.pixfizz.com`, with no redirect.** Canonical, `robots.txt` and the sitemap all point at the primary domain, which is correct, but internal links on the pixfizz host stay on the pixfizz host. Check in Search Console which host Google selected as canonical before assuming the pixfizz host is indexed. A platform 301 from the pixfizz host to the primary domain is a candidate fix and is not built. *Verified live, 2026-10-12.*
+
+  **Amended 2026-12-11: the 301 is a deliberate no, not a backlog item.** Asked again for a
+  host-level 301 from `<code>.pixfizz.com` to a lab's custom domain, the core developer declined
+  on two grounds: `<site>.pixfizz.com` **should always stay reachable**, because if the custom
+  domain has a DNS problem or the registration lapses there would be no way into the site at all;
+  and **some cart callbacks may assume `<site>.pixfizz.com` is reachable**, so redirecting the
+  host could break checkout paths. Stop offering a 301 as the fix.
+
+  His suggested direction is `robots.txt`: disallow everything when the request is on the
+  `pixfizz.com` subdomain. **That has its own trap, and it is not a clean fix either.** Disallowing
+  the pixfizz host stops Google crawling it, and a host Google cannot crawl is a host whose
+  canonical tags Google cannot read — so URLs already indexed on the pixfizz host can stay in the
+  index with no canonical to consolidate them. Treat this as open: there is no good answer yet.
+  *Stated by the core developer and discussed, 8 Dec 2026; no resolution reached.* **Pending
+  confirmation.**
+
+  **Related, and the reason it keeps coming up:** a lab's **reCAPTCHA site key is bound to the
+  custom domain only**, so registration and guest checkout break for anyone who reaches the store
+  on the `<code>.pixfizz.com` host. That arrived as a support ticket on 8 Dec 2026, and it is the
+  same root condition as the domain-switch failure in `40_PLAYBOOK_UPDATED.md` § Nobody Can
+  Register or Check Out as a Guest After a Domain Change. Until the host question is settled, add
+  `<code>.pixfizz.com` to the reCAPTCHA key's allowed domains at launch, alongside the custom
+  domain.
 - `[SHOPPER]` `no-index` checklist key set to `TRUE` adds a site-wide noindex. Confirm it is OFF on a live store.
 - `[SHOPPER]` **Turning noindex off at launch** means creating the child override `admin/checklist/no-index` = `FALSE` (0 robots meta tags on 5 pages after the write). Then run Admin > Website Crawls > Schedule Website Crawl so `sitemap.xml` picks up new pages and drops redirected ones. *Verified live on a child site, 2026-11-18.*
 - `[SHOPPER]` **Key-name mismatch in the v2 manage admin.** The manage SEO page writes the hide-from-search toggle to `admin/checklist/launch-no-index`, but `html.head` reads `admin/checklist/no-index`. The toggle therefore appears to work in admin and silently does nothing on the storefront, so a pre-launch site can be indexed while the operator believes it is hidden. Until the template is corrected, verify the noindex is actually present in the rendered page source rather than trusting the admin toggle, or set `admin/checklist/no-index` directly.
@@ -435,3 +458,4 @@ For the storefront tagging standard itself and the server-side revenue path, see
 - 2026-11-13: Part H: empty /llms.txt answers 200 with no body; product schema sku format; empty design meta_title doubles the title.
 - 2026-11-21: Launch: turn noindex off with the child override, then schedule a crawl.
 - 2026-11-27: Part F: product JSON-LD `image` falls back to the design image and then the product's main image (static products no longer emit an empty array). Part D Crawlable: designs without a `url_path` are noindex and left out of the sitemap. Part H: third-party SEO plugins loaded through GTM can rewrite page titles.
+- 2026-12-11: AMENDED the custom-domain / `<code>.pixfizz.com` entry: the platform 301 is a deliberate no (the pixfizz host must stay reachable for DNS failure, and cart callbacks may assume it), the `robots.txt` disallow suggestion has a canonical-visibility trap, and a lab's reCAPTCHA site key is bound to the custom domain only so the pixfizz host breaks registration and guest checkout. Pending confirmation.

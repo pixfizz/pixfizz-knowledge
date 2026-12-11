@@ -5,7 +5,21 @@ _Part of the Pixfizz Tool Settings Reference. How the mount works, what Yes / Wi
 _Last updated: 2026-11-24_
 
 ## Current version
-0.4.0 live on the Shopper parent since 19 Nov 2026.
+0.5.1 reserved 10 Dec 2026. Previously 0.4.0, live on the Shopper parent since 19 Nov 2026.
+
+**New in 0.5.1 — a page mount, as well as the per-template option mount.** A second snippet,
+`product/stationery-studio-page`, mounts the studio on a Pages page instead of on a product template.
+It takes three arguments:
+
+| Setting | What it does | Change it yourself? |
+|---|---|---|
+| `ss_product` | The stationery product the page sells | **With care**: must be a real product id on your site |
+| `ss_theme` | The design theme the page opens on | **With care** |
+| `ss_collection` | The collection the page loads designs from | **With care**: must name a collection on your site |
+
+Use it where a lab wants a stationery landing page (for example a notebooks page) rather than the
+studio sitting behind one product template. The existing `ss_mount` option install is unchanged.
+Tool-level. *From the release reservation, 10 Dec 2026; not verified live.*
 
 As recorded on 3 Nov 2026: Status: live, version 0.3.3 (as of the CHANGELOG; the snippet header reads 0.3.0 and loads the 0.3.3 asset). Snippet: `product/stationery-studio`. Mount option: `ss_mount` (hidden Text template option, one per stationery template). Prefix: `ss_`.
 
@@ -56,3 +70,4 @@ Things that are not set here:
 ## Changelog
 
 - 2026-11-24: Page created from `28_TOOL_SETTINGS_REFERENCE.md` section 6 (one page per tool). Current version and changes since 3 Nov added from the tool source and CHANGELOG.
+- 2026-12-11: Current version 0.5.1 (reserved 10 Dec 2026): new page mount snippet `product/stationery-studio-page` taking `ss_product`, `ss_theme` and `ss_collection`, for a Pages instance instead of a product template.

@@ -13,6 +13,10 @@ _Last updated: 2026-11-27_
 - Must return a numeric price.
 - Used for product pricing and option/variant pricing.
 
+### What is in scope, and what was removed (Nov 2026 batch-loading series)
+- **`website` is no longer a global inside price functions; it is passed explicitly.** A performance series that landed 29 Nov to 1 Dec 2026 (batch-loading for Liquid) removed the implicit `website` global from price functions and now passes the website in. A formula that referenced `website` directly on the assumption it was always in scope is the shape at risk. Platform-level (Pixfizz CMS). *Reported in the weekly dev summary, 4 Dec 2026; not verified by query — test any formula that names `website` before trusting it.*
+- **A price formula is parsed once per process, not once per evaluation.** Since 29 Nov 2026 the formula is parsed a single time per process and the parsed form reused. Consequence to keep in mind: a formula is no longer re-read mid-process, so a change saved in the admin is not guaranteed to take effect for a running process until it recycles. Platform-level (Pixfizz CMS). *Reported in the weekly dev summary, 4 Dec 2026; not verified by query.*
+
 ## Where to paste a pricing formula
 Pricing formulas are set on the **Product Attribute** in the admin:
 - Go to **Products** → open the product → open the **Product Attribute** (the specific size/variant, e.g. "4x6 Glossy")
@@ -1034,3 +1038,4 @@ Template-level (Shopper uploader asset) with a product custom field.
 - 2026-11-20: Extra Fees, minimum order: the amount lives in the fee formula (twice), not the checklist snippet; pointer to the light cart pop-up bypass.
 - 2026-11-21: Automatic Discounts, Key rules: acts on the cart total only (line and page prices keep the full price), `auto_discounts` in `/v1/carts/_mine.json` only for applying discounts, formula history on the admin edit page, `regular_pricing` does not cover it, the Sale Prices extension (`px-sale`) and its one-cent rounding difference. Uploader Price Cards: every pricing mode ships in `pricing.js` the same release, with the three-step check including a till test.
 - 2026-11-27: Automatic Discounts, Key rules: `line.price` is the line total; a promo code guard also blocks gift voucher redemptions. Test Orders: gift voucher amount from the face value variant, issued at fulfillment.
+- 2026-12-11: What pricing formulas are: new § What is in scope, and what was removed — `website` is no longer a global in price functions (passed explicitly since the 29 Nov to 1 Dec batch-loading series), and a price formula is parsed once per process.

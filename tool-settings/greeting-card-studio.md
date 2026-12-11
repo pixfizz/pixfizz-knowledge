@@ -17,6 +17,35 @@ As recorded on 3 Nov 2026: Status: live, version 0.6.13 (as of the CHANGELOG). S
 
 *Checked against docs/releases/0.7.11-unreleased on 24 Nov 2026.*
 
+## Two-sided cards: the back-photo hand-off, and why `flat2` was pulled twice
+
+**A `flat2` (flat two-sided) design whose template art is cut for two photo windows needs the studio
+to hand off a photo for each window.** Where the studio handed off only the front photo and no back
+photos, production printed lines across the photo and empty boxes on the back of the card. The
+template was right; the hand-off was short. This is the failure behind two separate pauses of
+two-sided selling in December 2026 (17 designs on the Shopper parent on 4 Dec, and the same designs
+on one client site on 5 Dec), each time by removing the `flat2-p` / `flat2-l` roles from
+`gcs_products` rather than by touching the designs.
+
+Checks worth keeping:
+
+- **Count the windows in the template art, then count the photos the studio hands off.** A mismatch
+  shows up as empty boxes or stray cut lines on the printed card, not as an error anywhere.
+- **Verify against the platform's own page render, face by face**, not against the studio preview. The
+  fix was confirmed by comparing 212 real hand-offs with every face within 1% of the platform render.
+- **Letter-spaced words must use the template kerning as printed.** Separately, a name set with letter
+  spacing rendered 26% wider in the studio than on the printed card across 41 designs, because the
+  studio was not applying the template's kerning.
+
+Tool-level. *From the studio's own release notes and verification runs, 4 to 11 Dec 2026. Fixed in the
+releases that followed; recorded here because the shape recurs whenever a new two-sided design is
+added.*
+
+**Pending confirmation, carried from the 2 Dec weekly scan:** greeting card output was reported to
+differ between the studio, the advanced editor and production, with 54 designs at a lab awaiting
+validation. Whether the back-photo hand-off above is the whole of that, or only part, is not
+established.
+
 ## Settings
 
 Verified against the tool source on 3 Nov 2026, with later corrections dated in the changelog of `28_TOOL_SETTINGS_REFERENCE.md`. Where the section above disagrees, the section above is newer.
@@ -97,3 +126,4 @@ Not yet confirmed: Defaults come from the tool documentation and are not confirm
 ## Changelog
 
 - 2026-11-24: Page created from `28_TOOL_SETTINGS_REFERENCE.md` section 6 (one page per tool). Current version and changes since 3 Nov added from the tool source and CHANGELOG.
+- 2026-12-11: New § Two-sided cards: the back-photo hand-off, and why `flat2` was pulled twice — a `flat2` design with two photo windows needs a photo handed off per window, pausing a card type is done by removing its role from `gcs_products`, verify face by face against the platform page render, and letter-spaced words must use the template kerning. Studio-vs-editor-vs-production output difference still pending.
