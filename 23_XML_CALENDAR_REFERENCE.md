@@ -745,6 +745,11 @@ their print files (`pdfinfo -box`). Read the boxes of a real file rather than th
 
 *From a photo lab onboarding (the lab's print files and spec sheet read), 2026-11-17.*
 
+## Holiday Red Days Without a Caption Field, and Calendar Ids After a Site Move (2026-12)
+
+- **No `fill:website-calendar` element is needed for a red day.** A `set-color` calendar transformation with `calendar_type: website` and `website_calendar_code: <code>` (element_name `day`) colors the day number on its own. It applies only when the project is created with `book[calendars][]=<site calendar id>`, and only at render: the saved page XML keeps the template color. *Verified by production render, 2026-12-09.*
+- **Calendar ids are per site and do not travel with a CMS move.** Admin calendars (`/site/<site>/admin/calendars`) have per-site ids. A CMS backup imported onto another site keeps every hard-coded id from the source, so a studio page or `book[calendars][]` value then points at the old site's calendar: no holidays, nothing printed, no error. After any CMS move, compare every hard-coded calendar id with the target site's list. *Verified by query, 2026-12-03 and 2026-12-09.*
+
 ## Changelog
 - 2026-04-03: Created from platform documentation and annotated real-world examples provided by Pixfizz. Covers definition attributes, set parameters, full dates vocabulary, foreachdate, named sequence patterns, and three annotated examples.
 - 2026-06-30: Documented week-number triggering for calendar transformations.
@@ -755,3 +760,4 @@ their print files (`pdfinfo -box`). Read the boxes of a real file rather than th
 - 2026-11-09: Per-Page Photo Layouts: adding an image to a calendar grid page by editor script (prints, transparency kept); no platform fill for a per-day user image.
 - 2026-11-21: Calendar Element Tags, Fills and Transformations: `month-name` language not verified, use `set-text` for non-English months. New § Read the Lab's Production File Before Building a Calendar (spread vs sheet vs joined file layout, spec-sheet bleed may be the safe zone, read the TrimBox).
 - 2026-11-27: The printed page is the one named in the definition's page types. Example of per-month artwork in a pre-made spiral calendar. Site holiday calendars: admin route, CSV import format, check stored dates after import (one-day-early dates seen, cause not confirmed), hand edit of one date, one caption line per ticked calendar. Calendar transformations are written into the project as plain text, so saved text is what prints; editor autofill fills placeholder frames only. Check a calendar product's pages without an order.
+- 2026-12-11: New § red days via set-color without a caption field; calendar ids are per site and break after a CMS move.

@@ -1772,6 +1772,13 @@ customer has no access to the image or project.
 
 ---
 
+## 13k. Admin Products and Variants by API (2026-12)
+
+- **Static product create.** `POST /v1/admin/products.json?sitename=<site>`, form-encoded `product[name]`, `product[code]`, `product[price]` and no `product[print_product_id]`, from a logged-in admin session, creates a static product. It works on a site with no Shopper template (a Shopify-type site), where the Static Product Importer does not exist. With no `product[category]` the category is stored as the literal string `category`: send a real one. Defaults: `track_inventory` false, units 1 to 1000, fulfillment null, description empty. *Verified by query, 2026-12-01.*
+- **Variant values: published and default.** `PUT /v1/admin/variant_values/<id>.json?sitename=<site>` with `variant_value[published]=0` unpublishes a value; `variant_value[default]=1` makes it default. A new default does not clear the old one: send `variant_value[default]=0` to the old default too. *Verified by query, 2026-12-01.*
+- **A child variant type gets its trigger on create.** `POST /site/<site>/admin/products/<id>/variant_types` accepts `variant_type[parent_id]` and `variant_type[trigger_value_id]` (not on the form). `export_all` then carries `trigger_value_code`, and an import onto another product rebuilds parent, child and trigger. *Verified by query, 2026-12-01.*
+- **`/v1/galleries/_mine.json` rows** carry `id, code, name, created_at, preview, custom, links`; `preview` is a 250 px thumbnail of the first image. *Verified by query, 2026-12-02.*
+
 ## Changelog
 - 2026-03-30: Initial version. Compiled from Pixfizz platform documentation: Pixfizz API Documentation, Create Order API Endpoint, Callbacks from Fulfillment Partners, Creating a Project, Dynamic Design Previews, Custom eCommerce CMS Integration Notes.
 - 2026-06-15: Documented login-capable vs external user creation (external_id / external_source param makes a user external; omit for login-capable accounts; merge to repair). Documented preview resolution cap (width 1200, lower quality) and the production-quality /v1/pages/<id>.jpg?fulfillment=true endpoint (superadmin-only).
@@ -1799,3 +1806,4 @@ customer has no access to the image or project.
 - 2026-11-30: § 13g Create: switch an existing product onto a provider template with `print_product_id`.
 - 2026-12-04: § 8a status filter on the admin orders list, admin order read with orderlines and the orderlines endpoint, fulfillment-generated files not exposed (pull integrations use § 5).
 - 2026-12-11: HTTP Basic Auth: failed-login throttling now covers Basic auth; the first version broke live email+password integrations and the core developer expects plain email/password Basic auth to stop being supported — move integrations to API keys. Production files for a pull integration: AMENDED — files generated with `POST /v1/books/<id>/files.json` run outside the order context so order-referencing fulfillment transformations do not run, and order (re)fulfillment is not exposed through the API. § 6 upload: non-images refused in `/upload/image`, internal addresses refused for the URL form, blobs served with script-blocking headers. § 13j: added a "not a supported public API" banner — kept public because the endpoint runs in the customer's own browser session so documenting it adds no exposure, but it carries no stability guarantee; whether it stays public is pending Pixfizz confirmation.
+- 2026-12-11: New § 13k: static product create by API (category literal), variant value published/default, child variant trigger on create, `_mine.json` row fields.

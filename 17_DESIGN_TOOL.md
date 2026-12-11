@@ -1652,6 +1652,12 @@ Platform event. *Confirmed by Pixfizz, 2025-05; not re-tested by query.*
 - Fetching `/v1/themes/<id>/preview.svg` yourself and showing it as an image loses every external `<image href>` (scene photos, icons). Use the component. *Verified by test, 2026-11-11.*
 - **A slow first slide is often a heavy design.** The preview fetches the SVG on every option change; a design with full-size background art embedded returned 822 KB, while another design on the same product returned 4 KB. Check the SVG size of the slow design before treating the preview as broken; the fix is lighter artwork in that design. *Verified by query, 2026-11-10.*
 
+## Findings 2026-12 (uploaded PDFs, scripted moves, foil masks)
+
+- **An uploaded print-ready PDF is not clipped to its trim.** A customer PDF placed on a design page is drawn at 100%, centred on its full MediaBox, not clipped to its BleedBox or TrimBox. If the template bleed is larger than the artwork's bleed, the extra band shows the artwork's slug, crop marks included. On a two-sided product laid out as a spread, each output page also draws the neighbouring side one page width away, so its slug lands in this page's bleed. The output carries a correct TrimBox but no crop marks. Set the template bleed to the local standard, do not lay out front and back as a spread, and never assume uploads are clipped. *Verified by reading one production file, 2026-12-01.*
+- **Moving an element from a script.** In `/v1/editor` (`editor.store`), a page element's `update({x, y})` moves it in the page's own units (mm on an mm template), and the move is saved with the book. *Verified by query, 2026-12-07.*
+- **A foil mask page.** A cover set with `output-name="Foil"`, bleed 0, text only and no color attribute renders the text `#000000` on white: that page is a black foil mask. *Verified, 2026-12-07.*
+
 ## Changelog
 - 2026-03-30: Created from master platform documentation export.
 - 2026-04-23: Added font licensing rule for editor embedding (digital/print embedding license required, not web font license).
@@ -1681,3 +1687,4 @@ Platform event. *Confirmed by Pixfizz, 2025-05; not re-tested by query.*
 - 2026-11-25: Added "AI tools outside the design tool": `image-adjust-tool-ai-tools` and `dpi` on `<px-image-upload>` (crop window), `ai_tools` in the photo prints component settings, `ai-tool` auto-run on upload, and the sign-in and token rules.
 - 2026-11-27: AI tools: how the `ai-tool` attribute behaves (value, gallery, size, guests, error texts, remove_background and cartoon results). Editor CSS: page shadow drawn twice; new subsection on masks (where customers find them, emask, styling recipe). Driving the editor: two-page spreads list the neighbor page's elements, `replace` is true on every image (use `placeholder`), clear `placeholder` when writing text, never set `placeholder` on artwork, image `border` is in mm. New section Design Pages, Backgrounds and Layouts (book page types cycle, Add Missing makes blank pages, design-owned layouts and tags, page background attribute, Full-Page Background, Backgrounds Link, editor cover wider by the spine). Mobile Editor CSS: phone header grows when a page is open.
 - 2026-11-30: Editor Buttons: the phone header cart button has no label; "Done" label recipe and the Custom CSS loading check.
+- 2026-12-11: New § Findings 2026-12: uploaded PDFs not clipped to trim (slug and spread leak), moving an element from script, foil mask page.

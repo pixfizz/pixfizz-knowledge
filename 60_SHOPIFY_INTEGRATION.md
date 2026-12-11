@@ -1046,6 +1046,15 @@ Variant-value image swatches in the Shopify modal take the image's natural width
 
 **Images inside the Personalize window are capped.** The window's product CSS caps `.card img` with `max-height: calc(100vh - 170px) !important`. A preview or tool that sizes images in percent inside `.card` (Live Finish does) is cut short on wide, short windows. Reset it scoped to the tool, for example `.card .lf-stage img { max-width: none !important; max-height: none !important; }` (the Shopify master's Live Finish snippet carries this since 2026-11-25). See `27_LIVE_FINISH_AND_3D_PREVIEWS.md` § 2.9.
 
+## 20. Findings 2026-12 (setup, collaborator access, Horizon)
+
+- **One Pixfizz site per Shopify store.** Each Shopify + Pixfizz store gets its own Pixfizz site, created by Pixfizz under the Shopify integration master, with its own custom host on the store's domain and its own secrets. A Shopify store is never attached to an existing Shopper site; a lab with a Shopper site and Shopify stores has one site for each.
+- **Static products on a Shopify-type site** are created by API (`61_PIXFIZZ_API.md` § 13k), since the Shopper Static Product Importer does not exist there.
+- **Metafield values as a collaborator.** From a logged-in Shopify admin tab, reads (`products.json`, `metafields.json`) work but `POST /store/<handle>/products/<id>/metafields.json` answers 403 CSRF, so values go in by hand on each product page. Multi-variant products show Variant metafields before Product metafields: target the field under the "Product metafields" heading. The page keeps re-rendering for 10 to 17 s after load; a value typed before it settles is lost with no error. Replace the auto-filled `custom.<name>` namespace with `pixfizz.<key>`. *Verified, 2026-12-04.*
+- **Horizon cart redraws drop the Pixfizz preview.** Quantity change, removal and the drawer morph the cart section from server HTML; the `<style onload>` handler does not fire again and the product image comes back. Fix used: mark the image link with the project id and restore a cached preview (`Pixfizz.Shopify.loadProjectPreview`) from a MutationObserver (childList plus `src`), using `setTimeout`, not `requestAnimationFrame`. Option addon lines render best as Horizon's native nested rows (`cart-items__nested-line`, `data-parent-key` = parent line key), so Horizon removes them with the parent. Products without images need a placeholder `<img>`. *Verified live, 2026-12-11.*
+- **A Shopify-type child site can override a master asset** by uploading an asset with the same name; `asset_url` then resolves to the child copy, and master releases stop reaching that site. *Verified, 2026-12-11.*
+- **Draft Shopify products preview only with the published theme and default template.** Test a theme template on an active product with `?view=<suffix>&preview_theme_id=<id>`. `productDuplicate` copies inventory tracking on: a duplicate with tracked 0 stock can show sizes unavailable until tracking is turned off. *Verified, 2026-12-11.*
+
 ## Changelog
 - 2026-03-13: Initial version. Compiled from public docs + working cart page (Dawn, inline_asset_content variant).
 - 2026-03-21: Added Dawn button innerHTML overwrite troubleshooting entry (§11).
@@ -1072,3 +1081,4 @@ Variant-value image swatches in the Shopify modal take the image's natural width
 - 2026-11-13: Cart handling: addon lines are separate per unit quantity; cleanup must remove every addon line for a project (double billing fixed 2026-11-09); a child page cannot override a master page at the same URL.
 - 2026-11-21: § 6 new subsection: Editor CSS on a Shopify + Pixfizz site (`style/editor.css` route works, edited in admin).
 - 2026-11-27: § 13 read the pickup name from `shopify_shipping_service` on a real order, Assign then Refulfill. § 19 the Personalize window caps `.card img` height; reset it scoped to the tool.
+- 2026-12-11: New § 20: one Pixfizz site per store, static products by API, metafield values as a collaborator, Horizon cart redraws and addon rows, child asset override, draft product preview, duplicate inventory tracking.

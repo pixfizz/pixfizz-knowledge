@@ -377,8 +377,8 @@ If a site is using the **Shopify deployment path**, Shopper files are non-author
 → **18_ADMIN_NAVIGATION.md** § Products (Static Product Importer)
 
 ### "Inventory tracking / stock levels / out of stock / product availability?"
-→ **50_SHOPPER_TEMPLATE_REFERENCE.md** § Inventory Tracking
-→ **18_ADMIN_NAVIGATION.md** § Inventory Management
+→ **18_ADMIN_NAVIGATION.md** § Inventory Management (where the count is set and when it is deducted)
+→ **50_SHOPPER_TEMPLATE_REFERENCE.md** (only the Static Product Importer CSV columns `track_inventory` / `current_inventory`)
 
 ### "Login modal / sign in from editor / design tool login?"
 → **17_DESIGN_TOOL.md** § Login Modal
@@ -693,8 +693,10 @@ If a site is using a **custom eCommerce integration** (external storefront, not 
 ### "Which order notification email fires when? / BCC on confirmation / Fulfilled vs Shipped email?"
 → **32_ORDER_LIFECYCLE.md** § Which notification email fires when
 
-### "OrderHub site stock / inventory overwritten / where to edit stock?"
-→ **45_ORDERHUB.md** § Stock on OrderHub Sites: OrderHub Owns the Count
+### "Where do I edit stock? / OrderHub site stock / inventory overwritten?"
+Decide who owns the count first.
+→ Stock managed in Pixfizz (the default): **18_ADMIN_NAVIGATION.md** § Inventory Management (one product, on the Product Attribute) and **70_MYPIXFIZZ_OVERVIEW.md** Catalog Manager (bulk)
+→ Stock managed in OrderHub: **45_ORDERHUB.md** § Stock on OrderHub Sites: OrderHub Owns the Count
 
 ### "Changed a template but existing projects still have the old size / refulfill uses old geometry?"
 → **19_XML_TEMPLATE_REFERENCE.md** § Template Changes Do Not Reach Existing Projects
@@ -2767,6 +2769,99 @@ If a site is using a **custom eCommerce integration** (external storefront, not 
 ### "earliestStart, facefan_upscale_always, pu_color_check, photo-side, handle side, ms_spec, stationery-studio-page, cs_mount"
 → **tool-settings/** the tool's own page: `calendar-studio.md`, `fan-face.md`, `publication-upload.md`, `tumbler-studio.md`, `mug-studio.md`, `stationery-studio.md`, `coaster-studio.md`
 
+### "product nil in html.head, detect a product page in the head, request.path site product"
+→ **50_SHOPPER_TEMPLATE_REFERENCE.md** § 27 Findings 2026-12
+
+### "change password form in account, where customers set a new password, password reset only"
+→ **50_SHOPPER_TEMPLATE_REFERENCE.md** § 27 Findings 2026-12
+
+### "rename a service or page, header menu snippet navigation/style, menu not in manage navigation"
+→ **50_SHOPPER_TEMPLATE_REFERENCE.md** § 27 Findings 2026-12
+
+### "size picker extra UI disappears, spk-group, size picker re-renders, MutationObserver"
+→ **50_SHOPPER_TEMPLATE_REFERENCE.md** § 27 Findings 2026-12
+
+### "renamed a design, old product links, theme slug, canonical shows old slug"
+→ **50_SHOPPER_TEMPLATE_REFERENCE.md** § 27 Findings 2026-12
+
+### "prints page opens the upload window by itself, stop upload dialog auto-open, triggerUploadDialog"
+→ **50_SHOPPER_TEMPLATE_REFERENCE.md** § 27 Findings 2026-12
+
+### "favorites and order bar gone from gallery page, gallery-show-v2 override, gallery-shop include"
+→ **50_SHOPPER_TEMPLATE_REFERENCE.md** § 27 Findings 2026-12
+
+### "checkout blocked, three state fields, Canada province required, address form after switching to delivery"
+→ **50_SHOPPER_TEMPLATE_REFERENCE.md** § 27 Findings 2026-12
+
+### "upload window skin not applied, px-ud-gallery CSS, specificity"
+→ **26_CUSTOM_DESIGN_TOOLS.md** § Findings 2026-12
+
+### "photo upload limit 50 MB, large file refused, raise max upload size"
+→ **26_CUSTOM_DESIGN_TOOLS.md** § Findings 2026-12
+
+### "thumbnail 404 right after upload, thumbnails object not string, crop tool unstyled buttons"
+→ **26_CUSTOM_DESIGN_TOOLS.md** § Findings 2026-12
+
+### "studio finds no designs in collection, collection missing from theme_categories.json"
+→ **26_CUSTOM_DESIGN_TOOLS.md** § Findings 2026-12
+
+### "create static product by API, product category shows category, set variant value default or unpublish by API, child variant trigger"
+→ **61_PIXFIZZ_API.md** § 13k
+
+### "description is too long 1024, import 500 asset already exists, import twice -1 codes, publish link wrong design, print_themes range"
+→ **18_ADMIN_NAVIGATION.md** § More Admin Screens and Form Routes (2026-12)
+
+### "snippet code printed as text after template copy, custom_script shown raw, import field definitions first"
+→ **18_ADMIN_NAVIGATION.md** § More Admin Screens and Form Routes (2026-12)
+
+### "rename a custom field, custom field name read-only"
+→ **51_CUSTOM_FIELDS_REFERENCE.md** § Custom Field Definitions Cannot Be Renamed
+
+### "page color for a whole book, recolor all pages, background color option"
+→ **22_OPTION_VARIANT_RENDERING.md** § Findings 2026-12
+
+### "design option switches layouts, handle side layouts, layout_id after design copy, element_opacity frame stays hidden"
+→ **22_OPTION_VARIANT_RENDERING.md** § Findings 2026-12
+
+### "collection filter shows the same size twice, 20X16 and 20x16"
+→ **22_OPTION_VARIANT_RENDERING.md** § Findings 2026-12
+
+### "cart and checkout down after editing an extra fee, 501 application error on cart, rush fee condition"
+→ **30_PRICING_ENGINE.md** § Extra Fee formulas that break the cart (2026-12)
+
+### "show percentage off next to discount, promo percent badge, percentage per product multiplier"
+→ **30_PRICING_ENGINE.md** § Showing a promo code's percentage in the cart (2026-12)
+
+### "uploaded file URL 403 on pixfizz host, fz signature per host, HTTP destination Authorization header raw JSON, line.sku blank"
+→ **31_FULFILLMENT_ENGINE.md** § Findings 2026-12
+
+### "uploader adds to cart without approval, approval_text, prints mode cart quantity, max units 1 wrong price, full parent sheet"
+→ **33_PX_RATES_PRICE_CARDS.md** § Findings 2026-12
+
+### "uploaded PDF shows crop marks in bleed, other side in bleed, print-ready PDF not clipped"
+→ **17_DESIGN_TOOL.md** § Findings 2026-12
+
+### "DPI cannot be more than 600, shrink drops words with letter spacing, shrink minimum size, preview-01 page"
+→ **19_XML_TEMPLATE_REFERENCE.md** § Findings 2026-12
+
+### "holidays not red, calendar without caption field, set-color website calendar, holidays gone after site move"
+→ **23_XML_CALENDAR_REFERENCE.md** § Holiday Red Days Without a Caption Field
+
+### "Live Finish slow or crashes with zoom, loose mounting, filter before mask foil edge"
+→ **27_LIVE_FINISH_AND_3D_PREVIEWS.md** § Findings 2026-12
+
+### "one print size could not be added to the cart, books.json 500 on one size"
+→ **40_PLAYBOOK_UPDATED.md** § One Print Size Says "Could Not Be Added to the Cart"
+
+### "Shopify Horizon cart loses preview, addon lines in Horizon cart, metafield values as collaborator CSRF, one Pixfizz site per Shopify store"
+→ **60_SHOPIFY_INTEGRATION.md** § 20 Findings 2026-12
+
+### "block pixfizz.com subdomain in robots.txt, robots.txt per host, request.host"
+→ **81_SEO_AND_GEO_REFERENCE.md** Part I: Host-Based robots.txt
+
+### "Photo Book Studio start at N pages, PBS.state"
+→ **tool-settings/photo-book-studio.md** § Page script hooks
+
 ## Changelog
 - 2026-03-13: Added Shopify Integration section and Shopify scope warning.
 - 2026-03-26: Added MyPixfizz section pointing to 70/71/72 files.
@@ -2812,3 +2907,4 @@ If a site is using a **custom eCommerce integration** (external storefront, not 
 - 2026-11-27: Added 119 routes for the 2026-11-27 sync (working notes 21 to 27 Nov, Phase 1 scan, captcha, Kiosk 1.0.7).
 - 2026-11-30: Added 10 routes for the 2026-11-30 sync (admin import screens, variant labels, preview mounts, AI switch, substrates, prints autoselect, phone cart button, iOS picker, provider template switch).
 - 2026-12-11: Added 17 routes for the 2026-12-11 sync (1 to 11 Dec window): price formula scope, async imports/exports, fulfillment code history and raster PDF, partner job tickets, refulfil order code suffixes, Basic auth throttling, pull-integration limits, upload hardening, tax-exempt products, guest checkout testing, the pixfizz host question, px_rates minimum, OrderHub order tags, two-sided cards, hiding a book size, shared templates, and the new tool settings keys.
+- 2026-12-11: Added 31 routes for the second 2026-12-11 commit (findings 21 Nov to 11 Dec). Made the stock route a decision route (Pixfizz-managed vs OrderHub-managed) and pointed the inventory route at 18 § Inventory Management first.

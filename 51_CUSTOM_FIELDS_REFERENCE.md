@@ -1147,6 +1147,10 @@ This one matters because Shopper generates its shop index from **all** collectio
 so a private or corporate collection is publicly listed by default unless something
 hides it. Test on one collection before promising it to a client.
 
+## Custom Field Definitions Cannot Be Renamed (2026-12)
+
+The edit screen of a definition shows Name and Type read-only; only Description and Public can change. To "rename" a field, create a new definition with the right name, move the values over, and mark the old one as not used before deleting it. Before creating a field a tool will read, check the exact name the tool expects in its source. Screens: `/site/<site>/admin/custom_field_definitions?type=Product` (list), `.../custom_field_definitions/new?type=Product` (new), `.../custom_field_definitions/<id>?type=Product` (one). *Verified, 2026-12-03.*
+
 ## Changelog
 - 2026-06-01: Added Collection field sub_collections_position (subcollection render order).
 - 2026-06-30: Added hide_from_search boolean (Product + Design) — excludes a product/design from the storefront search flyout. Deployed platform-wide on Shopper.
@@ -1172,3 +1176,4 @@ hides it. Test on one collection before promising it to a client.
 - 2026-11-21: Key Notes: product booleans as the string `"false"`, checkout example (`shipping_unavailable` blocks delivery) and the fix by importing the definitions, no re-save; Product Attributes is the Product object. Product: CORRECTED `do_not_save` (project still created and added to the cart, only kept out of saved projects; product-level only); `shipping_unavailable` string caveat. Collection: `help_video` is the entry-card slot on `pdp_layout` size pages; `hide_pricing` does not reach static product cards.
 - 2026-11-27: Key Notes: type change narrowed (delete and recreate is the safe route; an in-place change worked on an empty field and on a field with values (kept), pending confirmation for every type pair); a `snippet` user field is not in the admin user form; custom type codes take underscores, not dashes.
 - 2026-11-30: Definition archives: import screen given as the confirmed `custom_field_schemas` URL.
+- 2026-12-11: New § definitions cannot be renamed (Name and Type read-only), with the screens.

@@ -134,9 +134,11 @@ copies, forecast `2.00 * 3 + 1.00 * 3 = 9.00`.
   collection of cut-print designs, and one design can sit in two collections.
 
 Platform-level (pricing engine), with the prints flow template-level (Shopper 24). *Verified by
-query (price forecast) on a client site, 2026-10-05.* Not verified: a cart and orderline test
-of the same formula; run one before reporting a product as done (see the save-is-not-proof note
-in § `value` and `quantity` Are Both In Scope).
+query (price forecast) on a client site, 2026-10-05.* *Verified in the cart, 2026-12-02:* a
+variant value priced `21.00 * cut_print_quantity` on an 8x10 at `6.99 * cut_print_quantity`, 2
+copies, gave $55.98 in the prints flow and on the cart line, with the variant shown on the line.
+Still run a cart test on each new product before reporting it done (see the save-is-not-proof
+note in § `value` and `quantity` Are Both In Scope).
 
 ---
 
@@ -752,6 +754,22 @@ Stated from a client call, not independently verified.
 
 ---
 
+### Extra Fee formulas that break the cart (2026-12)
+
+- **A fee formula is rendered on every cart and checkout load, even when its condition is false.** A formula the platform cannot handle returns HTTP 501 "Sorry, Application error" on `/site/cart` and `/site/checkout` for every shopper. Output that is not a number (for example a JSON string) gives HTTP 500 on checkout.
+- A formula using whitespace-control tags (`{%- -%}`) together with `{% for line in cart.orderlines | page_size: 1000 %}` gave 501 even with the condition false; the same logic with plain tags and no `page_size` works. Which of the two is the trigger was not isolated.
+- `[(orderlines_total - orderlines_discount) * 0.20, 15.0].max` works as fee output.
+- Shopper standard rush (radios `cart[custom][rush]`, values `"0"` and `"on"`): in the fee, rush chosen reads as boolean `true`. Gate with `{% if cart.custom.rush == true %}`; `== 'on'` never matches.
+- `line.product.code` is the cut print product code for cut print lines and the design product code for design lines.
+- Saving a fee by script: post the form that holds `extra_fee[formula]`; the first form on the edit page is the delete form.
+- **Rule:** build every new fee on a test site first, load `/site/cart` and `/site/checkout` with an item in the cart, then copy it to the live site.
+
+*Verified live on two sites, 2026-12-04.*
+
+### Showing a promo code's percentage in the cart (2026-12)
+
+Cart Liquid gives the applied code (`cart.promocode_code`) and the money off (`cart.discount`), not the code's own percentage; orders store only the amounts. To show "25% off", derive it: `cart.discount | times: 100.0 | divided_by: cart.orderlines_total`, snap to the nearest 5 and show it only within 0.5 points, which hides it for gift vouchers and fixed-amount codes. `round` with no argument prints a whole number. In the admin promo form, "a percentage per product is deducted" is stored as a multiplier (`"percentage": 0.75` means 25% off). *Verified live, 2026-12-01.*
+
 ## Shipping Rate by Cart Content Inside One Shipping Service
 
 Platform-level (shipping formula). One shipping service can charge a cheaper ladder when the
@@ -1039,3 +1057,4 @@ Template-level (Shopper uploader asset) with a product custom field.
 - 2026-11-21: Automatic Discounts, Key rules: acts on the cart total only (line and page prices keep the full price), `auto_discounts` in `/v1/carts/_mine.json` only for applying discounts, formula history on the admin edit page, `regular_pricing` does not cover it, the Sale Prices extension (`px-sale`) and its one-cent rounding difference. Uploader Price Cards: every pricing mode ships in `pricing.js` the same release, with the three-step check including a till test.
 - 2026-11-27: Automatic Discounts, Key rules: `line.price` is the line total; a promo code guard also blocks gift voucher redemptions. Test Orders: gift voucher amount from the face value variant, issued at fulfillment.
 - 2026-12-11: What pricing formulas are: new § What is in scope, and what was removed — `website` is no longer a global in price functions (passed explicitly since the 29 Nov to 1 Dec batch-loading series), and a price formula is parsed once per process.
+- 2026-12-11: Cut prints: per-copy variant price now verified in the cart. Extra Fees: formulas that break the cart (501/500), rush gate, fee output, test-first rule. Promo code percentage in cart Liquid and the per-product multiplier.

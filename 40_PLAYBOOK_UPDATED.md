@@ -1045,6 +1045,14 @@ collapse them for the lab's view is **pending confirmation** — it was asked an
 
 *Reported by a lab and answered, 9 to 10 Dec 2026.*
 
+## One Print Size Says "Could Not Be Added to the Cart": Check the Product's Template Exists
+
+**Symptom:** on the multi-size prints page one size shows "Your prints could not be added to the cart. Please try again." while the others work; `POST /v1/books.json` returns 500 `{"error":"Application error"}`.
+
+**Cause found:** the Product Attribute's Template (`print_product_id`) pointed to a template that still appears in the dropdown but returns 404 on the site's admin; the real template with the same code had no product linked.
+
+**Check:** read the product's `print_product_id` and open `admin/print_theme/product/<id>`; compare with a working size. **Fix:** relink the product to the right template on its admin page and re-test the add to cart. Changing the template's maximum cut print quantity does nothing. *Verified on a client site, 2026-11-30.*
+
 ## Changelog
 - 2026-03-21: Initial content from platform documentation export.
 - 2026-04-23: Added CSS snippet logs diagnostic note, password reset Liquid deprecation pattern, fulfillment template DPI failure, URL reserved parameter 404 gotcha, Stripe pending-without-payment issue, FTP original files intermittent failure.
@@ -1072,3 +1080,4 @@ collapse them for the lab's view is **pending confirmation** — it was asked an
 - 2026-11-27: REPLACED the iOS HEIC entry with "iOS: Nothing Happens After Picking Many Photos" (picker wait on every iPhone and iPad, upload dialog notice, advice). New: page shows only header and footer from an inline script closed with `<\/script>`; a link crawl logs itself out; empty filter links after unpublishing a product family; registration and guest checkout broken after a domain change (reCAPTCHA domains); "unsupported characters" from hidden emoji or stacked hairline images.
 - 2026-11-30: iOS picker wait: nothing drawn by the page is visible, the notice screen is left on tap, when the notice shows; no spinner on iPhone.
 - 2026-12-11: New § A Lab Cannot Edit a Shared Template: It Needs Its Own Copy (copy, unpublish the shared originals, republish; a copy stops inheriting updates; MSP and own sets are separate templates per size and orientation; `is_group` pending).
+- 2026-12-11: New § one print size cannot be added to the cart: product linked to a missing template.

@@ -104,8 +104,13 @@ Not yet confirmed: The default of `pbs_default_product` and the exact meaning of
 - **Cover designs carry a "Cover color" design option.** Without `hide_from_cart` it prints "Cover color: <name>" in the cart. Printed covers should hide it from the cart; only material covers show it. Set it in the cover design exports so it travels with them. *Verified live, 2026-11-23.*
 - **The studio does not yet read photos inside a group (`<g>`) or a page background (`src` on `<page>`).** Designs that use either show in the studio without them. Check designs for groups and page backgrounds before installing. *Verified by reading source, 2026-11-26.*
 
+## Page script hooks (2026-12)
+
+- `window.PBS.state()` returns the live studio state. Setting `pagesMode = 'manual'` and `pages = N` from page script before the Pages step makes the studio start at N pages and price it. Hard pages and lay-flat count `pages` in sheets (spreads), not pages. Read the studio's `.pbs-range` line for the page step before hard-coding steps. *Verified by query, 2026-12-04.*
+
 ## Changelog
 
 - 2026-11-24: Page created from `28_TOOL_SETTINGS_REFERENCE.md` section 6 (one page per tool). Current version and changes since 3 Nov added from the tool source and CHANGELOG.
 - 2026-11-27: Own books are self-serve (CORRECTED from "set up by Pixfizz"); how collections mode finds designs, `include` allow-list, default product first; Title and Subtitle matching (exact words to 4.0.7, by position from 4.0.8); page order from the template definition (4.0.10). New Known issues: Cover color in the cart, groups and page backgrounds not read.
 - 2026-12-11: `pbs_products`: removing an id is how a book size is taken off sale reversibly — new note on the method used across 25 studio sites on 10 Dec 2026, including the site whose create page holds the id in its own price script as well, and the saved customer projects left unreachable in a hidden size.
+- 2026-12-11: New § page script hooks: `PBS.state()`, manual page count, sheets for hard pages.

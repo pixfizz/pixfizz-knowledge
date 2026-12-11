@@ -443,6 +443,14 @@ For the storefront tagging standard itself and the server-side revenue path, see
 
 ---
 
+## Part I: Host-Based robots.txt (2026-12)
+
+The `website/robots.txt` snippet renders Liquid, `request.host` works in it, and the output is not cached across hosts. To keep the `<slug>.pixfizz.com` host out of search while the custom domain keeps its rules:
+
+`{%- if request.host contains 'pixfizz.com' -%}User-agent: *` / `Disallow: /{%- else -%}<normal file>{%- endif -%}`
+
+Before this, both hosts served the same file, so a plain `Disallow: /` would have blocked the custom domain too. A disallow only stops crawling: it does not move visitors already on the subdomain or remove pages already indexed there. *Verified live, 2026-12-08.*
+
 ## Changelog
 
 - 2026-06-15: Initial version. Created from webinar prep research (how AI search works, GEO playbook, glossary) and platform facts confirmed in-session: Shopper has LocalBusiness JSON-LD placeholders, review schema is not currently emitted, product schema via `schema_loop_all_products`. Cross-references 80 (SEO migration), 50 (checklist keys), 51 (custom fields).
@@ -459,3 +467,4 @@ For the storefront tagging standard itself and the server-side revenue path, see
 - 2026-11-21: Launch: turn noindex off with the child override, then schedule a crawl.
 - 2026-11-27: Part F: product JSON-LD `image` falls back to the design image and then the product's main image (static products no longer emit an empty array). Part D Crawlable: designs without a `url_path` are noindex and left out of the sitemap. Part H: third-party SEO plugins loaded through GTM can rewrite page titles.
 - 2026-12-11: AMENDED the custom-domain / `<code>.pixfizz.com` entry: the platform 301 is a deliberate no (the pixfizz host must stay reachable for DNS failure, and cart callbacks may assume it), the `robots.txt` disallow suggestion has a canonical-visibility trap, and a lab's reCAPTCHA site key is bound to the custom domain only so the pixfizz host breaks registration and guest checkout. Pending confirmation.
+- 2026-12-11: New Part I: host-based robots.txt with request.host.
