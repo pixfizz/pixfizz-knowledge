@@ -2,7 +2,7 @@
 title: "Production Board"
 id: "b7d6caf1-2fb9-4927-8a95-4155c593c5f9"
 category: "General"
-updated_at: "2026-10-09T15:54:30.221Z"
+updated_at: "2026-12-16T11:51:15.403Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/b7d6caf1-2fb9-4927-8a95-4155c593c5f9"
 ---
 

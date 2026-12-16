@@ -4,7 +4,7 @@
 
 Mirror of the help articles inside OrderHub (orderhub.pixfizz.com). Updated automatically every night. The source of truth is OrderHub: edit articles there, not here. For the curated overview see `45_ORDERHUB.md`.
 
-76 articles.
+78 articles.
 
 ## Accounts
 
@@ -34,17 +34,19 @@ Mirror of the help articles inside OrderHub (orderhub.pixfizz.com). Updated auto
 
 ## General
 
-- [Assigning Pixfizz Categories to Production Processes](general/assigning-pixfizz-categories-to-production-processes.md) (updated 2026-10-09)
-- [Email and SMS/RCS Notifications](general/email-and-sms-rcs-notifications.md) (updated 2026-10-09)
-- [Locations](general/locations.md) (updated 2026-10-09)
-- [PDF Designer Overview](general/pdf-designer-overview.md) (updated 2026-10-09)
-- [Point of Sale Setup - Categories](general/point-of-sale-setup-categories.md) (updated 2026-10-09)
-- [Printing PDF Tickets](general/printing-pdf-tickets.md) (updated 2026-10-09)
-- [Printnode: Automated printing of PDF Tickets](general/printnode-automated-printing-of-pdf-tickets.md) (updated 2026-11-10)
-- [Processes](general/processes.md) (updated 2026-10-09)
-- [Production Board](general/production-board.md) (updated 2026-10-09)
-- [Setting Up EasyPost Integration](general/setting-up-easypost-integration.md) (updated 2026-10-09)
-- [What is OrderHub](general/what-is-orderhub.md) (updated 2026-10-09)
+- [Assigning Pixfizz Categories to Production Processes](general/assigning-pixfizz-categories-to-production-processes.md) (updated 2026-12-16)
+- [Email and SMS/RCS Notifications](general/email-and-sms-rcs-notifications.md) (updated 2026-12-16)
+- [Locations](general/locations.md) (updated 2026-12-16)
+- [PDF Designer Overview](general/pdf-designer-overview.md) (updated 2026-12-16)
+- [Point of Sale Setup - Categories](general/point-of-sale-setup-categories.md) (updated 2026-12-16)
+- [Printing PDF Tickets](general/printing-pdf-tickets.md) (updated 2026-12-16)
+- [Printnode: Automated printing of PDF Tickets](general/printnode-automated-printing-of-pdf-tickets.md) (updated 2026-12-16)
+- [Processes](general/processes.md) (updated 2026-12-16)
+- [Production Board](general/production-board.md) (updated 2026-12-16)
+- [Sending work to a partner lab](general/sending-work-to-a-partner-lab.md) (updated 2026-12-16)
+- [Setting Up EasyPost Integration](general/setting-up-easypost-integration.md) (updated 2026-12-16)
+- [Taking work from other labs](general/taking-work-from-other-labs.md) (updated 2026-12-16)
+- [What is OrderHub](general/what-is-orderhub.md) (updated 2026-12-16)
 
 ## Jobs
 

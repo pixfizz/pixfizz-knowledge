@@ -2,7 +2,7 @@
 title: "Email and SMS/RCS Notifications"
 id: "351b6c7f-a6f7-4cf0-a9e8-5d1cdc95139e"
 category: "General"
-updated_at: "2026-10-09T15:54:30.221Z"
+updated_at: "2026-12-16T11:51:15.381Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/351b6c7f-a6f7-4cf0-a9e8-5d1cdc95139e"
 ---
 

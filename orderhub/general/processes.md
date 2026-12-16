@@ -2,7 +2,7 @@
 title: "Processes"
 id: "432ef68f-9c33-429e-99aa-da05612b38a4"
 category: "General"
-updated_at: "2026-10-09T15:54:30.221Z"
+updated_at: "2026-12-16T11:51:15.396Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/432ef68f-9c33-429e-99aa-da05612b38a4"
 ---
 

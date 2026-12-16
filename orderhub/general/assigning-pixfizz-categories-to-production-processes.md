@@ -2,7 +2,7 @@
 title: "Assigning Pixfizz Categories to Production Processes"
 id: "4c3ec86c-57c1-404c-9cd8-da2a5acc550c"
 category: "General"
-updated_at: "2026-10-09T15:54:30.221Z"
+updated_at: "2026-12-16T11:51:15.384Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/4c3ec86c-57c1-404c-9cd8-da2a5acc550c"
 ---
 
