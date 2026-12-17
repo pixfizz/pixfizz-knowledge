@@ -2,7 +2,7 @@
 title: "PDF Designer Overview"
 id: "afd06ef1-77dc-4a39-81d4-61741ef97dc4"
 category: "General"
-updated_at: "2026-12-16T11:51:15.391Z"
+updated_at: "2026-12-16T16:13:46.171Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/afd06ef1-77dc-4a39-81d4-61741ef97dc4"
 ---
 

@@ -2,7 +2,7 @@
 title: "Taking work from other labs"
 id: "f416d646-51b2-4dc1-a1eb-efa5d6947734"
 category: "General"
-updated_at: "2026-12-16T11:51:15.474Z"
+updated_at: "2026-12-16T16:13:46.190Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/f416d646-51b2-4dc1-a1eb-efa5d6947734"
 ---
 

@@ -2,7 +2,7 @@
 title: "Printnode: Automated printing of PDF Tickets"
 id: "cafed6f7-a91d-4859-a6eb-f30892f0ec5e"
 category: "General"
-updated_at: "2026-12-16T11:51:15.413Z"
+updated_at: "2026-12-16T16:13:46.176Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/cafed6f7-a91d-4859-a6eb-f30892f0ec5e"
 ---
 

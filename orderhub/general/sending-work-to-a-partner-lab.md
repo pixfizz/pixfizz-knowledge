@@ -2,7 +2,7 @@
 title: "Sending work to a partner lab"
 id: "635c8620-4f42-467a-b453-0272e63238cd"
 category: "General"
-updated_at: "2026-12-16T11:51:15.400Z"
+updated_at: "2026-12-16T16:13:46.184Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/635c8620-4f42-467a-b453-0272e63238cd"
 ---
 

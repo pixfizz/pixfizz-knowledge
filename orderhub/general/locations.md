@@ -2,7 +2,7 @@
 title: "Locations"
 id: "1a2e8455-3563-4e22-a90c-2811a1c2e9c7"
 category: "General"
-updated_at: "2026-12-16T11:51:15.372Z"
+updated_at: "2026-12-16T16:13:46.203Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/1a2e8455-3563-4e22-a90c-2811a1c2e9c7"
 ---
 

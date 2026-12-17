@@ -2,7 +2,7 @@
 title: "Printing PDF Tickets"
 id: "9f82b3cc-bb06-4d91-8f9d-14a96e87bd4f"
 category: "General"
-updated_at: "2026-12-16T11:51:15.403Z"
+updated_at: "2026-12-16T16:13:46.179Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/9f82b3cc-bb06-4d91-8f9d-14a96e87bd4f"
 ---
 

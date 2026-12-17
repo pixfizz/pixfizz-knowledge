@@ -2,7 +2,7 @@
 title: "Point of Sale Setup - Categories"
 id: "89dd4c18-b04f-45ed-996e-25e7d674b3e3"
 category: "General"
-updated_at: "2026-12-16T11:51:15.412Z"
+updated_at: "2026-12-16T16:13:46.185Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/89dd4c18-b04f-45ed-996e-25e7d674b3e3"
 ---
 

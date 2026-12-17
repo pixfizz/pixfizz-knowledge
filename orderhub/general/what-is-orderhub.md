@@ -2,7 +2,7 @@
 title: "What is OrderHub"
 id: "83d80644-6b9a-4d29-b853-0261e0cea941"
 category: "General"
-updated_at: "2026-12-16T11:51:15.395Z"
+updated_at: "2026-12-16T16:13:46.269Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/83d80644-6b9a-4d29-b853-0261e0cea941"
 ---
 

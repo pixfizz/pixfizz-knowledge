@@ -2,7 +2,7 @@
 title: "Setting Up EasyPost Integration"
 id: "bbddf15a-b17e-4a4a-b359-926094191053"
 category: "General"
-updated_at: "2026-12-16T11:51:15.462Z"
+updated_at: "2026-12-16T16:13:46.178Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/bbddf15a-b17e-4a4a-b359-926094191053"
 ---
 
