@@ -2,7 +2,7 @@
 title: "Set up Square POS"
 id: "9816d425-50ea-4e91-9f49-5888d60c7a95"
 category: "Orders"
-updated_at: "2026-10-09T15:54:30.221Z"
+updated_at: "2026-12-17T15:37:57.230Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/9816d425-50ea-4e91-9f49-5888d60c7a95"
 ---
 

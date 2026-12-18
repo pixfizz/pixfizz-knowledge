@@ -2,7 +2,7 @@
 title: "Stripe Hardware Terminal"
 id: "ac82ca3c-1b2c-4e03-b3bf-e5cebb3a7c82"
 category: "Orders"
-updated_at: "2026-10-09T15:54:30.221Z"
+updated_at: "2026-12-17T15:37:57.149Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/ac82ca3c-1b2c-4e03-b3bf-e5cebb3a7c82"
 ---
 
@@ -10,100 +10,108 @@ source_url: "https://orderhub.pixfizz.com/knowledgebase/ac82ca3c-1b2c-4e03-b3bf-
 
 # Stripe Hardware Terminal
 
-## Overview
+The Stripe Terminal integration lets you take card payments on a Stripe card reader at your counter. When a customer is ready to pay, you send the amount straight to the reader from the order. Nobody has to key it in.
 
-The Stripe Terminal integration lets you accept card-present payments on a physical card reader connected to your Stripe account. When a customer is ready to pay, you send the payment directly to the terminal from the order screen — no manual keying required.
-
-This guide covers linking your Stripe account, registering terminals, and collecting payments.
+Setting it up has three parts: adding your Stripe keys, connecting the webhook, and registering your reader.
 
 ---
 
-## Prerequisites
+## Before you start
 
-Before setting up Stripe Terminal you will need:
+You will need:
 
-- A **Stripe account** with Terminal enabled (contact Stripe support if Terminal is not visible in your dashboard).
-- A compatible **Stripe card reader** (e.g. BBPOS WisePOS E, Stripe Reader S700, or Verifone P400).
-- The reader must be registered in your Stripe dashboard under **Terminal → Readers**.
-
----
-
-## Configuration
-
-### 1. Add your Stripe credentials
-
-Open the **Website Config** dialog for the website linked to your store location. Enter the following:
-
-| Field | Description |
-|-------|-------------|
-| **Stripe Secret Key** | Your Stripe secret key (`sk_live_...` or `sk_test_...` for testing). Found in the Stripe dashboard under **Developers → API Keys**. |
-| **Stripe Account ID** | Only required if you use Stripe Connect and payments are processed on a connected account. Leave blank for standard Stripe accounts. |
-
-Save the website configuration.
-
-### 2. Register a terminal
-
-Navigate to **Settings → Locations** and select the store location where the reader is installed.
-
-1. Open the **Payment Terminals** section for that location.
-2. Click **Add Terminal**.
-3. Select **Stripe** as the provider.
-4. Enter the **Terminal ID** — this is the reader ID from your Stripe dashboard (e.g. `tmr_abc123`). You can find it under **Terminal → Readers** in Stripe.
-5. Give the terminal a friendly name (e.g. "Front Counter Reader").
-6. Save the terminal.
-
-You can register multiple Stripe terminals per location. If only one terminal exists at a location, it will be selected automatically when collecting payment.
+- A **Stripe account** with Terminal turned on. Contact Stripe support if you can't see **Terminal** in your Stripe dashboard.
+- A **Stripe card reader**, such as the Stripe Reader S700 or S710, registered in Stripe under **Terminal → Readers**.
+- To be an OrderHub **admin**, with **two-step sign-in** set up. Payment settings are protected, so OrderHub asks for a 6-digit code from an authenticator app such as Google Authenticator before it opens them.
 
 ---
 
-## Collecting a Payment
+## Step 1: Add your Stripe keys
 
-1. Open an unpaid order.
-2. Click **Collect Payment**.
-3. Select **Terminal** as the payment method.
-4. If the location has more than one terminal, choose which reader to use.
-5. Click **Send to Terminal**.
+1. In Stripe, go to **Developers → API Keys** and copy your live **Publishable key** (starts `pk_live_`) and **Secret key** (starts `sk_live_`).
+2. In OrderHub, click **Settings** and open the **Pixfizz** tab.
+3. Click your website's card to open **Configure Website**, then open the **Merchant** tab.
+    * Note: If you see **Two-step sign-in needed**, enter the code from your authenticator app and click **Continue**.
+4. Under **Stripe Settings**, paste the keys into **Stripe publishable key** and **Stripe secret key**.
+5. Click **Check and save keys**.
 
-The system will:
+OrderHub checks the keys with Stripe before saving. They must both be live keys from the same Stripe account.
 
-- Create a Stripe **Payment Intent** for the order total.
-- Send the payment request to the selected terminal.
-- The card reader will display the amount and prompt the customer to tap, insert, or swipe their card.
 
-### What happens next
 
-- **Payment approved** — Stripe sends a webhook confirmation. The order is automatically marked as **Paid**, the payment method is recorded as `stripe`, and the Payment Intent ID is saved as the payment reference.
-- **Payment declined** — The terminal displays a decline message. The Payment Intent is cancelled automatically. You can retry by clicking **Collect Payment** again.
-- **Payment cancelled** — If you cancel the terminal payment from OrderHub before the customer completes it, the Payment Intent is cancelled and the order remains unpaid.
+* Note: Once saved, the keys show as **Set** with only the last four characters. They can't be changed here. If you need to change them, raise a ticket in **myPixfizz**.
+* Note: Leave **Stripe Account ID (Optional)** blank unless you use Stripe Connect.
 
 ---
 
-## Multiple Locations
+## Step 2: Connect the webhook
 
-Each store location can have its own set of Stripe terminals. The Stripe credentials are tied to the **website** linked to the location, so different locations can use different Stripe accounts if needed.
+The webhook is how Stripe tells OrderHub that a payment went through. Without it, the reader takes the money but the order won't be marked as **Paid**.
 
-When collecting payment, the system automatically looks up the terminal registered to the order's pickup location.
+1. On the same **Merchant** tab, find the **Webhook Configuration** box and click the copy button next to the address.
+2. In Stripe, go to **Developers → Webhooks** and add an endpoint. Paste the address.
+3. Select the events listed under **Required events** in OrderHub:
+    * `payment_intent.succeeded`
+    * `payment_intent.payment_failed`
+    * `payment_intent.canceled`
+    * `charge.refunded`
+    * `charge.dispute.created`
+4. Save the endpoint in Stripe.
+
+
+
+* Note: Stripe also shows a **Signing secret** (starts `whsec_`). Pixfizz adds this to the **Webhook signing secret** box for you. Raise a ticket in **myPixfizz** and we'll arrange it. Until then you'll see a note saying there's no signing secret yet, but payments still work.
 
 ---
 
-## Testing
+## Step 3: Register your reader
 
-To test the integration without processing real payments:
+1. In Stripe, go to **Terminal → Readers** and copy the reader's ID (starts `tmr_`).
+2. In OrderHub, go to **Settings → Pixfizz tab → Configure Website → Locations** and click **Edit** on the store location where the reader is.
+3. Open the **Terminal** tab and click **Add Terminal**.
+4. Fill in the details:
 
-1. Use your **Stripe test mode** secret key (`sk_test_...`) in the Website Config.
-2. Register a **simulated reader** in your Stripe dashboard — Stripe provides simulated terminals for test mode.
-3. Process a test payment. The simulated reader will automatically approve the transaction.
+| Field | What to enter |
+| :--- | :--- |
+| **Provider** | **Stripe** |
+| **Terminal Name** | A name staff will recognise, e.g. "Front Counter". |
+| **Stripe Reader ID** | The reader ID from Stripe (`tmr_...`). |
+| **Stripe Location ID** | Optional. Found in Stripe under **Terminal → Locations** (`tml_...`). |
+| **Active** | Leave on. |
 
-Switch to your live secret key and real reader ID when you are ready to accept real payments.
+5. Click **Add**.
+
+
+
+If you have readers at more than one store, add each reader under its own location. To use a reader at the till, tick it under **Payment Terminals** when you set up the till. See **Adding a Till and Connecting a Device**.
+
+---
+
+## Taking a payment
+
+1. Open an unpaid order and click **Collect Payment**.
+2. Click **Card Terminal**.
+    * If the store has one reader, the payment goes to it straight away.
+    * If it has more than one, choose the reader and click **Start Payment**.
+3. OrderHub shows **Waiting for customer to present payment...** and the reader asks the customer to tap, insert or swipe their card.
+
+
+
+- **Approved**: OrderHub shows **Payment recorded!** and the order is marked **Paid**.
+- **Declined or cancelled on the reader**: OrderHub shows the error. Click **Try Again** to start again.
+- **Changed your mind**: click **Cancel Payment** before the customer pays. The order stays unpaid.
+- **No card after 60 seconds**: OrderHub shows **Payment timed out. Please try again.**
+
+* Note: OrderHub uses the readers at the order's store. If **Card Terminal** doesn't appear, check the order has a store and that store has an active reader.
 
 ---
 
 ## Troubleshooting
 
-| Issue | Solution |
-|-------|----------|
-| "No active Stripe terminal found for this location" | Check that a terminal is registered under the correct store location in **Settings → Locations**, and that it is marked as **Active**. |
-| "Stripe credentials not configured for this website" | Open the **Website Config** for the website linked to the order's pickup location and ensure the Stripe Secret Key is entered. |
-| Terminal does not respond | Verify the reader is powered on, connected to the internet, and registered in your Stripe dashboard. Confirm the Terminal ID in OrderHub matches the reader ID in Stripe. |
-| Payment Intent created but terminal shows nothing | The reader may be offline or processing another transaction. Cancel the pending payment and retry. |
-| "Order is already paid" | The order has already been marked as paid. Check the payment history on the order for details. |
+| Problem | What to check |
+| :--- | :--- |
+| **Card Terminal** doesn't appear in **Collect Payment** | Check the order has a pickup or handling store, and that store has a reader on its **Terminal** tab with **Active** on. |
+| The reader shows nothing | Check the reader is on and online, and the **Stripe Reader ID** matches the ID in Stripe. |
+| The customer paid but OrderHub says the payment timed out or failed | Check the webhook in Step 2. The address must match exactly and the required events must be selected. |
+| **Check and save keys** gives an error | Make sure both keys are live keys (`pk_live_` and `sk_live_`) from the same Stripe account. |
+| "That code isn't right" | Check your authenticator app and enter the latest 6-digit code. |

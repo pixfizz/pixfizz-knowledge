@@ -2,7 +2,7 @@
 title: "Order Creation"
 id: "1246887e-470b-49f4-ba3d-8443de8c4a07"
 category: "Orders"
-updated_at: "2026-10-09T15:54:30.221Z"
+updated_at: "2026-12-17T15:37:57.126Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/1246887e-470b-49f4-ba3d-8443de8c4a07"
 ---
 

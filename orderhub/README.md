@@ -70,15 +70,15 @@ Mirror of the help articles inside OrderHub (orderhub.pixfizz.com). Updated auto
 
 ## Orders
 
-- [Giving a discount on a single line of an order](orders/giving-a-discount-on-a-single-line-of-an-order.md) (updated 2026-10-09)
-- [How to update a status](orders/how-to-update-a-status.md) (updated 2026-10-09)
-- [Lightspeed POS setup](orders/lightspeed-pos-setup.md) (updated 2026-10-09)
-- [Order Creation](orders/order-creation.md) (updated 2026-10-09)
-- [Order Payment](orders/order-payment.md) (updated 2026-10-09)
-- [Order Status's](orders/order-status-s.md) (updated 2026-10-09)
-- [Set up Square POS](orders/set-up-square-pos.md) (updated 2026-10-09)
-- [Shopify POS Integration](orders/shopify-pos-integration.md) (updated 2026-10-09)
-- [Stripe Hardware Terminal](orders/stripe-hardware-terminal.md) (updated 2026-10-09)
+- [Giving a discount on a single line of an order](orders/giving-a-discount-on-a-single-line-of-an-order.md) (updated 2026-12-17)
+- [How to update a status](orders/how-to-update-a-status.md) (updated 2026-12-17)
+- [Lightspeed POS setup](orders/lightspeed-pos-setup.md) (updated 2026-12-17)
+- [Order Creation](orders/order-creation.md) (updated 2026-12-17)
+- [Order Payment](orders/order-payment.md) (updated 2026-12-17)
+- [Order Status's](orders/order-status-s.md) (updated 2026-12-17)
+- [Set up Square POS](orders/set-up-square-pos.md) (updated 2026-12-17)
+- [Shopify POS Integration](orders/shopify-pos-integration.md) (updated 2026-12-17)
+- [Stripe Hardware Terminal](orders/stripe-hardware-terminal.md) (updated 2026-12-17)
 
 ## Pixfizz Conversations
 

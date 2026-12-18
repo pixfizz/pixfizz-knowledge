@@ -2,7 +2,7 @@
 title: "Lightspeed POS setup"
 id: "dadc726e-c98a-4f77-8c23-4ca45cf15553"
 category: "Orders"
-updated_at: "2026-10-09T15:54:30.221Z"
+updated_at: "2026-12-17T15:37:57.224Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/dadc726e-c98a-4f77-8c23-4ca45cf15553"
 ---
 
