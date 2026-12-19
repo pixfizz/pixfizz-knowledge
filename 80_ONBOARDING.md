@@ -2,7 +2,7 @@
 
 **Authority Scope:** Onboarding process, deployment path phase sequences, pre-onboarding preparation, launch readiness, and email notification templates.
 
-_Last updated: 2026-11-27_
+_Last updated: 2026-12-19_
 
 ---
 
@@ -37,6 +37,48 @@ Before anything else, confirm which deployment path applies. This determines whi
 **Custom API Integration** is for customers who have an existing eCommerce platform (not Shopify) and want to add Pixfizz personalization and fulfillment. Requires developer resources on the customer's side.
 
 **Marketplace** is for customers who sell through Etsy or similar marketplaces. Pixfizz handles personalization and production; the marketplace handles the storefront and payment.
+
+---
+
+## How an Onboarding Runs: Launch Core, then Grow
+
+**Applies to every deployment path. Process-level (how Pixfizz runs an onboarding), not a platform rule.**
+
+Most onboardings that stalled in October 2026 stalled because the launch scope kept growing on the Pixfizz side: each new studio or pack was added to every site still waiting to launch. The fix is a fixed minimum, set on day one.
+
+- **Launch Core** is a short, written scope per deployment path. It is agreed on the kickoff call, together with the launch date. It changes only with a logged reason and a moved date.
+- **The Grow list** holds everything else (design studios, packs, Live Finish previews, extra suppliers and integrations). It is delivered in the first 30 days after launch, one item at a time, starting with what will sell most.
+- **Missing client inputs are not blockers.** Where a price or a policy is missing, Pixfizz proposes one and the client confirms or changes it. The launch date does not wait for them.
+
+### Launch Core, Full Pixfizz (Shopper)
+
+- Brand: logo, colors, fonts, header, footer and homepage.
+- Navigation: every menu item lands on something orderable or a real information page. No dead ends, no empty collections.
+- The client's top product lines from kickoff (usually prints, wall art and one gift range), priced or clearly flagged for the client to confirm.
+- Checkout: payment gateway connected by the client, shipping, tax, pickup and order emails.
+- Fulfillment routing for every published product, with one test order per route through to OrderHub or the supplier.
+- Domain and SSL, Google access, and the client's own admin login done on a call.
+
+For a lab moving from another platform, add: redirects from the old site's page addresses (§ SEO Migration). For Shopify + Pixfizz, replace the brand, navigation and checkout items with: the Personalize button live on the launch products, and orders flowing from Shopify checkout to production (§ Shopify + Pixfizz, Phases 4 to 6).
+
+### The six steps the client sees
+
+| Step | When | Pixfizz | Client |
+|------|------|---------|--------|
+| 1. Kickoff call | Day 1 | Account and starting store prepared before the call; brings a proposed Launch Core | Top products and who prints them; logo, colors, fonts. Agrees Launch Core and the launch date |
+| 2. Build | After kickoff | Pages, products, fulfillment routing, checkout setup (Phases 1 to 4 of the path) | Answers questions as they come |
+| 3. Client inputs | During the build | Proposes prices and drafts content for the client to confirm | Confirms prices, connects the payment account, names the domain contact, approves policies |
+| 4. Launch test | Before launch | An independent check (not by whoever built it): every menu link and product on phone and desktop to the cart, then one test order per fulfillment route | Reviews the store |
+| 5. Launch day | The date set on day 1 | Domain switch, noindex off, redirects, order handling training | Logs in to admin on the call |
+| 6. First 30 days | After launch | Grow list items, first orders reviewed | Chooses what comes next |
+
+Client inputs are chased on day 0, 2, 5 and 8 after they are asked for; after that Alex calls the client. Invoices are not part of these reminders. *Decided by Alex, 2026-11-02.*
+
+Durations between steps are not standardized yet. Do not quote a launch time to a prospect from this guide.
+
+The customer-facing version of these six steps is the onboarding walkthrough prototype in `pixfizz-design-tools` (`sales/onboarding-walkthrough/`).
+
+*Source: onboarding review of 2026-11-02 (Launch Core freeze approved by Alex for four sites that day), confirmed as the standard model on merge of this section.*
 
 ---
 
@@ -202,7 +244,8 @@ The admin shows a warning badge on a site whose sending email domain is not veri
 
 ### Phase 5: Launch Readiness
 
-- Place internal test orders across all product types
+- Place internal test orders across all product types, at least one per fulfillment route
+- Run the launch test against Launch Core (§ How an Onboarding Runs). Whoever built the site does not grade it, and a check that only confirms pages return HTTP 200 is not a launch test
 - Validate full order lifecycle end-to-end (order → payment → production → fulfillment)
 - Confirm payment capture and production routing
 - Verify all email notifications fire correctly
@@ -535,6 +578,7 @@ Start the URL mapping exercise early in the onboarding process. It is the custom
 Use this checklist before declaring a site ready for launch.
 
 - [ ] All product types have been test-ordered internally
+- [ ] Every Launch Core item passed an independent launch test (not graded by the builder); anything outside Launch Core is on the Grow list, not blocking launch
 - [ ] Payment capture confirmed (real test transaction, not test mode only)
 - [ ] Production files generated and approved for each product type
 - [ ] All email notification templates reviewed — active ones customized for customer brand
@@ -857,3 +901,4 @@ After any domain change, repoint payment-provider webhooks that carry the old do
 - 2026-11-21: Email Notification Templates: check DMARC and SendGrid DKIM before using a client domain as From. Kiosk Storefront Prerequisites: `kiosk-remove-captcha` can hide the robot check while the server still validates it, test one real walk-in order.
 - 2026-11-27: Post-Import Checks: a custom CMS site re-pointed to Shopper 24 inherits `no-index` TRUE at once; the Pixfizz connector needs the site re-verified after the switch. Phase 3: unverified email domain warning badge and where the sending domain's CNAME records are listed. Pre-launch checklist: every live domain on the reCAPTCHA key.
 - 2026-11-30: Definitions before values and Custom design tool install order: confirmed import screen URLs.
+- 2026-12-19: New § How an Onboarding Runs: Launch Core, then Grow (fixed minimum scope and launch date set at kickoff, Grow list for the first 30 days, missing client inputs proposed not blocking, Launch Core for Shopper with migrating and Shopify variations, the six client-facing steps, client-input reminder cadence). Phase 5 and the handoff checklist: one test order per fulfillment route and an independent launch test.
