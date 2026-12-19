@@ -2,7 +2,7 @@
 title: "Stripe Hardware Terminal"
 id: "ac82ca3c-1b2c-4e03-b3bf-e5cebb3a7c82"
 category: "Orders"
-updated_at: "2026-12-17T15:37:57.149Z"
+updated_at: "2026-12-18T19:46:14.133Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/ac82ca3c-1b2c-4e03-b3bf-e5cebb3a7c82"
 ---
 
@@ -37,7 +37,7 @@ You will need:
 
 OrderHub checks the keys with Stripe before saving. They must both be live keys from the same Stripe account.
 
-
+![Enter stripe keys](https://nazkcvruighrhpgcarxg.supabase.co/storage/v1/object/public/help-documentation-images/8853af84-ac34-45b3-84b4-adfdd208a93b.png)
 
 * Note: Once saved, the keys show as **Set** with only the last four characters. They can't be changed here. If you need to change them, raise a ticket in **myPixfizz**.
 * Note: Leave **Stripe Account ID (Optional)** blank unless you use Stripe Connect.
@@ -58,7 +58,7 @@ The webhook is how Stripe tells OrderHub that a payment went through. Without it
     * `charge.dispute.created`
 4. Save the endpoint in Stripe.
 
-
+![Stripe webhook](https://nazkcvruighrhpgcarxg.supabase.co/storage/v1/object/public/help-documentation-images/cdc47b68-06bb-4a2a-9f6f-03eecfc4449f.png)
 
 * Note: Stripe also shows a **Signing secret** (starts `whsec_`). Pixfizz adds this to the **Webhook signing secret** box for you. Raise a ticket in **myPixfizz** and we'll arrange it. Until then you'll see a note saying there's no signing secret yet, but payments still work.
 
@@ -81,7 +81,7 @@ The webhook is how Stripe tells OrderHub that a payment went through. Without it
 
 5. Click **Add**.
 
-
+![Stripe terminal](https://nazkcvruighrhpgcarxg.supabase.co/storage/v1/object/public/help-documentation-images/5b616a78-4f8b-4607-976f-d87d47edc91a.png)
 
 If you have readers at more than one store, add each reader under its own location. To use a reader at the till, tick it under **Payment Terminals** when you set up the till. See **Adding a Till and Connecting a Device**.
 
@@ -95,7 +95,7 @@ If you have readers at more than one store, add each reader under its own locati
     * If it has more than one, choose the reader and click **Start Payment**.
 3. OrderHub shows **Waiting for customer to present payment...** and the reader asks the customer to tap, insert or swipe their card.
 
-
+![Take a payment](https://nazkcvruighrhpgcarxg.supabase.co/storage/v1/object/public/help-documentation-images/fe2061cb-5f5e-4354-978b-b45ac96e603e.png)
 
 - **Approved**: OrderHub shows **Payment recorded!** and the order is marked **Paid**.
 - **Declined or cancelled on the reader**: OrderHub shows the error. Click **Try Again** to start again.

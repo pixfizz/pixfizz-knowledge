@@ -2,7 +2,7 @@
 title: "Order Payment"
 id: "7e6c407c-dbb0-4c95-8a19-6467b0d7a4ac"
 category: "Orders"
-updated_at: "2026-12-17T15:37:57.135Z"
+updated_at: "2026-12-18T19:46:14.170Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/7e6c407c-dbb0-4c95-8a19-6467b0d7a4ac"
 ---
 

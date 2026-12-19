@@ -2,7 +2,7 @@
 title: "Order Status's"
 id: "d4579d4b-f58b-4098-8900-4702303e4466"
 category: "Orders"
-updated_at: "2026-12-17T15:37:57.234Z"
+updated_at: "2026-12-18T19:46:14.195Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/d4579d4b-f58b-4098-8900-4702303e4466"
 ---
 

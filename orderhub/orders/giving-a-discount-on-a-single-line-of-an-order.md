@@ -2,7 +2,7 @@
 title: "Giving a discount on a single line of an order"
 id: "1ed0bac4-0ad4-4726-96fe-e21561e44551"
 category: "Orders"
-updated_at: "2026-12-17T15:37:57.132Z"
+updated_at: "2026-12-18T19:46:14.205Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/1ed0bac4-0ad4-4726-96fe-e21561e44551"
 ---
 

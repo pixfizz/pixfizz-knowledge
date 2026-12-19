@@ -2,7 +2,7 @@
 title: "How to update a status"
 id: "b92f9c55-2574-445f-b253-ac284d28c9a0"
 category: "Orders"
-updated_at: "2026-12-17T15:37:57.128Z"
+updated_at: "2026-12-18T19:46:14.176Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/b92f9c55-2574-445f-b253-ac284d28c9a0"
 ---
 

@@ -2,7 +2,7 @@
 title: "Shopify POS Integration"
 id: "1092de51-6cf5-48a2-bc9f-2c10e1599a2c"
 category: "Orders"
-updated_at: "2026-12-17T15:37:57.142Z"
+updated_at: "2026-12-18T19:46:14.193Z"
 source_url: "https://orderhub.pixfizz.com/knowledgebase/1092de51-6cf5-48a2-bc9f-2c10e1599a2c"
 ---
 
