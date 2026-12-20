@@ -59,7 +59,7 @@ Most onboardings that stalled in October 2026 stalled because the launch scope k
 - Fulfillment routing for every published product, with one test order per route through to OrderHub or the supplier.
 - Domain and SSL, Google access, and the client's own admin login done on a call.
 
-For a lab moving from another platform, add: redirects from the old site's page addresses (§ SEO Migration). For Shopify + Pixfizz, replace the brand, navigation and checkout items with: the Personalize button live on the launch products, and orders flowing from Shopify checkout to production (§ Shopify + Pixfizz, Phases 4 to 6).
+For a lab moving from another platform, add: redirects from the old site's page addresses (§ SEO Migration), and the customer list imported (names and emails). Passwords and saved projects are not migrated; order history only rarely, by exception. *Alex, 2026-12-20.* For Shopify + Pixfizz, replace the brand, navigation and checkout items with: the Personalize button live on the launch products, and orders flowing from Shopify checkout to production (§ Shopify + Pixfizz, Phases 4 to 6).
 
 ### The six steps the client sees
 
@@ -901,4 +901,4 @@ After any domain change, repoint payment-provider webhooks that carry the old do
 - 2026-11-21: Email Notification Templates: check DMARC and SendGrid DKIM before using a client domain as From. Kiosk Storefront Prerequisites: `kiosk-remove-captcha` can hide the robot check while the server still validates it, test one real walk-in order.
 - 2026-11-27: Post-Import Checks: a custom CMS site re-pointed to Shopper 24 inherits `no-index` TRUE at once; the Pixfizz connector needs the site re-verified after the switch. Phase 3: unverified email domain warning badge and where the sending domain's CNAME records are listed. Pre-launch checklist: every live domain on the reCAPTCHA key.
 - 2026-11-30: Definitions before values and Custom design tool install order: confirmed import screen URLs.
-- 2026-12-19: New § How an Onboarding Runs: Launch Core, then Grow (fixed minimum scope and launch date set at kickoff, Grow list for the first 30 days, missing client inputs proposed not blocking, Launch Core for Shopper with migrating and Shopify variations, the six client-facing steps, client-input reminder cadence). Phase 5 and the handoff checklist: one test order per fulfillment route and an independent launch test.
+- 2026-12-19: New § How an Onboarding Runs: Launch Core, then Grow (fixed minimum scope and launch date set at kickoff, Grow list for the first 30 days, missing client inputs proposed not blocking, Launch Core for Shopper with migrating and Shopify variations, the six client-facing steps, client-input reminder cadence, customer list only migration for a lab moving platforms). Phase 5 and the handoff checklist: one test order per fulfillment route and an independent launch test.
