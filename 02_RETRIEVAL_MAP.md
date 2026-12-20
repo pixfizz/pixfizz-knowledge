@@ -2,7 +2,7 @@
 
 **Authority Scope:** Navigation + retrieval guidance only. This file does not introduce new platform or template rules.
 
-_Last updated: 2026-11-27_
+_Last updated: 2026-12-19_
 
 ---
 
@@ -121,6 +121,9 @@ _Last updated: 2026-11-27_
 
 ### "Onboarding phases / setup process / email notification templates?"
 → **80_ONBOARDING.md**
+
+### "Launch Core / Grow list / launch scope / launch date at kickoff / what counts as ready to launch / onboarding steps the client sees / client reminder cadence?"
+→ **80_ONBOARDING.md** § How an Onboarding Runs: Launch Core, then Grow
 
 ### "Customer FAQ / store owner question / how do I do X on my Pixfizz site / common operator questions?"
 → **90_FAQ.md**
@@ -2908,3 +2911,4 @@ Decide who owns the count first.
 - 2026-11-30: Added 10 routes for the 2026-11-30 sync (admin import screens, variant labels, preview mounts, AI switch, substrates, prints autoselect, phone cart button, iOS picker, provider template switch).
 - 2026-12-11: Added 17 routes for the 2026-12-11 sync (1 to 11 Dec window): price formula scope, async imports/exports, fulfillment code history and raster PDF, partner job tickets, refulfil order code suffixes, Basic auth throttling, pull-integration limits, upload hardening, tax-exempt products, guest checkout testing, the pixfizz host question, px_rates minimum, OrderHub order tags, two-sided cards, hiding a book size, shared templates, and the new tool settings keys.
 - 2026-12-11: Added 31 routes for the second 2026-12-11 commit (findings 21 Nov to 11 Dec). Made the stock route a decision route (Pixfizz-managed vs OrderHub-managed) and pointed the inventory route at 18 § Inventory Management first.
+- 2026-12-19: Added the route for Launch Core, the Grow list and the six client-facing onboarding steps.
