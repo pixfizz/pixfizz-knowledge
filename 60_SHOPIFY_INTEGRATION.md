@@ -228,13 +228,13 @@ onclick="{% render 'pixfizz-edit-orderline-handler', item: item %}"
 **What it does:** calls `Pixfizz.Shopify.launchProject(project_id, parameters, options)`.
 - `project_id` is `item.properties._pixfizz_project_id`.
 - `parameters` carries `cart: 't'`, `line_item_key`, `quantity`, `page_addon` and `option_addons`, so the existing cart line is updated.
-- `options` is `{push_state: false, design_tool: false}` for `options-to-cart` (opens the options window) and `{push_state: true, design_tool: true}` for the other types (opens the editor).
+- `options` depends on the product's integration type: `{push_state: false}` for `options-to-cart` (opens the options window), `{push_state: true, photo_prints_tool: true}` for `photo-prints`, and `{push_state: true, design_tool: true}` for the other types (opens the editor).
 
 **It must not call `launchProduct`.** That starts a new project, so the customer's work looks lost. The help page showed the launch handler under this snippet's name (reported by May 2026, a corrected draft was written in December 2026), so a store installed from it can have the wrong code. Check: the snippet must contain `launchProject(`.
 
-**Photo prints: open point.** The photo prints update of September 2025 also changed this snippet. That newer version is in store themes but not in the docs, so what it calls for `photo-prints` is not recorded here. Do not overwrite a working copy on a store that sells photo prints.
+**Older copies have no photo prints branch.** The internal install page of March 2026 lacks it, so Edit on a photo prints line asks for the editor. Check: the snippet must contain `photo_prints_tool`.
 
-Template-level for the integration (store theme snippet). *Verified by reading source (internal install page) and by running the printed code against a stub, 2026-12-22. Not run on a live store.*
+Template-level for the integration (store theme snippet). *Verified by reading the code the Pixfizz Shopify demo store prints in a guest cart (`editor`, `photo-prints` and `options-to-cart` products), 2026-12-22. Edit itself was not clicked through with a real project.*
 
 ---
 
