@@ -2,7 +2,7 @@
 
 **Authority Scope:** Defines CMS vs Shopper vs Custom vs Shopify responsibility.
 
-_Last updated: 2026-11-09_
+_Last updated: 2026-12-21_
 
 ---
 
@@ -88,7 +88,7 @@ Like custom fields, a **Custom Type** (its definition and its instances) belongs
 
 Moving a type between sites (platform-level, admin routes, *verified by query, 2026-10-04*):
 
-- **Export:** `GET /site/<slug>/admin/custom_types/export_all?custom_type_ids[]=<id>` returns a `.tar.gz` holding `__custom_types.yml`.
+- **Export:** `GET /site/<slug>/admin/custom_types/export_all?custom_type_ids[]=<id>` returns a `.tar.gz` holding `__custom_types.yml`. Repeat `custom_type_ids[]` for several types. Without it the export is not "all types": the file holds `custom_types: []`, and `ids[]`, `id` and `ids` are ignored. The export carries the type name, code and field definitions only, no instances. *Verified by query, 2026-12-16.*
 - **Import:** `POST /site/<slug>/admin/custom_types/import`, multipart field `exported_file`. No CSRF token is needed with an admin session. A Pages type was imported from shopper24 onto a child this way. The import URL is a form target, not a page: opened as a link, `custom_types/import` answers 404. By hand, import on the Custom Types index, `https://admin.pixfizz.com/site/<site>/admin/custom_types` (`18_ADMIN_NAVIGATION.md` § Admin import screens). *Confirmed by Pixfizz, 2026-11-30.*
 
 Importing a type onto a child changes that child's data model: treat it as a deliberate change that needs the site owner's sign-off, and never import in the other direction, from a child onto the parent.
@@ -110,6 +110,21 @@ Platform-level. *Verified by query on one child moved onto an existing admin, 20
 - An older admin keeps its **own** `website[default_fulfillment]`: confirm it is the code the new storefront should route to (one moved child still carried an unrelated old code).
 - **Shipping services follow the products parent** (shown as "inherited from <parent>"). A new products parent with no shipping services leaves checkout with nothing to offer (`21_SHOPPER_CHECKOUT_POLICY.md` § A Bare Child Site).
 
+## Moving a Shopify + Pixfizz Site onto Shopper 24 in Place
+
+A Shopify + Pixfizz site can become a Shopper 24 child without a new site: Pixfizz re-points its Design parent from the Shopify master to the Shopper 24 parent on the global super admin website form (`18_ADMIN_NAVIGATION.md` § Website Management). Products, templates, collections, field definitions and the custom host stay, and the storefront at the custom host serves Shopper at once. Platform-level. *Verified by query, 2026-12-16.*
+
+What the site does not have yet, because it started on Shopify:
+- **No Pages custom type.** No Shopper custom page (for example a studio entry page or a contact page) can exist until the Pages type is imported (§ Custom Types Are Per Site).
+- **No Collection, Order, User, Order Line, Address or Project field definitions.** Until the Collection definitions exist and their fields are set, collection pages render the plain grid (no size picker, no Live Finish). Import them from a Shopper site per object type (`18_ADMIN_NAVIGATION.md` § Settings → Custom Fields).
+
+Side effects to clean up:
+- `/site/shopify/api.js` on that host answers 404 from then on, so a Shopify theme still loading it throws "Pixfizz is not defined". Remove the Pixfizz setup render from the Shopify theme and draft the Pixfizz-linked Shopify products.
+- Child `shopify/*` snippet overrides stay but are unused.
+- A child asset with the same name as a parent asset keeps overriding the parent's file (`50_SHOPPER_TEMPLATE_REFERENCE.md` § 21).
+
+Re-parent checklist: Pages type, the field definitions above, collection fields, then check a collection page, a product page and a studio page on the live host.
+
 ## Email Notification Templates Are Per Site
 
 The 14 notification email templates (Settings > Email Notifications) are **not inherited** from the Shopper parent. A child site starts with 14 empty templates, and a parent change reaches a child's emails only through snippets the child's template bodies call at send time. That is why the Shopper email kit keeps each template body to one line that calls parent snippets. *Verified by query, 2026-10-03.* See `32_ORDER_LIFECYCLE.md`.
@@ -129,3 +144,4 @@ On a child site, **Website → Snippets lists only the snippets that site has ov
 - 2026-10-22: A Child Site's Snippet List Shows Only Its Overrides: `snippets/edit_by_name` redirects only when the child has its own copy.
 - 2026-11-09: Custom Types Are Per Site: Products inheritance shares records but brings no CMS content; re-pointing the Design parent needs the global super admin form. New section: Moving a Shopper Child Onto Another Admin (the CMS tar carries snippets and assets only; copy custom type definitions, instances, redirects and holiday calendars; check the old admin's default fulfillment and the products parent's shipping services).
 - 2026-11-30: Custom Types: `custom_types/import` is a form target (404 as a page); import by hand on the Custom Types index.
+- 2026-12-21: Custom Types export needs `custom_type_ids[]` (without it the file is empty) and carries no instances. New section: Moving a Shopify + Pixfizz Site onto Shopper 24 in Place (what stays, missing Pages type and field definitions, `api.js` 404, re-parent checklist).

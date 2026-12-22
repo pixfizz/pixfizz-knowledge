@@ -2,7 +2,7 @@
 
 **Authority Scope:** Structural anatomy of the Shopper parent template — layouts, navigation, snippets, theming, CSS delivery, and admin checklist system. Derived from a full CMS backup scan (2026-03-12).
 
-_Last updated: 2026-11-27_
+_Last updated: 2026-12-21_
 
 ---
 
@@ -160,7 +160,7 @@ Page content must use the header's frame (§ 14, *Page content uses the header's
 - style1 centers its links (`ul.navbar-nav.mx-auto`); to push them right on desktop: `body nav.navbar .navbar-nav.mx-auto { margin-left: auto !important; margin-right: 0 !important; }`.
 - When the cart, account and search icons are hidden, also hide their now-empty list (`body nav.navbar .navbar-nav.flex-row { display: none !important; }`): its `ml-lg-3` margin pushes the links 4 px past the content edge.
 
-Color and capitalization overrides on nav links must out-specify `.navbar-light .navbar-nav .nav-link` (3 classes, wins over a 2-class selector even with `!important`; match it with `body nav.navbar.navbar-light .navbar-nav .x > a.nav-link`), and the parent capitalizes nav links (`text-transform: none !important` for sentence case). See § 18. A local render without the parent CSS does not show any of this: measure on the live URL. Template-level (Shopper 24). *Verified by query on a child catalog site at 1024 and 375 px, 2026-10-11.*
+Color and capitalization overrides on nav links must out-specify `.navbar-light .navbar-nav .nav-link` (3 classes, wins over a 2-class selector even with `!important`; match it with `body nav.navbar.navbar-light .navbar-nav .x > a.nav-link`), and the parent capitalizes nav links (`text-transform: none !important` for sentence case). See § 18. The parent also sets `.navbar-light .navbar-nav .nav-link:hover`, `:focus` and `.navbar-light .navbar-nav .show>.nav-link` to `color:#000 !important`, so a dark header whose child rule leaves out `.navbar-light` (for example `body>nav.navbar .navbar-nav .nav-link`) still turns black on hover and while a dropdown is open: include `.navbar-light` and cover `:hover`, `:focus` and `.show>.nav-link`. A custom chevron on `.dropdown-toggle::after` sits high because the link is `display:block`: make the link `display:inline-flex; align-items:center` and draw the chevron with `transform: translateY(-2px) rotate(45deg)` (translate first). *Verified live on a child site, 2026-12-16.* A local render without the parent CSS does not show any of this: measure on the live URL. Template-level (Shopper 24). *Verified by query on a child catalog site at 1024 and 375 px, 2026-10-11.*
 
 ---
 
@@ -1013,6 +1013,12 @@ Header, page content and footer share **one frame**: the same max-width and side
 
 Template-level (Shopper 24). *Verified live on three child sites, 2026-10-11, 2026-10-12 and 2026-10-15.*
 
+### Pages instances: frame, booleans and cache (2026-12)
+
+- **`page_content` renders straight into `<body>`, with no `.container` around it.** A studio mount whose snippet brings its own frame (for example `main.wrap`) lines up; one that does not runs full-bleed. Wrap such a mount in `<div class="container">...</div>` in `page_content` and check the edges against the footer (§ Page content uses the header's frame). *Verified live, 2026-12-14.*
+- **`page_hide_navbar` is a boolean field.** Writing the string `"False"` (connector or API) stores true and hides the navbar. Send the boolean `false`. *Verified by query, 2026-12-14.*
+- **A Pages instance saved through the API can keep serving the old page for more than five minutes** at its plain URL while `?v=1` already shows the new one. Check with a query parameter before calling a save failed. *Seen live, 2026-12-17.*
+
 ### Services v2 (gated, off by default; built 2026-10-13)
 
 A redesigned services hub and service page on the shopper24 parent, shipped behind a flag (§ 21.4).
@@ -1111,7 +1117,9 @@ tag.
 - Never paste an asset URL copied from the admin Assets list (`admin.pixfizz.com/fz/...`) into storefront content: it is signed for the admin host and the same path on `cdn.pixfizz.com` answered 403. Use `asset_url`. Platform-level. *Verified by query, 2026-10-26.*
 - The engine's `.pl-wrap` (max 1240px, 20px sides) does not match the Shopper 24 `.container` frame. Per page, override `.pl[data-pl="<key>"] .pl-wrap` to the container widths (100% / 540 / 720 / 960 / 1400) with 16px sides so the page lines up with header and footer.
 - A Website Redirect rule on `/site/shop/<collection path>` overrides the live collection page. Product URLs `/site/product/c/<collection path>?...` are not caught by a `^/site/shop/...` rule. Platform-level. *Verified by query, 2026-10-26.*
-- **Gap:** this file does not yet document the `product-landing/config` schema (its block types, the rule that a site adds its own key and never replaces other keys, and the Pages instance that renders a landing page). Pending: a schema reference from the Holiday Page Kit source.
+- **A new landing at `/site/<slug>` needs two things:** an entry for it in `product-landing/config`, and a Pages custom type instance at that path whose `page_content` renders `product-landing/landing`. Template-level (Shopper 24). *Verified live, 2026-12-17.*
+- `product-landing/config` is large (about 280 KB on one site). The Pixfizz connector refuses snippet writes over 64 KB: edit it in the admin snippet editor, then read it back with the connector's snippet read and compare the text. *Verified, 2026-12-17.*
+- **Gap:** this file does not yet document the `product-landing/config` schema (its block types and the rule that a site adds its own key and never replaces other keys). Pending: a schema reference from the Holiday Page Kit source.
 
 ### `navigation/breadcrumbs` on a Pages entry prints "Wildcard Page" (2026-11-23)
 
@@ -1308,6 +1316,10 @@ it wants the kiosk look where touchscreen mode is on, remap onto the kiosk token
 `.kiosk-touchscreen .<its-own-class>`.
 
 *Verified by reading source — shopper24 CMS backup 2026-09-09.*
+
+### Tools in an iframe reset no idle timer (2026-12-16)
+
+The kiosk idle screen (shopper24 `kiosk/scripts`, active only on `body.kiosk-touchscreen` pages) resets on events on the page's own document only. A tool that runs in its own iframe must report activity to the page, or the idle screen appears while the customer is working: `26_CUSTOM_DESIGN_TOOLS.md` has the rule and the one-line fix. Template-level. *Verified by reading source, 2026-12-16; not run on a kiosk.*
 
 ### Kiosk checkout styling (2026-10-02)
 
@@ -1517,6 +1529,14 @@ Template-level (Shopper 24). *Verified by reading source and live, 2026-11-22.*
 - From the checkout source (not verified live): line = (orderlines total + extra fees) minus that divided by the rate; shipping is left out and promo and automatic discounts are not deducted. The label is the `Tax` translation in namespace `cart`, so a non-English site needs that translation.
 
 Template-level (Shopper 24). See also `21_SHOPPER_CHECKOUT_POLICY.md` § Tax model.
+
+### A filter on `<body>` makes fixed modals page-tall; the dissolve page loader did this until 2026-12-14
+
+Any `filter` or `transform` on `<body>` makes it the containing block for `position: fixed`, so the cart fly-out, search and login modals grow as tall as the whole page and their bottom buttons drop below the fold. `admin/checklist/page-loader-style` = `dissolve` left `filter: blur(0px)` on `<body>` after its fade (animation fill mode `both`). Fixed on the shopper24 parent on 2026-12-14 (`helpers/page-loader`, `animation-fill-mode: backwards`); a child stopgap for it can be removed. Template-level. *Verified live, 2026-12-14.*
+
+### Pickup contact name boxes revert to the signed-in user's name (open parent defect, 2026-12-17)
+
+`checkout/pickup-contact-details` defaults First and Last Name to `form.values...` and then `user.first_name` / `user.last_name`, with no `cart.custom` step. After any other async `cart_update` re-render of the checkout section, the boxes show the signed-in user's name again instead of what the customer typed. Rule for every cart field input: default `form.values` -> the cart's value -> the user's value, as the phone field already does. Template-level (Shopper 24), parent fix candidate. *Verified by reading source, 2026-12-17.*
 
 ## The Add to Cart control
 
@@ -2206,7 +2226,8 @@ page; they go straight into the photo prints bulk workflow (for example `/site/p
 `pdp_layout` `collection_filters` setup carries `show_prices: true` on the size line, with
 radio tiles, so each size tile shows its price. It also works on dropdowns (`8x10 ($X.XX)`).
 The tile price is the **base price** of the product the option leads to, before variants (so a
-surcharged default variant is not included, see § 17). The code is on the shopper24 parent
+surcharged default variant is not included, see § 17). It does not follow a variant choice either: where a variant (for example paper)
+changes the price, set `show_prices: false` so the tiles do not show a wrong price. *Verified live, 2026-12-12.* The code is on the shopper24 parent
 since 2026-10-04 (`product/details-filter-dual-mode` and `product/filter-controls`, plus
 `.px-filter-price` CSS on the parent `custom.css` page). A site with its own **Override
 Snippet** of either snippet does not get it: list the site's overrides before relying on it.
@@ -2411,7 +2432,11 @@ two rows per size. *Verified by query, 2026-10-14.* More on the prints flow: § 
   above the description and the filter rows. Older children lack the definition: create it on
   `/admin/custom_field_definitions/new?type=ThemeCategory` (snippet type, Description
   "Embedded help video on product details page."). *Verified by reading source and live on a
-  client site, 2026-11-17.*
+  client site, 2026-11-17.* A script placed in `help_video` runs on the first page load only:
+  a size or orientation swap inserts the new page's copy without executing it. Guard it with a
+  window flag and re-apply its effect from a MutationObserver. A per-option script that lived in
+  a `shopify/px-option` override does not carry over to Shopper pages. *Verified live,
+  2026-12-16.*
 - A script that saves a `pdp_layout` collection must resend `collection_filters`; the
   textarea value read from the live admin form is LF, so convert it to CRLF before posting
   (line endings above). *Verified by query, 2026-11-17.*
@@ -2719,6 +2744,14 @@ Template-level (Shopper 24) unless marked.
 
 **Data shapes that fool automated store checks.** A `/site/shop/<collection>` address can be a full product page (PDP layout), so a collection with no tiles is not necessarily empty. A product with price 0.00, no formula and no variants can still be priced on the storefront through template options. Product copy usually lives in custom fields (`features`, `details`, `options`, `pricing`, `production`), not in `product.description`. Every contact page carries "Review our FAQs", and "preview" contains "review": never detect reviews with the bare word. *Verified by query and live, 2026-11-11.*
 
+**`print_ux` and `pdp_layout` together.** With both true on one collection, the shop page renders the PDP layout; `print_ux` alone renders the prints entry with one Order Prints button (§ 25). *Seen on two sites, 2026-12-16.*
+
+**`#customize-more-btn` adds sideways scroll at 768 to 991 px (open parent defect).** On a `pdp_layout` page the "I want to customize my design more" button does not wrap in the 300 px column and adds about 50 px of horizontal scroll. Child fix: `.product-form .btn.btn-block { white-space: normal; }`. *Verified live on two sites, 2026-12-16.*
+
+**With every product at $0 the GRID size picker shows no tile prices** and no "from" lines, and the title shows $0.00. Expected on a catalog not priced yet; check prices before judging the picker. *Seen live, 2026-12-16.*
+
+**A collection description with HTML leaks into the meta description.** The description renders HTML on the collection page (a link works). When the collection's `custom.meta_description` is empty, Shopper uses the raw description, tags included, as `<meta name="description">`. Whenever a description holds HTML, also set `meta_description` as plain text. *Verified by query, 2026-12-12.*
+
 ## 27. Findings 2026-12 (template-level, Shopper 24)
 
 - **`product` is nil in `html.head` on product URLs.** `layouts/index` calls `{% snippet 'html.head', product: product, ... %}` before the page body runs, and on `/site/product/c/<collection>` or `/site/product/<collection>/<url-path>` the body assigns `product` itself. Inside `html.head` (and anything else rendered from the layout before the body) `product` is nil unless the URL carries `?product=<id>`. To detect a product page there, use `{% if product or request.path contains '/site/product/' %}`. *Verified by query, 2026-12-01.*
@@ -2761,3 +2794,4 @@ Template-level (Shopper 24) unless marked.
 - 2026-11-21: § 2 style1: check 992 px after adding a top menu item (sideways scroll, lg-only padding fix). § 4 new: sites meant to be cloned read colors from tokens. § 5 `payment-gateway` row: `other` uses the `cart_payment` redirect, real gateway set in Super Admin. § 10 `search/index.json` renamed `index-unused`, worker reads `/feed/products.json`; `/site/register` and `/site/search` are not routes. § 14 built-in content pages (faq, shipping-and-returns and others) shadow Pages instances, parent hooks to replace each, launch check; parent page titles and `lang` only changeable by script (contact excepted). § 16 new: `kiosk/login` hides registration errors and wipes fields (open defect). § 17 new: site search reads the product feed (fields, empty feed check, blob-worker child fix, lunr word split); inline-flex Add to Cart gap and tab underline offset. § 20.1 Klaviyo custom catalog from `/feed/products.xml` (namespace stripping, duplicate `$id`, text price, design item ids do not match events). § 21.1 a product with no value for a filter field drops out (launch check); Width and Height dropdowns cascade and read as fake sizes; `help_video` slot on every `pdp_layout` size page; scripted collection saves resend `collection_filters` as CRLF. § 24 shop tile front and hover images. § 25 custom size products only in their own collection. § 26 custom navbar frame traps, `overflow-wrap` for legal text. New: `delivery-box-style` and `new-checkout-ui` per-child keys.
 - 2026-11-27: § 2 stage a new header on a live child behind a switch (`<template>` plus client-side flag). § 4 read the brand color from `.btn-primary` (`--primary` is often the parent coral); one radius across site, studios and Live Finish (`.pxt` radius tokens). § 5 `activate-vat-rate` and `country-filter` rows. § 10 `password-reset` parent page now translated; served `/site/editor-scripts.js` is parent plus child with CRLF. § 13 confirm the live nav snippet before editing. § 14 `navigation/breadcrumbs` prints "Wildcard Page" on Pages entries; how FAQ entries render. § 16 photo print tile icons need hover (kiosk fix). § 17 one address form for checkout and My account; VAT line keys and maths. § 19 book cover on saved project cards (`account/v2/book-cover`); use a button for show-more toggles. § 21 a child asset with the parent's name overrides it for that site. § 22 parent H1s fixed and still open. § 23 deep links need the array form. § 26 `/site/shop/c/<path>` renders the `shop` page and the parent now redirects it; translating collection pages, filter tiles, Live Finish labels and the photo prints flow; checking a translation per locale; footer row without a container scrolls sideways.
 - 2026-12-11: New § 27 Findings 2026-12: `product` nil in html.head, password forms, token scope, Description is not proof, header menu snippet, rename sweep, size picker hook, design id slug, prints page auto-open upload, copy-count bubble, gallery-show-v2 override, account page hook, address-form async defect.
+- 2026-12-21: § 2 dark header: parent hover, focus and open-dropdown nav colors, chevron alignment. § 14 new Pages instances: frame, booleans and cache (no `.container` round `page_content`, `page_hide_navbar` boolean, API save can lag five minutes); product landing pages: a new landing needs the config entry plus a Pages instance, 64 KB connector cap on `product-landing/config`. § 16 tools in an iframe reset no kiosk idle timer (pointer to 26). § 17 a filter on body makes fixed modals page-tall (dissolve loader fixed on the parent 2026-12-14); pickup contact name boxes revert to the user's name (open defect). § 21.1 `show_prices` does not follow a variant price; `help_video` scripts run on first load only. § 26 `print_ux` plus `pdp_layout`, `#customize-more-btn` sideways scroll, $0 GRID picker, collection description HTML in the meta description.

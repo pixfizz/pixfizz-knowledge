@@ -2,10 +2,12 @@
 
 _Part of the Pixfizz Tool Settings Reference. How the mount works, what Yes / With care / No mean and how to change a setting safely: `28_TOOL_SETTINGS_REFERENCE.md` sections 1 to 5. Template-level (Shopper) unless a row says otherwise._
 
-_Last updated: 2026-11-24_
+_Last updated: 2026-12-21_
 
 ## Current version
 0.5.1 reserved 10 Dec 2026. Previously 0.4.0, live on the Shopper parent since 19 Nov 2026.
+
+_Notes below mention 0.7.1; release status on the live parent not checked in this update (see the tool CHANGELOG)._
 
 **New in 0.5.1 — a page mount, as well as the per-template option mount.** A second snippet,
 `product/stationery-studio-page`, mounts the studio on a Pages page instead of on a product template.
@@ -26,6 +28,12 @@ As recorded on 3 Nov 2026: Status: live, version 0.3.3 (as of the CHANGELOG; the
 *Not re-checked setting by setting on 24 Nov 2026.*
 
 ## Settings
+
+**Notes (2026-12).**
+
+- **A new design needs a studio release.** The studio ignores designs whose slug is not in its own design list, so publishing a design to the collection is not enough. *Verified by reading source, 0.7.0.*
+- **Two-sided postcards print as two pages.** The production PDF of a two-sided 5x7 postcard is two pages, front then back, bleed kept, nothing cut. *Verified from a saved project (not a paid order), 0.7.0, 2026-12-17.*
+- **Long names.** From 0.7.1 the studio measures each text and sends its size (point size and kerning) to the print text, so a long name that fits one line on screen no longer breaks onto two lines in print (`19_XML_TEMPLATE_REFERENCE.md` § Text Elements). *Verified in the production PDF of a saved test project, 4x6 horizontal, 2026-12-21; older postcard designs not tested.*
 
 Verified against the tool source on 3 Nov 2026, with later corrections dated in the changelog of `28_TOOL_SETTINGS_REFERENCE.md`. Where the section above disagrees, the section above is newer.
 
@@ -71,3 +79,4 @@ Things that are not set here:
 
 - 2026-11-24: Page created from `28_TOOL_SETTINGS_REFERENCE.md` section 6 (one page per tool). Current version and changes since 3 Nov added from the tool source and CHANGELOG.
 - 2026-12-11: Current version 0.5.1 (reserved 10 Dec 2026): new page mount snippet `product/stationery-studio-page` taking `ss_product`, `ss_theme` and `ss_collection`, for a Pages instance instead of a product template.
+- 2026-12-21: Notes: new designs need a studio release, two-sided postcard production PDF, long names fixed in 0.7.1 by sending the measured size.

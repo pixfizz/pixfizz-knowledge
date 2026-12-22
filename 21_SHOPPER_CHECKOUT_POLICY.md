@@ -2,7 +2,7 @@
 
 **Authority Scope:** Checkout engine logic only.
 
-_Last updated: 2026-11-27_
+_Last updated: 2026-12-21_
 
 ---
 
@@ -64,6 +64,7 @@ If any orderline has:
 - **A pre-filled phone is not a saved phone.** The pickup phone box pre-fills from `user.telephone`, but `cart.telephone` stays blank until the contact form is submitted, so the "Phone Number Required to Checkout" gate still fires for a signed-in user with a saved phone. `admin/checklist/autofill-pickup-phone` = `TRUE` writes it automatically.
 - `dont-require-pickup-contact-details` hides the whole contact block. `pickup-phone-not-required` removes only the phone gate. `autofill-pickup-phone` runs inside the contact block, so it does nothing when `dont-require-pickup-contact-details` is `TRUE`. Key table: `50_SHOPPER_TEMPLATE_REFERENCE.md` § 5 (Checkout Policy).
 - Known gap: `checkout/pickup-contact-details` keeps `required` on the phone input even when `pickup-phone-not-required` is `TRUE`.
+- Known gap: the First and Last Name boxes default to the form value, then the signed-in user's name, with no cart value step. After another part of the checkout re-renders the page, the boxes show the user's own name again instead of the name typed for this order. Every cart field input should default form value, then cart value, then user value, as the phone box already does (`50_SHOPPER_TEMPLATE_REFERENCE.md`). Parent fix candidate. *Verified by reading source, 2026-12-17.*
 - Storefront Settings on a child is `/site/setup/storefront`, not `/setup/storefront`.
 
 Template-level (Shopper 24). *Verified by reading source (live shopper24), 2026-10-15.*
@@ -314,6 +315,7 @@ endif
 - **Stripe on dark sites:** `checkout/stripe-checkout` mounts the Stripe Payment Element with no `appearance`, so Stripe draws its light default (dark labels) inside its own iframe, and site CSS cannot reach it. Template-level (Shopper 24). *Verified by reading source (shopper24 backup), 2026-10-02.* Per-site fix with no parent change: override `checkout/extra-checkout-code` with a script that calls `stripeElements.update({ appearance: { theme: 'night', variables: { ... } } })` on the `px-stripe-form` element. Site-specific. *Live on a dark child site, confirmed by Pixfizz, 2026-10-22.* Every dark-themed Shopper site needs it. Candidate parent change (not made): let `checkout/stripe-checkout` read an appearance from a snippet.
 - **Authorize.net and AVS:** Pixfizz passes the order address to Authorize.net, which uses it for the address verification (AVS) check. Platform-level. *Confirmed by Pixfizz, 2026-10-22.* Whether that is the shipping or the billing address, and so whether AVS can reject a card because the order ships to an address other than the cardholder's, is not confirmed (support's explanation, not the developer's).
 - **PayU:** the success and failure webhook URLs are set in PayU admin → Developers → Webhooks and must be repointed by hand after any domain change, or order confirmations fail silently. *Stated on a client call, 2026-09-22.*
+- **PayU keys set in Super Admin but ignored at checkout (child store).** Set the payment gateway to `other` in the site's Storefront Settings (`/site/setup/storefront`, admin only), so the checkout uses the platform redirect described above. *Stated in a support answer, 2026-12-14; not verified by query.*
 
 ## New checkout UI on dark sites (`checkout/ncu-assets`)
 
@@ -351,3 +353,4 @@ On a child site, set the checklist keys with **Override Snippet** on the parent'
 - 2026-11-21: Kiosk mode: new Walk-in kiosk checkout subsection (gates, kiosk host equals main domain, `ncu-on` on kiosk hosts, reCAPTCHA and `kiosk-remove-captcha` server check, `kiosk-pay-in-store-only` on non-kiosk hosts, walk-in order shape). Shipping unavailable: missing Product definition stores `"false"` as a blocking string. Payment Gateway Notes: gateway set in Super Admin with the full list, `payment-gateway` key lowercase and `other` redirect, old Stripe child overrides, missing payment button means check shipping first.
 - 2026-11-27: New section Captcha on registration and guest checkout (required; reCAPTCHA keys must list every live domain, hCaptcha fallback, domain switch). Payment method selection: a method in `checkout/available-payment-methods` is only a candidate, bank transfer for everyone through the cash on delivery form, payment rows come from `request.params` (no server-side method from Liquid), weight-based delivery reads the template `<weight>`. Tax CSV: Taxes screen route. `checkout/extra-checkout-code`: conflicting observation on where it renders (pending confirmation).
 - 2026-12-11: Tax model: new § There are no tax-exempt products (gift certificates taxed twice, the automatic-discount hack, not built and not scheduled, `tax_exempt` pending confirmation). New § Test checkout as a stranger, not as yourself (a stored admin address masks a required shipping field).
+- 2026-12-21: Pickup contact: names fall back to the signed-in user after a re-render (known gap). Payment Gateway Notes: PayU keys ignored on a child store, set the gateway to `other` in Storefront Settings.

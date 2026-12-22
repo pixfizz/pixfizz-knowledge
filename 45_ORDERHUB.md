@@ -2,7 +2,7 @@
 
 **Authority Scope:** OrderHub operational configuration, Jobs, Production Board, Processes, Locations, integrations, and notifications. For the core Pixfizz order lifecycle see `32_ORDER_LIFECYCLE.md`.
 
-_Last updated: 2026-11-27_
+_Last updated: 2026-12-21_
 
 **The OrderHub help articles are mirrored in `orderhub/`** (one file per article, index in `orderhub/README.md`), regenerated every night from OrderHub. OrderHub is the source of truth for them: never edit `orderhub/` by hand. This file is the curated overview plus the rules that only come from calls, Slack and tickets. Sections that only repeated an article were cut to a pointer on 2026-10-09. Where this file and an article disagree, both are kept and the point is listed for the OrderHub owner to confirm.
 
@@ -204,6 +204,10 @@ When OrderHub Desktop output is synced to the print controller's folder by a fil
 
 **Order status when a job reaches the controller.** On the same call the order was described as moving to **In Production** when its first job reaches the print controller. The OrderHub article says In Production is "typically set manually" (`orderhub/orders/order-status-s.md`). Both kept; listed for the OrderHub owner to confirm.
 
+### Noritsu: job stalls on "file not found"
+
+A Noritsu job can stall on "file not found" when the job folder or file name carries every option of the order line. Remove `{options}` from the filename in the Noritsu router, or remove options that are not needed in production (those starting `upload-`) in OrderHub. *Confirmed by Pixfizz in a support answer, 2026-12-18; not verified by query.*
+
 ### Known issue: film scan folders stuck in the OHD watch folder
 
 Film scan folders have been reported not moving out of the OHD watch folder (distinct from the Film Scans Module's S3 Auto-Sync). This is a repeat issue type across support tickets; root cause and fix are not yet confirmed. If a lab reports scans not progressing, check whether files are stalled in the local OHD watch folder before escalating.
@@ -240,6 +244,10 @@ Shipping labels inside OrderHub, with test and production modes and auto-print t
 ---
 
 ## POS Application Behaviour
+
+### Walk-in customer name
+
+A walk-in sale from the till shows "Walk in customer" in OrderHub, and the name cannot be edited there. In the Pixfizz admin the name on the order can be changed with Update on the order summary. *Stated in a support answer, 2026-12-16; editing in OrderHub is being looked at.*
 
 ### Loading a new build
 
@@ -423,9 +431,9 @@ the inverted condition were both observed live on that call. Not verified by que
 
 ## HTTP Artwork Delivery and Partner Labs
 
-**HTTP artwork delivery.** Orders reach OrderHub by webhook through the global OrderHub HTTP fulfillment; job ids and the order id never change, so refulfillment is reliable. In OrderHub, Settings > General > Artwork delivery: HTTP switches OrderHub Desktop from FTP to HTTP (Desktop 1.29 or later). On the Pixfizz site, the site default fulfillment and every product's fulfillment code must be the OrderHub code (case-sensitive; `31_FULFILLMENT_ENGINE.md` § Fulfillment Code Resolution), except products routed elsewhere on purpose (for example a book printer). File-naming logic in an FTP destination's filename template and option custom fields do not carry over to HTTP (`31_FULFILLMENT_ENGINE.md` § Option choices in the file name); that logic belongs in OrderHub Desktop. *Confirmed by Pixfizz, 2026-11-26; not verified by query.*
+**HTTP artwork delivery.** Orders reach OrderHub by webhook through the global OrderHub HTTP fulfillment; job ids and the order id never change, so refulfillment is reliable. In OrderHub, Settings > General > Artwork delivery: HTTP switches OrderHub Desktop from FTP to HTTP (Desktop 1.29 or later). On the Pixfizz site, the site default fulfillment and every product's fulfillment code must be the OrderHub code (case-sensitive; `31_FULFILLMENT_ENGINE.md` § Fulfillment Code Resolution), except products routed elsewhere on purpose (for example a book printer). File-naming logic in an FTP destination's filename template and option custom fields do not carry over to HTTP (`31_FULFILLMENT_ENGINE.md` § Option choices in the file name); that logic belongs in OrderHub Desktop. *Confirmed by Pixfizz, 2026-11-26; not verified by query.* Lab moves in December 2026 used OrderHub Desktop 1.32. Products that do not go to a supplier use the site default; products routed to a specific supplier (books, print on demand) keep their own codes. OrderHub's automatic pricing, production routing, invoicing, error emails, fulfillment visibility and split-lab orders all depend on product and option codes that are unique and recognized in OrderHub: a wrong code is the first thing to check when an order does not reach production or a supplier. *Confirmed by Pixfizz, 2026-12-18.*
 
-**Partner labs** (one OrderHub lab outsourcing to another). Both labs must receive artwork by HTTP first. Products reach the supplier lab only when the Pixfizz category maps to a process that maps to that supplier (`orderhub/general/assigning-pixfizz-categories-to-production-processes.md`) and the product code exists in the supplier's OrderHub product list. The supplier invoices at its own price list when it ships, and outsourced lines stay on the production board until completed (`orderhub/general/production-board.md`). Works only between labs on OrderHub, not for print-on-demand suppliers. Setup steps are not yet an OrderHub article. *Confirmed by Pixfizz, 2026-11-26; not verified by query.*
+**Partner labs** (one OrderHub lab outsourcing to another). Both labs must receive artwork by HTTP first. Products reach the supplier lab only when the Pixfizz category maps to a process that maps to that supplier (`orderhub/general/assigning-pixfizz-categories-to-production-processes.md`) and the product code exists in the supplier's OrderHub product list. The supplier invoices at its own price list when it ships, and outsourced lines stay on the production board until completed (`orderhub/general/production-board.md`). Works only between labs on OrderHub, not for print-on-demand suppliers; any lab on OrderHub can become a supplier. Setup steps: `orderhub/general/sending-work-to-a-partner-lab.md` and `orderhub/general/taking-work-from-other-labs.md` (orders whose codes do not match the supplier's list are held until matched). *Confirmed by Pixfizz, 2026-11-26; not verified by query.*
 
 ## Print-on-Demand Routing to a Parent Lab's OrderHub
 
@@ -538,3 +546,4 @@ Tools priced by a `px_rates` card (the third pricing type, `30_PRICING_ENGINE.md
 - 2026-11-21: Repricing Custom Tool Lines: a mode missing from `pricing.js` cannot be priced at the till (the `px_price` fallback covers website orders only), till test pointer.
 - 2026-11-27: OHD: order JSON can land before the image in a synced hot folder. New HTTP Artwork Delivery and Partner Labs (switch to HTTP, codes must be the OrderHub code, FTP filename logic does not carry over, partner lab prerequisites; setup steps pending an OrderHub article).
 - 2026-12-11: New § Order Tags: Field Path, and the Checkbox That Reads Backwards — the field path omits `order.` (`custom.option1`), the lab's option wording can invert the condition, and a tag becomes a job-folder prefix OrderHub Desktop routes on. Shopify "orders arrive fully paid" NOT added: already covered, and more precisely, by `orderhub/orders/shopify-pos-integration.md` (it depends on whether the webhook is `orders/paid` or `orders/create`). Hot-folder 5-minute stabilization NOT added: covered by `orderhub/file-uploads/file-upload-workflow.md`.
+- 2026-12-21: HTTP Artwork Delivery: Desktop 1.32 used for the December moves, supplier products keep their own codes, OrderHub automation depends on correct codes. Partner labs: setup now points to the two OrderHub articles (unmatched orders are held). New OHD subsection: Noritsu "file not found" from option-heavy file names. New POS subsection: walk-in customer name.

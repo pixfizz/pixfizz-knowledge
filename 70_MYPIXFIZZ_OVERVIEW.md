@@ -67,6 +67,8 @@ One card per connection: live orders, Google Analytics, Google Reviews, the Pixf
 
 The **Pixfizz API** card "lets myPixfizz tools read and update your store for you" and turns on Catalog Manager, Store health check, Static product uploader and Performance.
 
+Keys for Claude: a key saved on a store wins over the organization key, and a store key whose last test failed blocks the connector on that store even when the organization key works. Details: `75_AI_ASSISTANT_SETUP.md` § 1.
+
 **Google Reviews:** connect on the Connections tab, then **Sync now**. Reviews above the auto-approve threshold arrive ready to publish but still need **Publish**; nothing goes live on its own. The product-page rating widget is switched on separately through the storefront's Integrations snippet (`52_SNIPPET_INVENTORY.md`).
 
 ### Configure (Shopper storefronts)
@@ -127,6 +129,7 @@ myPixfizz accounts are one per email address across Pixfizz. From the Pixfizz ad
 ---
 
 ## Changelog
+- 2026-12-21: Connections: store key versus organization key for Claude (pointer to `75_AI_ASSISTANT_SETUP.md`).
 - 2026-11-27: Support: new ticket form (New ticket button, It's about, Blocker urgency, Open/Resolved list). Storefront tabs, Performance periods and monthly sales email, new Health section, Pixfizz API card. Tools: Most used group, Pricing (was Pricing formula builder), Catalog Manager tabs and undo, Kiosk page settings.
 - 2026-11-25: Portal Map now points to `75_AI_ASSISTANT_SETUP.md` for the AI setup guide.
 - 2026-11-24: Rewritten as a customer-facing overview. The internal system reference that was here, and files 71 and 72, are no longer part of this repository.

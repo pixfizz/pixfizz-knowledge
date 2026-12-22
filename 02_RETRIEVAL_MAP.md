@@ -2,7 +2,7 @@
 
 **Authority Scope:** Navigation + retrieval guidance only. This file does not introduce new platform or template rules.
 
-_Last updated: 2026-11-27_
+_Last updated: 2026-12-21_
 
 ---
 
@@ -2862,6 +2862,112 @@ Decide who owns the count first.
 ### "Photo Book Studio start at N pages, PBS.state"
 → **tool-settings/photo-book-studio.md** § Page script hooks
 
+## Routes added 2026-12-21
+
+### "cart edit opens the options form, Edit should open the design tool, cart_edit_url editor or project-edit, saved projects reopen in the wrong view"
+→ **40_PLAYBOOK_UPDATED.md** § Edit in the Cart Opens the Wrong View: Check `cart_edit_url`; field details in **51_CUSTOM_FIELDS_REFERENCE.md** § Design (26 fields)
+
+### "custom field write returns 200 but nothing saved, orderline custom dropped, book custom dropped, public custom field, guest custom field, multitext saved nothing, custom type instance update wrapper"
+→ **61_PIXFIZZ_API.md** § Custom fields a shopper can write (public fields only); troubleshooting in **40_PLAYBOOK_UPDATED.md** § A Custom Field Write Answers 200 but Nothing Is Saved
+
+### "template options at project create, text option not applied, perform_element_substitutions, PUT books template options"
+→ **61_PIXFIZZ_API.md** § Create a project / § Update a project; rendering side in **22_OPTION_VARIANT_RENDERING.md** § Template Option Substitutions: Target Elements, Types and Limits
+
+### "admin orders.json no paging, orders API timeout on large store, status filter, since until ignored"
+→ **61_PIXFIZZ_API.md** § Listing (admin only)
+
+### "orderline status downloaded printed shipped by API, order notes too long 255"
+→ **61_PIXFIZZ_API.md** § Updating — admin user; **32_ORDER_LIFECYCLE.md** § Orderlines
+
+### "quantity stuck at 1, cut print max quantity, quantity must be 1, if_in_cart add_to_quantity, cut_print_quantity on create"
+→ **40_PLAYBOOK_UPDATED.md** § Quantity Stays at 1 on a Cut Print Product; **20_SHOPPER_CART_RULES.md** § Photo prints
+
+### "customer received identical items, several orderlines same project, edited after ordering, live project, book_id"
+→ **40_PLAYBOOK_UPDATED.md** § A Customer Received Identical Items Several Times: Check `book_id` on Each Line; **32_ORDER_LIFECYCLE.md** § Orderlines
+
+### "admin order page shows 0 items, hidden variant shows on order, hide_from_cart on admin order"
+→ **40_PLAYBOOK_UPDATED.md** § A Lab Reads a "0" Line on the Admin Order Page as Ordered; **20_SHOPPER_CART_RULES.md** § Hiding options and variants from the cart line
+
+### "extra_charge not charged, oversize surcharge, extra fee loop orderlines, extra_charge cents or currency"
+→ **30_PRICING_ENGINE.md** § Canonical use cases; field row in **51_CUSTOM_FIELDS_REFERENCE.md**
+
+### "sample photo printed, placeholder true, cover sample photo, name placeholder does nothing"
+→ **40_PLAYBOOK_UPDATED.md** § The Template's Sample Photo Printed; **19_XML_TEMPLATE_REFERENCE.md** § Drawing Order, Groups and Other Elements Seen in Design Exports
+
+### "long name prints on two lines, shrink wraps before shrinking, text fits on screen not in print, kerning pt fontsize mm"
+→ **19_XML_TEMPLATE_REFERENCE.md** § Text Elements: `shrink`, `valign` and Font Size; **40_PLAYBOOK_UPDATED.md** § A Long Name Prints on Two Lines but Fits on Screen
+
+### "design import fonts matched by name, font file not used, editor save rewrites fontsize, Resources gallery image link, unlink image"
+→ **19_XML_TEMPLATE_REFERENCE.md** § What an import does
+
+### "white border on cut prints, border option does nothing, per-page border, left top crop offset, border template option"
+→ **40_PLAYBOOK_UPDATED.md** § The White Border Chosen by the Customer Is Missing From the Production File; **31_FULFILLMENT_ENGINE.md** § Findings 2026-12 (file URLs, HTTP destinations, SKUs)
+
+### "PDF upload uses page 1 only, two-sided PDF, one page PDF upload works"
+→ **40_PLAYBOOK_UPDATED.md** § Only the First Page of an Uploaded PDF Was Used; **26_CUSTOM_DESIGN_TOOLS.md** § Open the platform upload dialog standalone
+
+### "upload dialog events payload, changedFile, match upload result, upload concurrency, upload after window closed, supported file types"
+→ **26_CUSTOM_DESIGN_TOOLS.md** § Open the platform upload dialog standalone
+
+### "element clone_id, cloned sticker moves with another, spread twins"
+→ **17_DESIGN_TOOL.md** § Findings 2026-12 (uploaded PDFs, scripted moves, foil masks); **tool-settings/calendar-studio.md** § Known issues
+
+### "editor-scripts.js on a child, editor header dot cut off, editor css per configuration"
+→ **17_DESIGN_TOOL.md** § Where a script can run
+
+### "paid text option Yes to No keeps old text, non-breaking space substitution, empty image option on project-edit"
+→ **22_OPTION_VARIANT_RENDERING.md** § Findings 2026-12 (substitutions, layouts, filters)
+
+### "select_quantity off, tool starts at 50, read_only variant breaks add to cart"
+→ **22_OPTION_VARIANT_RENDERING.md** § Findings 2026-12 (substitutions, layouts, filters); **tool-settings/sticker-studio.md**
+
+### "move Shopify + Pixfizz site to Shopper, re-parent, api.js 404, missing Pages custom type, missing collection definitions"
+→ **13_TEMPLATE_BOUNDARIES.md** § Moving a Shopify + Pixfizz Site onto Shopper 24 in Place; § Custom Types Are Per Site: Export and Import Them
+
+### "export custom types, custom_type_ids, export custom field definitions per type, template export without designs, linked layouts, copy layout, layout tag, snippet save by admin form"
+→ **18_ADMIN_NAVIGATION.md** § More Admin Screens and Form Routes (2026-12); § Import and publish routes (admin tab, logged in)
+
+### "Pages instance full bleed, page_hide_navbar string false, page cache after API save, new landing page slug product-landing config"
+→ **50_SHOPPER_TEMPLATE_REFERENCE.md** § Pages instances: frame, booleans and cache (2026-12); § Product landing pages (`product-landing/*` engine)
+
+### "kiosk idle screen while customer works in a framed tool"
+→ **50_SHOPPER_TEMPLATE_REFERENCE.md** § Tools in an iframe reset no idle timer (2026-12-16)
+
+### "fixed modal too tall, cart flyout buttons below fold, dissolve page loader, filter on body"
+→ **50_SHOPPER_TEMPLATE_REFERENCE.md** § A filter on `<body>` makes fixed modals page-tall; the dissolve page loader did this until 2026-12-14
+
+### "pickup contact name reverts to signed-in user, checkout name overwritten"
+→ **50_SHOPPER_TEMPLATE_REFERENCE.md** § Pickup contact name boxes revert to the signed-in user's name (open parent defect, 2026-12-17); **21_SHOPPER_CHECKOUT_POLICY.md** § Pickup contact phone
+
+### "collection description HTML in meta description, show_prices base price, print_ux and pdp_layout together, help_video script, customize-more button sideways scroll, dark header nav hover black"
+→ **50_SHOPPER_TEMPLATE_REFERENCE.md** § 26. Collection Pages, Product Pages and the Page Frame (2026-11); § 21.1 `collection_filters` has two syntaxes
+
+### "photo prints NaN quantity, size_selections position, photo prints session kiosk"
+→ **41_IMPLEMENTATION_PATTERNS_UPDATED.md** § PhotoPrintsComponent hooks (client-side intercept points in the photo prints flow)
+
+### "orderline.project.theme empty, design id in cart Liquid, orderline custom in Liquid"
+→ **50_LIQUID_REFERENCE.md** § Orderline / § Project
+
+### "PayU keys ignored on child store, gateway other"
+→ **21_SHOPPER_CHECKOUT_POLICY.md** § Payment Gateway Notes
+
+### "Noritsu file not found, walk-in customer name OrderHub, move lab to HTTP global fulfillment, partner network codes must match"
+→ **45_ORDERHUB.md** § Noritsu: job stalls on "file not found"; § Walk-in customer name; § HTTP Artwork Delivery and Partner Labs
+
+### "security questionnaire, dependency patching, API key scope, staff roles, rate limits, connector rate limits, post-quantum"
+→ **64_PLATFORM_SECURITY.md**
+
+### "connector did not save product description, snippet write over 64 KB, Claude store key vs organization key, which sites can Claude access"
+→ **75_AI_ASSISTANT_SETUP.md** § Common questions; **40_PLAYBOOK_UPDATED.md** § A Product Description Change Through the AI Connector Did Not Save
+
+### "AI image of a lab or darkroom, generated workshop scene"
+→ **83_AI_IMAGERY_PRODUCTION.md** § A6. Never pass off a generated room or lab as the client's premises `[RULE]`
+
+### "Calendar Studio wall-12 tent roles, Stationery Studio new design not showing, Photo Book Studio no studio designs after publish, uploader trim box, print_file one_up"
+→ **tool-settings/calendar-studio.md**, **tool-settings/stationery-studio.md**, **tool-settings/photo-book-studio.md**, **tool-settings/uploader-2.md**; `print_file` key in **33_PX_RATES_PRICE_CARDS.md** § Findings 2026-12 (uploader cards)
+
+---
+
 ## Changelog
 - 2026-03-13: Added Shopify Integration section and Shopify scope warning.
 - 2026-03-26: Added MyPixfizz section pointing to 70/71/72 files.
@@ -2908,3 +3014,4 @@ Decide who owns the count first.
 - 2026-11-30: Added 10 routes for the 2026-11-30 sync (admin import screens, variant labels, preview mounts, AI switch, substrates, prints autoselect, phone cart button, iOS picker, provider template switch).
 - 2026-12-11: Added 17 routes for the 2026-12-11 sync (1 to 11 Dec window): price formula scope, async imports/exports, fulfillment code history and raster PDF, partner job tickets, refulfil order code suffixes, Basic auth throttling, pull-integration limits, upload hardening, tax-exempt products, guest checkout testing, the pixfizz host question, px_rates minimum, OrderHub order tags, two-sided cards, hiding a book size, shared templates, and the new tool settings keys.
 - 2026-12-11: Added 31 routes for the second 2026-12-11 commit (findings 21 Nov to 11 Dec). Made the stock route a decision route (Pixfizz-managed vs OrderHub-managed) and pointed the inventory route at 18 § Inventory Management first.
+- 2026-12-21: Added 34 routes for the 2026-12-21 sync (findings 11 to 21 Dec): public custom fields, template options at create, admin orders listing, cut print quantity, live project and duplicates, admin order page 0 lines, extra_charge, sample photos, text shrink and kerning, design import fonts, white borders, PDF uploads, upload dialog payload, clone_id, editor scripts, substitutions, re-parenting, admin form routes, Pages instances, kiosk idle, fixed modals, pickup names, collection pages, photo prints positions, Liquid project fields, PayU, OrderHub items, security, connector limits, AI imagery labs, tool settings.

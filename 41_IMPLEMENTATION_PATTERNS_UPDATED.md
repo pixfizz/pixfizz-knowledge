@@ -3,7 +3,7 @@
 **Authority Scope:** Reusable architectural patterns for Pixfizz
 storefronts.
 
-*Last updated: 2026-11-27*
+*Last updated: 2026-12-21*
 
 ------------------------------------------------------------------------
 
@@ -809,6 +809,13 @@ CMS bundle, 2026-11-02 and 2026-11-04, unless marked.*
   `.px-category` headers.
 - **Options.** `optionsForDisplay` and `hasOptionsForSize` drive the per-size option blocks on
   the Cropping & Options screen only; the size screen has no option slot.
+- **`size_selections` is keyed by the size's position in the list, not by a product id.**
+  `increaseQuantity` and `decreaseQuantity` give `NaN` when a photo has no entry for that size
+  (`Math.max(0, NaN)` is `NaN`), which shows as NaN quantities. Publishing, unpublishing or
+  reordering sizes in the collection shifts the positions for any session restored from
+  `sessionStorage`, so a returning customer's counts can land on the wrong size. After changing
+  a live prints collection, test with a fresh tab. The saved state also survives on a shared
+  kiosk until that tab's `sessionStorage` is cleared. *Verified by reading source, 2026-12-17.*
 
 # A Closing `</style>` Inside an Inlined CSS Snippet Breaks the Page
 
@@ -1247,3 +1254,4 @@ query on a customer site, 2026-11-28.*
 - 2026-11-09: Canvas and Form Patterns: a WebGL canvas needs an explicit CSS size (measure the canvas, ResizeObserver). PhotoPrintsComponent hooks: health check (`loaded`, `state.theme_store`) and why a non-cut-print template empties the flow, `sessionStorage` state key, sub-collection grouping, per-size options only on Cropping & Options.
 - 2026-11-27: Canvas export: `asset_url` resolves to the CDN (CORS headers, test on a second origin). Added large tool pages as a JS asset with a small snippet, and the currency switcher wrapping prices after insertion.
 - 2026-11-30: New "Checklist snippets on the photo prints page": `collection` not in scope in the nested checklist snippet, gate on `request.params.collection`; per-collection autoselect override.
+- 2026-12-21: PhotoPrintsComponent: `size_selections` is keyed by size position (NaN quantities, shifted counts after a collection change, shared kiosk state).

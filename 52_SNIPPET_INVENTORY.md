@@ -4,7 +4,7 @@
 
 _Source: CMS backup 2026-05-27. Total: 926 snippets across 23 namespaces._
 
-_Last updated: 2026-11-09_
+_Last updated: 2026-12-21_
 
 ---
 
@@ -16,6 +16,7 @@ _Last updated: 2026-11-09_
 - **A new snippet cannot be created on a child site.** See *Creating a New Snippet* below.
 - **Before sending any install steps**, run the Install-Step Gate in `01_CODE_GOVERNANCE_UPDATED.md`. For a customer, a step that needs a new snippet becomes "contact Pixfizz support".
 - Snippet paths use `/` notation. In the CMS filesystem, `/` is stored as `__` (e.g. `collection/banner` → `collection__banner`).
+- **Large snippets: the Pixfizz connector refuses writes over 64 KB.** Edit those (for example `product-landing/config`) in the admin snippet editor, then read the snippet back through the connector and compare the text. *Verified, 2026-12-17.*
 
 ---
 
@@ -845,3 +846,4 @@ The film products must sit in the `film-processing` collection. The override for
 - 2026-11-09: Account v2 version note: parent flag blank, every page flag needed. Sixth Annotations block: `product/breadcrumbs` (url_path on every crumb), `product/custom-breadcrumb` (not called on product pages), `product/filter-controls` compact phone radios (overrides need the edit), `product/photo-prints` (groups, `sessionStorage`), `product/photo-prints-option`, `checkout/ncu-assets`, `checkout/extra-checkout-code` renders once, `social-media/open-graph`. Known Parent Defects: `checkout/signed-out-summary` kiosk copy, Kiosk UI skin `#checkoutBtn` rule, `account/v2/dashboard` status pill and edit link.
 - 2026-11-21: "As low as" section: static product cards ignore collection `hide_pricing` (workarounds, candidate parent fix, stray category word). `modals/search` row: worker reads `/feed/products.json`, child blob-worker override. `kiosk/` table: added `kiosk/login` with its open defect. Seventh Annotations block: `integrations/custom-body-scripts` (empty on the parent, home of the Sale Prices `px-sale` block), Ace editor CRLF to LF and the safe method for large child snippets.
 - 2026-11-30: Annotations: `admin/checklist/prints-autoselect` (exact `false`, no `collection` in scope).
+- 2026-12-21: How to Use: the Pixfizz connector refuses snippet writes over 64 KB (edit in admin, read back through the connector).

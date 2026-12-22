@@ -9,7 +9,7 @@ and current status.
 `17_DESIGN_TOOL.md` § Custom Design Tools — Browser-Side Rules; this file points at
 them rather than repeating them.
 
-_Last updated: 2026-11-27_
+_Last updated: 2026-12-21_
 
 ---
 
@@ -416,7 +416,10 @@ customer's first file. *Decided by Pixfizz, 2026-10-19.*
   input; **`px-upload-dialog` has no `accept` attribute** (`accept` belongs to
   `px-image-upload` and `px-file-upload`). The phone QR page (`/upload/qr_uploader`) and
   Dropbox use the same list. A 2-page PDF uploaded through the dialog gave an id, page 1's
-  size at 300 dpi as `width` / `height`, the original PDF as `url` and WebP thumbnails.
+  size at 300 dpi as `width` / `height`, the original PDF as `url` and WebP thumbnails. In
+  `px-image-upload` a one-page PDF works end to end (an image at 300 dpi, crops, reaches the
+  project and the production PDF); a multi-page PDF uses page 1 only, with no warning to the
+  customer, so a two-sided file needs one PDF per side. *Verified live, 2026-12-17.*
   Platform-level. *Verified by reading source and by query on a Pixfizz test site, bundle
   20261019115227, 2026-10-19; a PDF sent from a real phone through the QR code, and how an
   uploaded PDF shows in My Galleries, not verified.*
@@ -441,6 +444,20 @@ customer's first file. *Decided by Pixfizz, 2026-10-19.*
 - `upload-progress` detail is `{files, changedFile}` with no percentage field: show an
   indeterminate state. (`changedFile.progress` as `{loaded,total}` was read from source and not
   tested.)
+- **Matching an upload result to a file.** Every event's detail is `{files, changedFile}`; each
+  entry is `{progress, error, result}`, with no index, no original File and no source name.
+  `files[]` keeps the order the files were added but is rebuilt for every event, and
+  `changedFile` is a copy, so neither identity nor a file name tells which entry changed (names
+  repeat). Keep your own list in the same order and, on each event, take the entry whose
+  `result` or `error` is new since the last event (compare `result.id`). This Device files are
+  added in input order before any event fires; gallery and phone photos arrive with `result`
+  already set. Two uploads run at once, so results arrive out of order. *Verified by reading
+  source, bundle of 2026-12-11.*
+- **Closing the window.** Uploads already sent still finish and still emit `upload-success` to
+  listeners on the element; nothing new starts. With two at a time taken in list order, at most
+  the two oldest unfinished files are in flight and the rest never upload. A retry outside the
+  window is `POST /upload/image` (FormData field `data`) from the same origin, the call the
+  window makes. *Verified by reading source, 2026-12-16; the retry not yet run on a live store.*
 - **Closing the inner `<dialog>` right after the pick does not stop the upload:**
   `upload-progress` and `upload-success` still fire, then the element emits `close` and removes
   itself. A tool can show the photo at once from the File (capture-phase `change`, below) and let
@@ -2562,6 +2579,8 @@ once.
 - **Opening `px-image-adjust-tool` yourself.** Shopper's own `px-image-upload` feeds the crop the largest thumbnail (1200 px), never the original, and passes the original's width and height as `img-width` / `img-height` (the crop value stays resolution-independent). The button classes are not inherited when you create the tool: set `button-class="btn btn-sm"`, `edit-button-class="btn-secondary"`, `submit-button-class="btn-primary"`, `cancel-button-class="btn-outline-secondary"`. The platform prepends the crop overlay to `body`. *Verified by reading cms_bundle.js, 2026-12-01.*
 - **A collection whose parent is missing from `/v1/theme_categories.json` is invisible to studios.** A collection `parent/child` created while `parent` was not listed in `/v1/theme_categories.json` worked as a storefront page but was absent from the JSON, so a studio reading collections found no designs. A studio's range collection is top-level, or sits under a parent that is itself listed. *Verified by query, 2026-12-02.*
 - **pdf.js renders: start a fresh path after clipping.** After `ctx.clip()` and before `page.render({canvasContext})`, call `ctx.beginPath()`. `clip()` keeps the clip rectangle as the current path, pdf.js 3.11 does not begin a new one before the PDF's first path, and shapes vanish from the render. *Verified, 2026-11-30.*
+- **A tool in its own frame must keep the kiosk awake.** On kiosk pages (`body.kiosk-touchscreen`) the Shopper 24 kiosk script shows the idle screen after `data-idle-timeout` minutes (default 3) and resets only on events on the page's own document (`mousemove`, `mousedown`, `touchstart`, `keydown`, `scroll`, `click`). Events inside an iframe do not reach it, so the idle screen appears while the customer is working. A framed tool reports activity to the page, for example `parent.document.dispatchEvent(new parent.MouseEvent('mousemove', {bubbles: true}))`. Template-level (Shopper 24). *Verified by reading source, 2026-12-16; not run on a kiosk.*
+- **Lay text out the way the platform prints it.** The renderer wraps at spaces first, then shrinks (`19_XML_TEMPLATE_REFERENCE.md` § Text Elements). A tool that shrinks one line to the width shows a long name on one line that prints on two. Either match that layout in the tool or write the size the tool shows into the element. *Verified by production PDF of a saved test project, 2026-12-21.*
 
 ## Changelog
 
@@ -2585,3 +2604,4 @@ once.
 - 2026-11-27: § 1 a tool price call sends every variant it sets. § 3 phone QR source passed always (CORRECTED, no `pointer:fine` gate), upload `max-size` also feeds the QR upload, reference images as file options, the crop on a never-uploaded image, PDF crop to fill, `px-photo-slot-boot` not loaded by the uploader, translated upload words (first attribute wins), `.pxt-step` seen again, price forecast without a panel jump, two theme pairs that collide, why the description moves, a tool draws no `<form>`, `crossOrigin` on every canvas image and chat widgets over the price bar, test photos must differ, new AI image tools in a studio subsection, generated art over a later photo and top layer stops at the trim. § 6 a studio in an iframe lines up with the store. § 7 uploader flip edge from the page shape, fold turn edge and fold preview, Greeting Card Studio live fronts are site-specific builds only (CORRECTED). Cross-tool rules: studios ignore the Published tick, studio tiles drawn from the design, Calendar Studio code suffix and MSP spiral calendars, `setImage` from another project.
 - 2026-11-30: AI image tools: AI features ship off by default behind a mount argument, three-place AI status, visible offer. New "Colored substrates and text on a path".
 - 2026-12-11: New § Findings 2026-12: upload window skin specificity, 50 MB default and raising it, silent rejection of oversize scripted files, thumbnails lag, opening the crop tool by hand, collections under an unlisted parent, pdf.js beginPath.
+- 2026-12-21: § 3 upload window: matching results to files (no index, rebuilt list, compare `result.id`), closing the window mid-upload, `POST /upload/image` retry; PDFs in `px-image-upload` (one page works, multi-page uses page 1). § Findings 2026-12: framed tools and the kiosk idle timer, laying text out like the print.

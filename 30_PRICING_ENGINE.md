@@ -2,7 +2,7 @@
 
 **Authority Scope:** Ruby pricing formulas and price variables only.
 
-_Last updated: 2026-11-27_
+_Last updated: 2026-12-21_
 
 ---
 
@@ -621,6 +621,21 @@ surcharges.
 - **Minimum order fee:** add a flat handling fee when the cart subtotal is below a threshold.
   - A "top up to the minimum" fee (adds the difference when the order is under $X) keeps the amount **in the Extra Fee formula** (Shipping → Extra Fees, `/site/<site>/admin/extra_fees/<id>/edit`), usually written twice (the test and the difference). Change both. The checklist snippet only switches the fee on and holds the checkout label. *From support ticket #1321, 2026-11-17.* A minimum can be bypassed by a cart button that skips the check: `20_SHOPPER_CART_RULES.md` § The light cart pop-up.
 - **Extra shipping / oversize surcharge:** add a fixed amount when the cart contains an oversized product.
+  - **The product custom field `extra_charge` is not charged by itself.** On the delivery box it only shows a note. To charge it, an Extra Fee must loop `cart.orderlines` and output `orderline.product.custom.extra_charge`. The value is in **whole currency units** (5 means 5.00), not cents. *Verified by reading admin, 2026-12-15.*
+  - **Sum the amounts and multiply by quantity.** A formula that prints `{{ orderline.product.custom.extra_charge }}` inside the loop outputs one number per surcharged line and ignores quantity; with two such lines the output is two numbers, not a total. Accumulate instead, and print once (same shape as the per-duplicate pattern below; pickup or delivery gating goes in the outer condition):
+
+```liquid
+{% assign px_fee = 0 %}
+{% for orderline in cart.orderlines %}
+	{% assign px_each = orderline.product.custom.extra_charge | plus: 0 %}
+	{% if px_each > 0 %}
+		{% assign px_fee = px_each | times: orderline.quantity | plus: px_fee %}
+	{% endif %}
+{% endfor %}
+{% if px_fee > 0 %}{{ px_fee }}{% endif %}
+```
+
+  *Not verified in a cart.* Test it on a test site first: see Extra Fee formulas that break the cart (2026-12) below, which saw a 501 from whitespace-control tags combined with `page_size` in the loop; this version uses plain tags and no `page_size`, the form that worked there. On a cut print line `orderline.quantity` is 1 and the copies are in `orderline.cut_print_quantity`.
 
 ### Pattern — Per-Duplicate-Orderline Surcharge (count distinct lines)
 
@@ -1058,3 +1073,4 @@ Template-level (Shopper uploader asset) with a product custom field.
 - 2026-11-27: Automatic Discounts, Key rules: `line.price` is the line total; a promo code guard also blocks gift voucher redemptions. Test Orders: gift voucher amount from the face value variant, issued at fulfillment.
 - 2026-12-11: What pricing formulas are: new § What is in scope, and what was removed — `website` is no longer a global in price functions (passed explicitly since the 29 Nov to 1 Dec batch-loading series), and a price formula is parsed once per process.
 - 2026-12-11: Cut prints: per-copy variant price now verified in the cart. Extra Fees: formulas that break the cart (501/500), rush gate, fee output, test-first rule. Promo code percentage in cart Liquid and the per-product multiplier.
+- 2026-12-21: Extra Fees, oversize surcharge: the product field `extra_charge` is charged only through an Extra Fee, in whole currency units; a summed, quantity-aware fee formula (not verified in a cart).

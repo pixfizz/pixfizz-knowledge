@@ -2,7 +2,7 @@
 
 **Authority Scope:** OrderHub order lifecycle, production pipeline, fulfillment destinations, and OrderHub Desktop.
 
-_Last updated: 2026-11-27_
+_Last updated: 2026-12-21_
 
 ---
 
@@ -316,6 +316,13 @@ Each order has one or more orderlines (individual products). Each shows:
 - Product options selected by customer
 - Custom Fields
 - Fulfillment Code (determines which destination receives assets)
+- Status (values seen: `pdf`, `downloaded`, `printed`, `shipped`; an admin can set it by API, `61_PIXFIZZ_API.md` § 8a)
+
+Internal order notes are capped at 255 characters (a longer API write answers 422).
+
+**An orderline points at the live project, not a frozen copy.** Platform-level. *Verified by reading project history and by query, 2026-12-18.*
+- The customer can keep editing a project after ordering, and the production files are generated from the project as it is now. A refulfill after such an edit prints the edited version. A hand fix by the lab on the project overwrites the evidence of what was ordered, so save a copy of the production file before changing anything.
+- **Several orderlines can point at the same project** (the same `book_id`). An outside cart that adds the same project more than once does not fork a copy, so editing after add to cart changes every line. When a customer reports identical items on one order, check `book_id` on each orderline first (admin order read, `61_PIXFIZZ_API.md` § 8a).
 
 ### Other Admin Order Sections
 - **Abandoned Carts**: carts that never became an order. A cart is flagged abandoned about an hour after it was left. Only **Confirm Order** at checkout creates an order, so a customer who stops before it appears here and not in Orders; this is a repeated pattern on kiosks (`21_SHOPPER_CHECKOUT_POLICY.md` § Kiosk Sessions). *Stated on a client call, 2026-09-24.*
@@ -537,3 +544,4 @@ nothing, because the cart stores the value freeform either way. Detail and the o
 - 2026-11-21: CORRECTED Which notification email fires when: gift vouchers are issued by the Orderline Fulfilled email (promocode tag gated on the Gift Vouchers category, To field from the recipient variant, product shape), not by Super Admin orderline scripts; gift voucher product display (no price on the button, text variants not in the cart). CORRECTED Custom Order & Orderline Fields: orderline scripts are not the gift voucher mechanism.
 - 2026-11-27: Which notification email fires when: a hand or API status change sends its email only when its box is ticked (Confirmed is unticked by default). Email templates: order emails are sent From the Orders Email; with auto confirm off, send Order Pending for every order and branch on payment method. Production Files: generate a production PDF before confirming; a kiosk pay-in-store order makes no files until confirmed.
 - 2026-12-11: Order Lifecycle Statuses: a refulfilled order picks up a sequential lowercase letter suffix on its code (`...Xa`, `...Xb`), so fulfillment entries are not a count of orders.
+- 2026-12-21: Orderlines: status values and admin API pointer; internal notes capped at 255 characters; an orderline points at the live project (editing after ordering changes production files; several lines can share one `book_id`, check it when a customer reports identical duplicates).

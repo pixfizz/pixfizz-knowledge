@@ -2,7 +2,7 @@
 
 **Authority Scope:** How AI-powered search works, Generative Engine Optimization (GEO) practice, and what the Pixfizz platform and Shopper template currently do for AI search visibility. Industry concepts are general knowledge. Platform and template capabilities are tagged explicitly.
 
-_Last updated: 2026-11-27_
+_Last updated: 2026-12-21_
 
 ---
 
@@ -186,6 +186,7 @@ This is the platform-truth section. Map each signal to what the platform and tem
 - `[GAP]` **Review / AggregateRating schema: not currently emitted.** There is on-page review display (Google rating/review fields, `Google_Summary` custom field with `rating` and `review_count`) but no review structured-data output. This is a build opportunity (see Pending Confirmation).
 - `[CONFIRM]` **FAQPage, HowTo, Article JSON-LD**: output status unconfirmed. Do not tell customers Pixfizz emits these until confirmed. **Partly answered (2026-10-06):** the Shopper blog post page emits **BlogPosting** JSON-LD (verified by reading source, shopper24 backup 2026-09-24), with the escaping defect recorded in Part G. FAQPage and HowTo remain unconfirmed.
 - `[SHOPPER]` Per-object SEO meta fields exist: `meta_title` and `meta_description` on products, collections, subcollections, custom pages, blog posts, and services (see `51_CUSTOM_FIELDS_REFERENCE.md`). Site-level title/description via `update-website-title`, `update-website-description`, and the `seo-tdks` checklist key. **Shopper appends the store name to the page title**, so a `meta_title` ending in `| <store name>` shows the name twice: leave the store name out of `meta_title`. *Verified by query on a client site, 2026-11-03.*
+- `[SHOPPER]` A collection with an empty `meta_description` uses its description as the meta description, raw: HTML in the description (a link, for example) ends up inside the meta tag. Whenever a collection description holds HTML, set `meta_description` as plain text (`50_SHOPPER_TEMPLATE_REFERENCE.md`). *Verified by query, 2026-12-12.*
 - `[SHOPPER]`/`[GENERAL]` **High-fidelity product attributes**: the current Product schema is a sound baseline but emits only a fraction of what Google now recommends. See **Part F** for the current baseline, Google's required-vs-recommended set, and prioritized Shopper upgrades. A standalone **Schema Builder** tool (`pixfizz-schema-builder.html`) generates paste-ready JSON-LD for a site-wide Organization/policies block and for a full single Product block.
 
 ### Quotable content
@@ -468,3 +469,4 @@ Before this, both hosts served the same file, so a plain `Disallow: /` would hav
 - 2026-11-27: Part F: product JSON-LD `image` falls back to the design image and then the product's main image (static products no longer emit an empty array). Part D Crawlable: designs without a `url_path` are noindex and left out of the sitemap. Part H: third-party SEO plugins loaded through GTM can rewrite page titles.
 - 2026-12-11: AMENDED the custom-domain / `<code>.pixfizz.com` entry: the platform 301 is a deliberate no (the pixfizz host must stay reachable for DNS failure, and cart callbacks may assume it), the `robots.txt` disallow suggestion has a canonical-visibility trap, and a lab's reCAPTCHA site key is bound to the custom domain only so the pixfizz host breaks registration and guest checkout. Pending confirmation.
 - 2026-12-11: New Part I: host-based robots.txt with request.host.
+- 2026-12-21: Part D Structured data: a collection without `meta_description` puts its raw description HTML into the meta tag; set plain-text `meta_description`.

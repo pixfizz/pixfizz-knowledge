@@ -2,7 +2,7 @@
 
 **Authority Scope:** Job ticket schema and generated file logic only.
 
-_Last updated: 2026-11-27_
+_Last updated: 2026-12-21_
 
 ---
 
@@ -1191,6 +1191,7 @@ Print-on-demand partner integration (Advertek, Phoenix API v2), the global Adver
 - **`/fz/` file URLs are signed per host, even between a site's own two hosts.** In fulfillment templates `item.uploaded_file.url` is issued on the site's primary (live) hostname, while `line.generated_files` `file.url` is issued on `<sub>.pixfizz.com`. The segment after `/fz/` is signed for the host: swapping the host to the site's own `.pixfizz.com` subdomain returns 403 "invalid security key". A host rewrite in Liquid is never a fix. Consequence: an HTTP receiver that only accepts `*.pixfizz.com` URLs rejects every uploaded print file on sites with a custom domain. *Verified by query, 2026-12-02.*
 - **An HTTP destination can POST a raw JSON body** (the rendered template, no files) with a custom `Authorization` header, so a print partner's order API can be called directly, with the partner downloading the files from the URLs in the body. *Confirmed by Pixfizz, 2026-12-11.*
 - **There is no `line.sku` in fulfillment Liquid.** A ticket that reads it gets blank and falls back to whatever default it prints. Read a SKU from a template or product custom field instead (for example `product_sku`). *Verified by reading the template against `50_LIQUID_REFERENCE.md`, 2026-12-08.*
+- **White borders on cut prints.** Pixfizz does not add a white border on its own. A border option changes the production file only through an element substitution, and a substitution that swaps the layout changes `layout_id` and resets the crop. Two working routes: a per-page smaller image frame, which carries into the production file (`19_XML_TEMPLATE_REFERENCE.md` § Drawing Order), or a border applied by the lab's own print driver from an order-line value (`17_DESIGN_TOOL.md` § Known issue: element substitutions on the photo prints interface). The Shopper photo prints flow stores the border choice as a template option (key `border`, value `full` = no border), not as a variant, so production routing for borders keys on that template option. *Verified by query and by reading production files, 2026-12-14.*
 
 ## Changelog
 - 2026-04-10: Initial content from platform documentation export.
@@ -1214,3 +1215,4 @@ Print-on-demand partner integration (Advertek, Phoenix API v2), the global Adver
 - 2026-11-27: Fulfillment Code Resolution: a blank Default Fulfillment Code errors every order (fix and refulfill), codes are case-sensitive and a typo misroutes silently. Filename tags: FTP filename logic does not survive OrderHub HTTP; option custom fields never travel with the line. CraftMyPDF pattern: the order summary template's field names. Where No Production File Is Rendered: the global OrderHub HTTP destination sends renders and uploaded files, so custom tool sets stay `fulfillment="false"`.
 - 2026-12-11: Fulfillment Code Resolution: the resolved code is generated fresh per fulfillment and never stored (so no historical record), the fulfillment log prints the webservice URL not the code, logs reach back only to 8 Sep 2026, and raster/flattened PDF output is no longer a fulfillment option. Provider patterns: new § Partner job tickets: four patterns from a wholesale print partner integration (offset ink from the area, SKU allow-list gating, `skip_keys` for internal values, OAuth token URL and scope pair), with empty `item_parts` id pending.
 - 2026-12-11: New § Findings 2026-12: `/fz/` URLs signed per host (uploaded files on the primary host), HTTP destinations posting raw JSON with an Authorization header, no `line.sku`.
+- 2026-12-21: § Findings 2026-12: white borders on cut prints (no automatic border, the two working routes, the photo prints flow stores `border` as a template option).

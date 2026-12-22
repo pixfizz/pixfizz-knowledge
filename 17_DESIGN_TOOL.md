@@ -2,7 +2,7 @@
 
 **Authority Scope:** Design Tool Configurations, feature toggles, and customer-facing editor behavior.
 
-_Last updated: 2026-11-27_
+_Last updated: 2026-12-21_
 
 ---
 
@@ -546,6 +546,14 @@ a shopper24 child, bundle 20261002143509, 2026-10-03, unless marked.*
   inside the parent page `/site/editor-scripts.js`, and the editor loads that page only when
   a staff-only Design Tool Configuration field names it. Check the editor HTML for the script
   tag before planning a feature on that snippet. This mirrors the Custom CSS field above.
+  On a Shopper 24 child the parent `editor/scripts.js` is empty, so the child's override is the
+  only editor script, and it reaches customers only through a configuration whose Custom JS is
+  `editor-scripts.js`. The served `/site/editor-scripts.js` does not start with the snippet: the
+  parent page wraps it, first line `window.addEventListener("DOMContentLoaded", ...)`. When
+  comparing the served file with a build, cut from the snippet's first line. Editor CSS that
+  belongs to one configuration can be injected by that configuration's script (a `<style>` tag)
+  instead of `style/editor.css`, which every configuration with Custom CSS `editor.css` loads.
+  Template-level (Shopper). *Verified by query, 2026-12-16.*
 - **A same-origin iframe works without any editor hook.** `/v1/editor?book=<id>` sends
   `X-Frame-Options: SAMEORIGIN` and `frame-ancestors 'self' <site host>`, so a page on the
   same storefront host can load the editor in an iframe and reach
@@ -1657,6 +1665,10 @@ Platform event. *Confirmed by Pixfizz, 2025-05; not re-tested by query.*
 - **An uploaded print-ready PDF is not clipped to its trim.** A customer PDF placed on a design page is drawn at 100%, centred on its full MediaBox, not clipped to its BleedBox or TrimBox. If the template bleed is larger than the artwork's bleed, the extra band shows the artwork's slug, crop marks included. On a two-sided product laid out as a spread, each output page also draws the neighbouring side one page width away, so its slug lands in this page's bleed. The output carries a correct TrimBox but no crop marks. Set the template bleed to the local standard, do not lay out front and back as a spread, and never assume uploads are clipped. *Verified by reading one production file, 2026-12-01.*
 - **Moving an element from a script.** In `/v1/editor` (`editor.store`), a page element's `update({x, y})` moves it in the page's own units (mm on an mm template), and the move is saved with the book. *Verified by query, 2026-12-07.*
 - **A foil mask page.** A cover set with `output-name="Foil"`, bleed 0, text only and no color attribute renders the text `#000000` on white: that page is a black foil mask. *Verified, 2026-12-07.*
+- **Editor header: keep the project name dot visible.** The dot left of the project name is `.px-project-name-wrapper .px-unedited-overlay` (absolute, `overflow: hidden`, `justify-content: flex-end`). Anything added to `.px-header .px-right-content` that grows makes the wrapper shrink and cuts the dot off on the left. Give `.px-project-name-wrapper` `flex-shrink: 0` and let the added element shrink. Platform-level. *Verified by query, editor bundle 20261211171036, 2026-12-16.*
+- **`Element.clone()` keeps `clone_id`.** It re-parses the element XML, so the copy keeps the original's `clone_id`, and elements that share a `clone_id` are treated as two-page-spread twins and kept in sync. A tool that clones an element to make a new one sets `clone_id = null` before adding it, as the editor's own `makeElement` and ungroup do. *Verified by reading the bundle and a production render after the fix, 2026-12-18.*
+- **The admin design editor rewrites a page when it saves.** Saving a design in the admin design editor (`v1/editor`) drops `edit="false"` on images (the editor's default) and rewrites `fontsize` from the point size (6.3482 became 6.349999998412). Image ids and fonts stay the same. Edit exported XML instead where those flags matter. *Verified by query, 2026-12-11.*
+- **Swapping an image in the admin design editor links it to the design's Resources gallery.** The link is stored on the server as soon as the image is imported, even if you leave without saving, and clearing the gallery in the editor does not remove it. Remove it with Delete under Resources on the admin design page. Clean up after any scripted image swap. *Verified by query, 2026-12-12.*
 
 ## Changelog
 - 2026-03-30: Created from master platform documentation export.
@@ -1688,3 +1700,4 @@ Platform event. *Confirmed by Pixfizz, 2025-05; not re-tested by query.*
 - 2026-11-27: AI tools: how the `ai-tool` attribute behaves (value, gallery, size, guests, error texts, remove_background and cartoon results). Editor CSS: page shadow drawn twice; new subsection on masks (where customers find them, emask, styling recipe). Driving the editor: two-page spreads list the neighbor page's elements, `replace` is true on every image (use `placeholder`), clear `placeholder` when writing text, never set `placeholder` on artwork, image `border` is in mm. New section Design Pages, Backgrounds and Layouts (book page types cycle, Add Missing makes blank pages, design-owned layouts and tags, page background attribute, Full-Page Background, Backgrounds Link, editor cover wider by the spine). Mobile Editor CSS: phone header grows when a page is open.
 - 2026-11-30: Editor Buttons: the phone header cart button has no label; "Done" label recipe and the Custom CSS loading check.
 - 2026-12-11: New § Findings 2026-12: uploaded PDFs not clipped to trim (slug and spread leak), moving an element from script, foil mask page.
+- 2026-12-21: Where a script can run: on a Shopper 24 child the override is the only editor script, the served file is wrapped by the parent page, per-configuration CSS from the script. § Findings 2026-12: project name dot in the header, `Element.clone()` keeps `clone_id`, admin design editor save rewrites flags and font size, image swaps link to Resources.

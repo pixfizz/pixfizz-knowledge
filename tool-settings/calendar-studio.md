@@ -2,10 +2,12 @@
 
 _Part of the Pixfizz Tool Settings Reference. How the mount works, what Yes / With care / No mean and how to change a setting safely: `28_TOOL_SETTINGS_REFERENCE.md` sections 1 to 5. Template-level (Shopper) unless a row says otherwise._
 
-_Last updated: 2026-11-27_
+_Last updated: 2026-12-21_
 
 ## Current version
 0.6.11 reserved 10 Dec 2026. Previously 0.5.2, live on the Shopper parent since 20 Nov 2026.
+
+_Notes below mention 0.6.13; release status on the live parent not checked in this update (see the tool CHANGELOG)._
 
 **New since 0.5.2 — `earliestStart` in `#cs-config`.** An optional `earliestStart` key, value
 `YYYY-MM`, sets the earliest month a calendar may start on. It lives in the `#cs-config` block in the
@@ -53,7 +55,7 @@ Replace each `00000` with the product id on your site.
 | Setting | What it controls | Accepted values | Default | Can you change it? |
 |---|---|---|---|---|
 | `cs_collection` | Design collection(s) holding the studio designs. Designs are found by code `<template code>-cs-<design>` | Collection name(s), comma separated | none: the studio does not load | **With care**: must name collections on your site that hold the studio designs |
-| `cs_products` | Which calendar product sits behind each kind | `role:product id` pairs. Roles `wall`, `wall-mon`, `desk`, `desk-mon` (`wall` and `desk` start the week on Sunday, `-mon` on Monday). Leave out roles you do not sell | none: the studio does not load | **With care**: ids must be your real calendar products |
+| `cs_products` | Which calendar product sits behind each kind | `role:product id` pairs. Roles `wall`, `wall-mon`, `desk`, `desk-mon` (`wall` and `desk` start the week on Sunday, `-mon` on Monday), plus `wall-12`, `wall-12-mon`, `wall-3`, `wall-3-mon`, `tent`, `tent-mon` (read from source 0.6.8; `wall-12` verified live 2026-12-17). The studio finds each product by its id, so product codes can be your own; design codes keep the `<template code>-cs-<design>` form. Leave out roles you do not sell | none: the studio does not load | **With care**: ids must be your real calendar products |
 | `cs_default_kind` | What the studio opens on | `wall`, `desk` | `wall` | **Yes** |
 | `cs_holidays` | Holiday calendar(s) printed on the wall calendar. From 0.3.0 the studio preview shows these same holidays | Site calendar id(s), comma separated, or `none` | `none` | **Yes**: ids must be calendars that exist on your site |
 | `cs_stand_variant` | Variant type code of the desk stand on the desk products | A variant type code | empty: no stand sent | **No**: must match the variant type code on the desk products |
@@ -78,6 +80,7 @@ Not yet confirmed: Defaults come from the tool documentation and are not confirm
 
 ## Known issues
 
+- **Stickers placed on a calendar could move together as spread twins.** Fixed in 0.6.13: the studio clears `clone_id` on cloned elements (`17_DESIGN_TOOL.md` § Findings 2026-12). *Verified by production render, 2026-12-18.*
 - **Clearing a design's Published tick does not take it out of the studio.** The studio reads every design in `cs_collection`, published or not. To hide a design on one site, remove its row from the collection; put it back with the Publish Products wizard. *Verified by reading source and live, 2026-11-25.* (all studios: `26_CUSTOM_DESIGN_TOOLS.md` § Cross-tool rules added 2026-11)
 - **Keep template codes to 30 characters or fewer.** Design codes are `<template code>-<design key>`, must stay under 50 characters, and the longest design key is 18 characters. *Verified by query, 2026-11-25.*
 - **With the site skin, the studio's primary button loses the site's font weight.** `.cs-root .btn.primary { font-weight: 500 }` in `style/calendar-studio` has the same specificity as the site-skin button rule and comes later. Until the studio CSS is fixed, add to the page content: `#cs-root[data-skin="site"] .btn{font-weight:var(--cs-btn-fw)}`. Template-level (Shopper 24 parent). *Verified live, 2026-11-22.*
@@ -87,3 +90,4 @@ Not yet confirmed: Defaults come from the tool documentation and are not confirm
 - 2026-11-24: Page created from `28_TOOL_SETTINGS_REFERENCE.md` section 6 (one page per tool). Current version and changes since 3 Nov added from the tool source and CHANGELOG.
 - 2026-11-27: Own templates mode (0.6.x, self-serve) and `printLang`. New Known issues: Published tick ignored, template code length, site skin button weight.
 - 2026-12-11: Current version 0.6.11 (reserved 10 Dec 2026): optional `earliestStart` (`YYYY-MM`) in `#cs-config` sets the earliest month a calendar may start on.
+- 2026-12-21: `cs_products` also accepts `wall-12`, `wall-12-mon`, `wall-3`, `wall-3-mon`, `tent`, `tent-mon`; products found by id, so codes can be the lab's own. Known issue: sticker spread twins fixed in 0.6.13.

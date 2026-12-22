@@ -2,7 +2,7 @@
 
 _Part of the Pixfizz Tool Settings Reference. How the mount works, what Yes / With care / No mean and how to change a setting safely: `28_TOOL_SETTINGS_REFERENCE.md` sections 1 to 5. Template-level (Shopper) unless a row says otherwise._
 
-_Last updated: 2026-11-24_
+_Last updated: 2026-12-21_
 
 ## Current version
 6.3.0 live on the Shopper parent since 3 Nov 2026; 6.4.0 built, not released.
@@ -14,6 +14,8 @@ As recorded on 3 Nov 2026: Status: live, version 6.2.2 (per the CHANGELOG). Snip
 - **6.4.0, not released:** the built-in `stk_bleed` default becomes `0.125` (1/8 in, what Sticker Designer 5.30 printed), so a die cut print PDF grows by 1/8 in each side. A kiss cut still stops at its backer margin. Mounts that pass `stk_bleed` keep their own value. Note: the 6.4.0 snippet's own comment still says 0.0625; the script uses 0.125.
 
 *Checked against docs/releases/6.4.0-unreleased on 24 Nov 2026.*
+
+**Quantity starts at 50 when the page has no quantity control.** The studio reads the product form's quantity field. If `select_quantity` is off on the product and not set on the collection, there is no field and the studio falls back to 50, even on a 5 to 100 range. Set `select_quantity = true` on the product or collection and reload with `?v=`. Do not set `read_only` on `sticker_cut_type`: a read-only variant posts an empty value and Add to cart fails; use hidden only. *Verified live, 2026-12-17.*
 
 ## Settings
 
@@ -85,3 +87,4 @@ Not yet confirmed: The 6.1 and 6.2 settings are read by the tool script; whether
 ## Changelog
 
 - 2026-11-24: Page created from `28_TOOL_SETTINGS_REFERENCE.md` section 6 (one page per tool). Current version and changes since 3 Nov added from the tool source and CHANGELOG.
+- 2026-12-21: Quantity falls back to 50 without a quantity control (`select_quantity`); never `read_only` on `sticker_cut_type`.

@@ -2,7 +2,7 @@
 
 _Part of the Pixfizz Tool Settings Reference. How the mount works, what Yes / With care / No mean and how to change a setting safely: `28_TOOL_SETTINGS_REFERENCE.md` sections 1 to 5. Template-level (Shopper) unless a row says otherwise._
 
-_Last updated: 2026-11-27_
+_Last updated: 2026-12-21_
 
 ## Current version
 4.0.5 live on the Shopper parent since 19 Nov 2026; 4.0.6 (Serbian wording) on one site only.
@@ -101,6 +101,8 @@ Not yet confirmed: The default of `pbs_default_product` and the exact meaning of
 
 ## Known issues
 
+- **A tab opened before the designs were published keeps an old read.** The studio caches its collection read in `sessionStorage` (`pbs-cfg:<version>:<collections>:<product ids>`), so a tab that loaded the page before the designs were published keeps "no product in pbs_products has studio designs" after a reload. Clear that key, or use a fresh tab, before judging an install. *Verified by query, 2026-12-16.*
+- **The studio frame can sit off the header edge.** The frame is `.pbs-wrap{max-width:var(--pbs-container,1180px)}`, while Shopper 24 headers use the Bootstrap container widths, so the studio's left edge can be up to about 110 px off. Child fix without overriding studio CSS: set `--pbs-container` on `.pbs-wrap` per breakpoint to the header container widths. *Verified live at six widths, 2026-12-16.* A parent default is a candidate fix.
 - **Cover designs carry a "Cover color" design option.** Without `hide_from_cart` it prints "Cover color: <name>" in the cart. Printed covers should hide it from the cart; only material covers show it. Set it in the cover design exports so it travels with them. *Verified live, 2026-11-23.*
 - **The studio does not yet read photos inside a group (`<g>`) or a page background (`src` on `<page>`).** Designs that use either show in the studio without them. Check designs for groups and page backgrounds before installing. *Verified by reading source, 2026-11-26.*
 
@@ -114,3 +116,4 @@ Not yet confirmed: The default of `pbs_default_product` and the exact meaning of
 - 2026-11-27: Own books are self-serve (CORRECTED from "set up by Pixfizz"); how collections mode finds designs, `include` allow-list, default product first; Title and Subtitle matching (exact words to 4.0.7, by position from 4.0.8); page order from the template definition (4.0.10). New Known issues: Cover color in the cart, groups and page backgrounds not read.
 - 2026-12-11: `pbs_products`: removing an id is how a book size is taken off sale reversibly — new note on the method used across 25 studio sites on 10 Dec 2026, including the site whose create page holds the id in its own price script as well, and the saved customer projects left unreachable in a hidden size.
 - 2026-12-11: New § page script hooks: `PBS.state()`, manual page count, sheets for hard pages.
+- 2026-12-21: Known issues: `sessionStorage` cache of the collection read (fresh tab after publishing), frame width against the header container (`--pbs-container`).

@@ -2,7 +2,7 @@
 
 **Authority Scope:** How a `px_rates` price card is built, where it goes and how to check it prices the same on the website and in OrderHub. Tool-level (Uploader 2, Custom Sized Prints, Sticker Studio) on a platform product custom field. Formulas, variants and price variables stay in `30_PRICING_ENGINE.md`.
 
-_Last updated: 2026-11-27_
+_Last updated: 2026-12-21_
 
 ---
 
@@ -160,6 +160,7 @@ Whole cents inside the engine. Booklets: the per-booklet price is rounded half u
 - **A card without `approval_text` has no approve step.** The uploader's review sheet sets approved to `!approval_text`, so a card without it shows no checkbox and adds to cart unapproved, silently. Every card for a product that prints customer files carries `approval_text`. *Verified by reading uploader 2.6.13 source, 2026-12-03.*
 - **Prints mode and the cart quantity.** In mode `prints` the uploader writes `px_price` = job total / copies (4 decimals) and the cart quantity = copies, so price x quantity = job total. Mode `forms` writes the order total at quantity 1. Never set the product's maximum units to 1 on a prints-mode product: the line then checks out at one copy's price. Changing the cart quantity on a prints line does not re-tier (the per-copy price stays at the original band). *Verified by reading uploader 2.6.12 source, 2026-12-07.*
 - **Selling a whole parent sheet with no cutting fee.** A standard size equal to a stock's parent sheet, ordered with a bordered (no bleed) finish, lays out 1-up with 0 cuts: no cutting fee, plain sheet rate. Full bleed at that size cannot fit and returns no layout. The size check applies `sizes.custom.max_short_in` / `max_long_in` to standard sizes too: raise them to the parent sheet or the size is refused as too large. *Verified, 2026-12-03.*
+- **`print_file: "one_up"` on a prints card.** From Uploader 2.6.14, a prints card with `"print_file": "one_up"` makes the print file one page per face at piece size plus bleed, with crop marks. Without it the print file stays the imposed press sheets. *Verified by reading source, 2026-12-16.*
 
 ## Changelog
 - 2026-11-24: OrderHub runs v4 (v5 not installed); area band `to` is exclusive (90 sq in on a `to: 90` band prices at the next band, tested).
@@ -169,3 +170,4 @@ Whole cents inside the engine. Booklets: the per-booklet price is rounded half u
 - 2026-12-11: New § 5a `min` is applied per copy, not per line (with the quantity-1 workaround), plus three pending-confirmation items: whether the engine reads `floor`, what `summary_production` renders, and how a sheet card picks 1-up vs 2-up.
 - 2026-12-11: § 5a corrected: the engine does not read `floor` (graduated tiering is the way to keep a larger band from pricing below a smaller one; `whole` with falling rates drops at the edge); `min` per copy now verified by reading source.
 - 2026-12-11: New § Findings 2026-12: missing approval_text skips approval, prints mode cart quantity (never clamp units to 1), whole parent sheet with no cutting fee.
+- 2026-12-21: § Findings 2026-12: `print_file: "one_up"` on prints cards (2.6.14+).

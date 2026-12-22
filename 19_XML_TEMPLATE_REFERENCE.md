@@ -2,7 +2,7 @@
 
 **Authority Scope:** XML template page parameters, filters, and production output behaviour. Platform-level — not Shopper-specific.
 
-_Last updated: 2026-11-27_
+_Last updated: 2026-12-21_
 
 ---
 
@@ -992,6 +992,14 @@ these.
   (a live placeholder carried `y="88.39"` and `top="-16.54"`). A converter or renderer must read `x`/`y`
   for position. *Verified by reading design exports and by query (live design render on
   experience.pixfizz.com), 2026-11-17 and 2026-11-20.*
+- **A white border on one photo is a smaller frame, not `left`/`top`.** Setting `left`/`top` to a
+  border value pans the photo inside its frame. To print one cut print page with a white border,
+  move that page's image frame in by the border on every side (`x` and `y` plus b, `width` and
+  `height` minus 2b, in page units); the page's white shows round it. The platform stores
+  per-page geometry as sent (`PUT /v1/books/<id>.json`) and the shrunken frame carries into the
+  production file: the production files of a 5x7 test order had one page with 0.2 in of white on all sides at 300 dpi
+  while the other pages stayed full bleed. Platform-level. *Verified by reading the production
+  files of a test order, 2026-12-14.* (Borders in production: `31_FULFILLMENT_ENGINE.md`.)
 - **An image `mask` must be WHITE where the photo shows**, with alpha as the keep area. A black
   mask hides the photo completely: the sample disappears from the collection tile and the
   product page, and a customer upload seems to do nothing. Under an opaque frame overlay with a
@@ -1006,6 +1014,13 @@ these.
   masked, editable image as a photo slot even when it is not flagged a placeholder. Equally, a
   cover photo frame can be a placeholder: do not assume the cover photo is a non-placeholder
   image. *Verified by reading XML, 2026-10-20 and 2026-10-21.*
+- **A sample photo prints unless its frame has `placeholder="true"`.** A template `<image>` with a
+  sample `src` is an empty frame only with `placeholder="true"`; `name="placeholder"` alone does
+  nothing. Without the flag the sample is real content: autofill skips the frame and the sample
+  prints if the customer never replaces it. After generating or resizing any photo book range,
+  check every sample image, covers included (one range had the flag missing on the cover frame
+  of about a third of its designs). *Verified by reading a theme and the project history of an
+  affected order, 2026-12-18.*
 - **`show_on_preview="true"`** (underscore) keeps a placeholder's sample photo visible in
   previews. Written as `show-on-preview` it is ignored and the sample photo is hidden. *Verified
   by query, 2026-10-20.*
@@ -1044,6 +1059,7 @@ these.
   long job titles dropped to about 6 pt. Size the box and the option's `max_length` together
   so the longest accepted text still prints at a readable size (9 pt or more is the working
   floor). *Verified by server render on a Pixfizz test site, 2026-10-05.*
+- **The renderer wraps first, then shrinks.** It breaks lines at spaces to fit the width at full size, then shrinks until the lines fit the box height. So a one-line box whose words are wider than the box comes out as two lines at a smaller size, not one line squeezed to the width, and a long name that a studio shows on one line can print on two. A tool that shrinks a single line to the width (a canvas measureText loop) does not match the print. Either size default words to fit one line at the element's `fontsize`, or have the tool measure the text and write the size it shows (`fontsize` and `kerning`) into the element so the renderer has nothing to fit. *Verified by admin preview render, 2026-12-14, and by the production PDF of a saved test project, 2026-12-21 (not a paid order).*
 - **In the storefront editor renderer, `shrink` did not reduce the type at all (conflicting
   result, pending confirmation).** Through the editor's text endpoint
   (`PUT /v1/books/<id>/texts.json`, editor bundle 20261124140047), `overflow: "shrink"` left the
@@ -1285,7 +1301,11 @@ pxtemplates, 2026-11-18.*
   `layout_id` in the same tar.
 - **Fonts:** files in `fonts/` with `__font_map` entries are created as site fonts (named
   from `__font_map`), and `font=` attributes in the page XML are rewritten to the new site
-  font ids. A font whose name matches an existing site font is not duplicated. With `font=`
+  font ids. A font whose name matches an existing site font is not duplicated. The import then
+  links the site's existing font and does not store the file shipped in the tar, so a re-export
+  carries the site's file, which can be a different build of the same family (5 of 15 fonts came
+  back with a different file on one site). Before sizing text to your own font file, check the
+  site's Fonts screen for a font with the same name. *Verified by query, 2026-12-11.* With `font=`
   already set to the site's own font ids and the entries under the existing names, the ids
   come back unchanged and no new fonts are created.
 - **Images:** every `db:<id>` image is copied to a new id, including an image that already
@@ -1294,6 +1314,13 @@ pxtemplates, 2026-11-18.*
 - `linked_assets` + `__asset_map` become the design's preview images; `preview_img` (an
   asset name) becomes the design preview.
 - `edit="false"` and the `e*` element flags are kept verbatim.
+- **Export keeps files byte identical.** A design export after an import returns every image
+  file unchanged and the page XML unchanged apart from `db:` and font ids. *Verified on 14
+  designs, 2026-12-11.*
+- **Building a design export by script:** in `__asset_map`, `__image_map`, `__pdf_map` and
+  `__font_map`, keys such as `:original_filename` and `:name` must stay unquoted Ruby symbols.
+  A YAML library that quotes them breaks the import: write those lines as text and check the
+  file with a Ruby YAML load before importing. *Verified by import, 2026-12-14.*
 - **Design options and their values in the tar are created new** on each import; option value ids in
   the tar are ignored. So a batch can be made from one seed export by rewriting `__print_theme.yml`
   (name, code, page XML, option values, `linked_assets`, `__asset_map`, `__image_map`), adding the new
@@ -1406,3 +1433,4 @@ documented above. There is no layer-level `fulfillment` attribute. Do not docume
 - 2026-11-21: Page Parameters: every page needs a `type` (template create form error). Greeting Card: clip the grown cut-out ring to the trim on full-bleed photos; generated art layers drawn through the bleed; bleed-sized art on a no-bleed page needs `x`/`y` = minus the bleed; card exports carry `preview-*` and `backup` pages. Drawing Order: position is `x`/`y` (missing = 0), `left`/`top` on an image are the crop offset. Page Count and `minimum-dpi`: generated backgrounds must meet the floor. Design Import: scripted imports from an admin page and the success signal; export file name; design options and values created new on import (batch from one seed); check new codes against the target template. Canvas Wrap Geometry: canvas print file for a lab that prints the full wrap (page = print area + 2 x wrap, mirror and full-image layouts, no marks or masks, seed range white band, `stretched` prints white sides).
 - 2026-11-27: Shipping weight is the `<weight>` element in the definition. Commented-out sets are ignored. PNG output with separate-file layers (transparent layer PNGs). Grow sets: page type lists also build new books, names the design lacks are skipped, duplicates dropped, filling missing page types. Canvas templates output PDF. `_additional_files.json`: guard `uploaded_file` reads with the option type (Shopify line item properties). New § Every Definition Page Type Needs a Design Page of the Same Name (500 on project create). Groups tying a frame to its photo, page background `src` and `bgfill`. `shrink` did not shrink in the storefront editor renderer (conflicts with the earlier server render, pending confirmation), rounded pointsize, quick fit test. Decorating design pages with theme art. Design import remaps font ids; a layout for a page name the definition lacks. Project page size comes from the design page; bleed is the outer band of the page.
 - 2026-12-11: New § Findings 2026-12: dpi ceiling 600, shrink ignores kerning, shrink floor about 5 pt (inferred), cross-design images and placeholder pan, preview-01 pages.
+- 2026-12-21: Text Elements: the renderer wraps at spaces first, then shrinks (long names print on two lines; tools write the size they show). Sample photos print unless the frame has `placeholder="true"`. Drawing Order: a per-page white border is a smaller frame, carried into production. Design Import: same-name fonts link the site's file, exports keep files byte identical, Ruby symbol keys in the maps.

@@ -3,7 +3,7 @@
 **Authority Scope:** Pixfizz Liquid objects, filters, and tags.
 **Source:** Compiled from https://pixfizz.notion.site/Liquid-Documentation
 **Last compiled:** 2026-04-10
-_Last updated: 2026-11-27_
+_Last updated: 2026-12-21_
 
 ---
 
@@ -276,6 +276,7 @@ Proxy for accessing custom fields on various objects. Accessed via `.custom` on 
 - Custom field of type `snippet` → returns rendered snippet
 - Custom field of type `asset` → returns `Asset` object
 - All other types → returns string value (or `nil`)
+- Custom field of type `multitext` → a list: loop it with `for`, do not `split` it. *Verified by query, 2026-12-18.* (Writing one: `61_PIXFIZZ_API.md`.)
 
 ```liquid
 {{ collection.custom['product-types'] }}
@@ -557,6 +558,7 @@ Represents an orderline in a cart or order. Atomic commerce unit in Pixfizz.
 | `orderline.external_files` | List of `ExternalFile` objects (deprecated) |
 | `orderline.generated_files` | List of `GeneratedFile` objects (fulfillment templates only) |
 | `orderline.children` | Paginated collection of child `Orderline` objects |
+| `orderline.custom` | `CustomFields` object. A key a shopper's storefront write sets (for example a cart grouping key from a custom tool) is kept only when it is declared as a **public** Order Line custom field; then `orderline.custom.<key>` renders in a `cart.orderlines` loop. *Verified on a live cart, 2026-12-17.* Public rule: `61_PIXFIZZ_API.md`. |
 
 > `orderline.preview_url` is deprecated — use the `preview_url` filter instead.
 
@@ -730,7 +732,7 @@ Represents a user-created project (book, print set, etc.).
 | `project.editor_page_numbers` | Array of 1-based page numbers not marked `editor="false"` |
 | `project.fulfillment_page_numbers` | Array of 1-based page numbers not marked `fulfillment="false"` |
 | `project.product` | Associated `Product` object |
-| `project.design` | Associated `Design` object |
+| `project.design` | Associated `Design` object. In the cart, `orderline.project.theme` renders empty: use `orderline.project.design.id` for the design id. *Verified by query, 2026-12-14.* |
 | `project.chosen_variants` | `ChosenOptions` for product variants |
 | `project.chosen_template_options` | `ChosenOptions` for template options |
 | `project.images` | Array of `Image` objects for each editable image used |
@@ -2036,3 +2038,4 @@ tool never saw the product" in one paste, and nothing else does.
 - 2026-11-13: Website Redirects: never let a rule catch a platform route (/cart, /checkout, /v1/ ...), anchor root rules, test a real design tool Add to Cart after saving. New section Two Silent Liquid Failures: no filters inside a for tag (broke a cart page via a shipping formula); asset_url on a missing asset renders an empty src.
 - 2026-11-21: asset_url: never paste a rendered `/fz/` URL into source (reasons, responsive example, exceptions, delivery check). currency: rendered unit text varies between renders, never gate UI on it. Request: `request.params` works in snippets and page Liquid with no query-string cache; `slice` on arrays; an empty trimmed snippet adds nothing. Translation Keys: CORRECTED item 6 (PyYAML `safe_dump` writes keys over 128 characters as complex keys and the import loads nothing); new item 10 (accepted locales list, default and enabled languages, import, export and per-key routes, textarea check, `t` follows the session not `?locale=`, `POST /session/set_locale`, switcher pattern). Display Currency Switching: new 2b (`px-product-price` renders in a shadow root; walk and observe every open root), case-insensitive skip list, probe variants.
 - 2026-11-27: Form object: `form.recaptcha` needs every live domain on the key and falls back to hCaptcha with the keys cleared. redirect_to: answers 302 (no 301 known) and works inside a snippet. Translations: keeping a language when another domain forwards to the store (own query parameter, then `/session/set_locale`).
+- 2026-12-21: CustomFields: `multitext` is a list (loop, never split). Orderline: `orderline.custom` row (public Order Line fields render in the cart). Project: `orderline.project.theme` is empty, use `orderline.project.design.id`.

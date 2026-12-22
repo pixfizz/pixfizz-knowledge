@@ -1,6 +1,6 @@
 # Pixfizz Shopper v2 Custom Fields Master Reference
 
-**Last Updated:** 2026-11-27
+**Last Updated:** 2026-12-21
 
 ---
 
@@ -160,7 +160,11 @@ appear" on a new site. Verified by reading source, 9 September 2026.
 
 - **Collection filters read any field by name.** Shopper's `collection/collection-filters` filters with `where: filter_attribute`, and the attribute path comes from the collection's `collection_filters` text. A field used only as a filter attribute never shows up in a grep for `.custom.<name>`, so filter fields (`category`, `style`, `ratio`, `shop_by_price`, `occasion`, `num_of_photos`) look unused and are not. A `multitext` field works as a filter attribute too, including as a product-page filter that cascades (`product/details-filter-dual-mode`). Template-level (Shopper 24). *Verified by reading source (Shopper 24 parent backup), 2026-10-02; multitext filter verified live logged out, 2026-10-05.*
 
-- **Writing a `multitext` field over the API needs the array form**, `product[custom][<field>][]=<value>`. The scalar form returns 200 and stores `[]`. See `61_PIXFIZZ_API.md` § 13c. *Verified by query, 2026-10-05.*
+- **Writing a `multitext` field over the API needs the array form**, `product[custom][<field>][]=<value>`. The scalar form returns 200 and stores `[]`. See `61_PIXFIZZ_API.md` § 13c. *Verified by query, 2026-10-05.* The same holds for user and orderline multitext fields (`orderline[custom][<field>][]=...`, *verified by query, 2026-12-18*). In Liquid a multitext value is a list: loop it with `for`, do not `split` it.
+
+- **The Public checkbox decides whether a shopper can write a field.** From the storefront (guest or signed-in customer) only keys declared as **public** definitions are kept on `orderline[custom]` and `book[custom]`; any other key is dropped with a 200 and no error. Admin accounts are exempt, so test as a guest. Declare Order Line fields at Settings > Custom Fields > Order Lines > Add Custom Field with Public ticked. Platform-level. *Verified by query on Order Line fields, 2026-12-17; the same rule for Project fields is stated by Pixfizz, not yet tested.* Details and the cart line reads: `61_PIXFIZZ_API.md` § 4, Custom fields a shopper can write.
+
+- **Definitions can be created by script** from a logged-in admin tab: `GET /site/<site>/admin/custom_field_definitions/new?type=<Type>` (for example `Orderline`, `Order`, `ThemeCategory`), then POST that form with `custom_field_definition[field_name]`, `[field_type]`, `[description]`, `[public]` and the `authenticity_token`. Fill the description. *Verified on 5 sites, 2026-12-18.* (Route details: `61_PIXFIZZ_API.md` § 13c.)
 
 - **Install order for a custom design tool on a new site.** Getting this wrong produces
 a tool that never renders, with nothing in the console and nothing in admin to point at:
@@ -245,7 +249,7 @@ text, Public, on Order. Shipped in the Shopper site kit from v2.0.0 (2026-10-03)
 | do_not_save | boolean | With the Add to Cart workflow on, the project is still created and added to the cart but stays unsaved, so it never appears in the customer's saved projects. Read on the product only (no collection or design equivalent). Without it, the Add to Cart button enables the disabled hidden input `book[saved]=true` in `product/design-now`. Template-level (Shopper 24). *Verified by reading source (shopper24 backup 2026-11-02), 2026-11-17; the cart line with it on not verified by order.* (Corrected 2026-11-21: was "Add to cart only, do not create saved project") |
 | dynamic_production_time | boolean | Enable dynamic production time calculation |
 | envelope_imprinting | text | Envelope design code (must be in 'envelopes-with-cards' collection) |
-| extra_charge | number | Extra shipping or handling fee in cents |
+| extra_charge | number | Extra shipping or handling charge per unit, in **whole currency units** (5 = 5.00), not cents (Corrected 2026-12-21). **Not charged by itself:** the delivery box only shows a note. The charge comes from an Extra Fee whose formula loops `cart.orderlines` and adds `orderline.product.custom.extra_charge` times the line quantity (`30_PRICING_ENGINE.md` § Extra Fees). *Verified by reading admin, 2026-12-15.* |
 | features | snippet | 'Features' tab content on product page |
 | film_processing | boolean | Show film drop-in vs mail-in option selector |
 | from_pricing | number | Minimum price for tiered pricing display |
@@ -412,7 +416,7 @@ Reserved for platform-level features, production routing, and future functionali
 | Field | Type | Description |
 |-------|------|-------------|
 | badge | string | Badge text on product cards (e.g., 'Limited Edition') |
-| cart_edit_url | string | Cart edit link target: 'editor' or 'project-edit' |
+| cart_edit_url | string | Where the cart Edit button (and the line's picture and title links) goes: `editor` (the design tool) or `project-edit` (`/site/project-edit`, the options form). See the note under this table. |
 | disable_live_preview_on_shop | boolean | Disable preview on collection listing page |
 | hide_from_search | boolean | Exclude this specific design from the storefront search flyout (per-design override) |
 | disable_required_form | boolean | Bypass form field validation |
@@ -442,6 +446,12 @@ Reserved for platform-level features, production routing, and future functionali
 one.** Verified by reading source. Without it on the design, the cart's Edit button opens
 the standard design tool, which cannot open a project created by a custom design tool.
 The customer gets an empty or broken editor rather than their own configuration.
+
+**More on `cart_edit_url`** (template-level, Shopper 24; *verified by reading source and live on a customer site, 2026-12-15 and 2026-12-17*):
+- **`cart_edit_url = editor` beats the product's `btn_add_to_cart`** in `account/v2/projects` (Saved Projects card and button) and `checkout/cart-page-fast`. Use it on products that have both `btn_add_to_cart` and `btn_design_tool`, so a project made in the design tool reopens in the design tool instead of the options form. It also applies to projects already saved. Size and color stay editable in the cart when `admin/checklist/cart-editable-options` is on.
+- **`cart_edit_url = project-edit`** sends Edit, the picture and the title link to `/site/project-edit`.
+- **`account/v2/dashboard` ignores both** and tests `product.custom.add_to_cart == 'true'`, so the dashboard can open a different view from the projects page and the cart. Parent fix candidate.
+- **The definition does not exist by default on Shopper 24 children.** Create the Design custom field `cart_edit_url` (text) before setting a value, or the value is dropped.
 
 
 ---
@@ -1177,3 +1187,4 @@ The edit screen of a definition shows Name and Type read-only; only Description 
 - 2026-11-27: Key Notes: type change narrowed (delete and recreate is the safe route; an in-place change worked on an empty field and on a field with values (kept), pending confirmation for every type pair); a `snippet` user field is not in the admin user form; custom type codes take underscores, not dashes.
 - 2026-11-30: Definition archives: import screen given as the confirmed `custom_field_schemas` URL.
 - 2026-12-11: New § definitions cannot be renamed (Name and Type read-only), with the screens.
+- 2026-12-21: Product: CORRECTED `extra_charge` units (whole currency, not cents) and that it is charged only through an Extra Fee. Design: `cart_edit_url` values, `editor` beats `btn_add_to_cart` on the projects page and fast cart, the dashboard ignores it, the definition is missing on Shopper 24 children. Key Notes: multitext as a list on user and orderline fields too; the Public checkbox decides what a shopper can write (admins exempt); definitions created by script for any object type.

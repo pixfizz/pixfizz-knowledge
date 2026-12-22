@@ -2,7 +2,7 @@
 
 **Authority Scope:** Cart behavior only.
 
-_Last updated: 2026-11-27_
+_Last updated: 2026-12-21_
 
 ---
 
@@ -27,6 +27,8 @@ Two limitations apply, and both fail silently:
 
 **The cart's Edit link** (to `/site/project-edit?cart=t&project_id=`) is removed per product by the product custom field `hide_edit_in_cart`. Set it on any custom tool product with no edit path. Template-level. *Verified by query, 2026-10-13.*
 
+**Where Edit goes is set per design by `cart_edit_url`:** `editor` opens the design tool, `project-edit` opens `/site/project-edit` (the options form). On products with both `btn_add_to_cart` and `btn_design_tool`, set `editor` so design-tool projects do not reopen in the options form; the account dashboard ignores the field. The definition is missing by default on Shopper 24 children. Details: `51_CUSTOM_FIELDS_REFERENCE.md` § Design. Template-level (Shopper 24). *Verified live, 2026-12-17.*
+
 **Studio lines can keep Edit.** A studio that hands its work to a real project (`/cart/add_print_product` with `print_book_id`, as the calendar and collage studios do) gives an ordinary project line; the fast cart (`checkout/cart-page-fast`) hides Edit and links the picture to `#` only because of `hide_edit_in_cart`. With `hide_edit_in_cart` false, Edit opens `/v1/editor?book=<id>&cart=t`: the design tool's cart button saves the project and returns to `/site/cart`, the same orderline stays (no duplicate) and the price is unchanged; with no change it returns without rewriting the project. A tool that needs to know whether the design tool changed the project compares page write times (`61_PIXFIZZ_API.md` § books). Platform-level plus template-level (Shopper fast cart). *Verified live as a guest, 2026-11-26.*
 
 **Chosen options run together on one row in the cart (open defect).** `checkout/cart-page-fast` and `pages/cart` print chosen variants and template options as loose text with `<br>` inside a flex row (`div.d-flex.align-items-center` with `font-size:0.8em`), so they run into each other. Site fix: in a child override of `checkout/extra-cart-code` (keep the parent's content), set that div to `display:block`. Template-level (Shopper 24), parent fix pending. *Verified live, 2026-11-23.*
@@ -46,6 +48,7 @@ The product custom field `cart_product_name_format` sets the cart line name: bla
 ## Photo prints
 - Quantity not editable in cart.
 - Quantity is per-photo in Photo Prints UI; orderline priced via `cut_print_quantity`.
+- **A cut print line stays at orderline quantity 1 (Dec 2026).** The admin refuses a maximum quantity above 1 on a product whose template has Cut Print ticked, and the cart refuses a higher quantity (422 "must be 1"), even with `if_in_cart=add_to_quantity`. A product that is shared between a single-print page (which sets orderline quantity) and a cut print flow (which sets `cut_print_quantity`) can therefore no longer sell more than one through the single-print page. Give the single-print page its own non cut print product, or carry the copies in `cut_print_quantity`. API detail: `61_PIXFIZZ_API.md` § 4. Platform-level. *Verified by query, 2026-12-14 and 2026-12-19.* Whether quantity above 1 will be allowed again outside bulk mode is pending.
 - The photo prints component has **no minimum-quantity, maximum-quantity or order-threshold property**. A minimum order rule on photo prints is custom code, hooked into the component's client-side methods, and is a client-side guard only: anything that must genuinely hold needs a second check at cart or checkout. Hook surface and mount points: `41_IMPLEMENTATION_PATTERNS_UPDATED.md` (PhotoPrintsComponent hooks) and `52_SNIPPET_INVENTORY.md` annotations. *Verified by test on a live bundle, 2026-09-10.*
 - **Image selection resets after a quantity update (from 2026-10-21).** In the photo prints flow, the image selection process is reset after a quantity update, so selecting images works more like Photo Finale's. Platform-level (photo prints component). *Confirmed by Pixfizz, 2026-10-21 (release commit "Reset image selection process after quantity update").* What the customer sees step by step was not described.
 
@@ -330,3 +333,4 @@ A parent snippet `checkout/cut-print-upright` was delivered as paste blocks on 2
 - 2026-11-20: New sections: editing a photo prints cart line opens only that line; the light cart pop-up (`cart-performance`): minimum order bypass via its Proceed to Checkout (fixed) and the hidden checkout link behind the "1 uncacheable page" crawler warning.
 - 2026-11-21: Light cart pop-up: general rule against per-shopper URLs in static markup, pop-up line markup. Pricing display: platform tier strike markup on cart and checkout, checkout summary preview elements, Automatic Discounts never show on line prices. Reorder, order details and emails for a custom tool line: how the Add to cart workflow saves the project (`book[saved]`, `do_not_save` product only).
 - 2026-11-27: Studio project lines can keep the cart Edit link (design tool updates the same line); chosen options run together on the cart line (site fix in `checkout/extra-cart-code`); re-adding a project already in the cart sums the quantity; remove-line confirm: four `cart` translation keys, removing a line from script by posting the form.
+- 2026-12-21: Hiding options: where Edit goes is set by the design field `cart_edit_url` (pointer to 51). Photo prints: a cut print line stays at orderline quantity 1 (admin cap, cart 422), with the shared-product consequence.

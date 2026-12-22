@@ -2,7 +2,7 @@
 
 **Authority Scope:** How a Pixfizz customer sets up their own AI assistant (Claude) to work on their store: the Pixfizz connector, this knowledge base and the Pixfizz Skills plugin. Customer-facing. Applies to every deployment (Full Pixfizz on Shopper, Full Pixfizz custom, Shopify + Pixfizz, API integration).
 
-_Last updated: 2026-11-27._
+_Last updated: 2026-12-21._
 
 The step-by-step version with copy buttons, the project instructions generator and ready-made prompt packs is **aisetup.pixfizz.com**. This file is the same guide in reference form, so an assistant can answer setup questions from it.
 
@@ -44,7 +44,13 @@ Each part works on its own. Together: the connector does the work, the knowledge
 
 **Undo works on changes, not on creations.** Reverting a change that created a new snippet (for example a child override) answers "Nothing to change: every value already matches the store", and the connector has no snippet delete. To back out a test override, write the parent's value back into it, or delete the override by hand in the admin. *Verified by query, 2026-11-25.*
 
-**No stores listed.** The store has to be switched on for the connector in myPixfizz. If myPixfizz shows a banner asking for your Pixfizz API key, follow it first. If that does not help, open a ticket under Support in myPixfizz.
+**No stores listed, or the store is refused.** First ask the assistant which stores it can access through the Pixfizz connector: that tells you whether the problem is the key or the request. The store has to be switched on for the connector in myPixfizz. If myPixfizz shows a banner asking for your Pixfizz API key, follow it first. If that does not help, open a ticket under Support in myPixfizz.
+
+**Store key and organization key.** A key saved on a store always wins over the organization's key. If the store key's last test failed, the connector refuses that store even when the organization key works, so fix or remove the store key. Without a store key, the organization key is used. The store test reads orders and products, so "Request timed out" can mean the store has many orders and answered slowly, not that the key is wrong. *Verified by reading source, 2026-12-21; the fallback to the organization key is not yet tested live.*
+
+**Product descriptions are not written by the connector.** A change to a product's description reports success but keeps the old text, and the read-back shows a mismatch. Custom fields in the same change are saved. Edit the description in the admin under Product Attributes, then ask the assistant to read the product back. *Verified by query, 2026-12-21.*
+
+**Snippets over 64 KB.** The connector refuses snippet writes over 64 KB. Edit a snippet that large in the admin snippet editor, then ask the assistant to read it back and compare. *Verified by query, 2026-12-17.*
 
 **Rule: connector first, browser last.** A change made through the connector is checked, logged and revertible. A change made by an AI clicking through the admin in a browser is none of those. The assistant should use the browser only for something the connector cannot do, and say so before it does.
 
@@ -105,7 +111,9 @@ In a new conversation inside the project, run the store discovery prompt from ai
 4. Install **Pixfizz Skills** from the list.
 5. Switch on **auto-update** for the Pixfizz marketplace, so new skills arrive on their own.
 
-**Claude Code, in a terminal**
+**Claude Code, in a terminal (optional)**
+
+Skip this if you use the desktop app.
 
 ```
 /plugin marketplace add pixfizz/claude-plugins
@@ -136,6 +144,7 @@ In a new conversation inside the project, run the store discovery prompt from ai
 - **Other assistants.** The knowledge base and the instructions pattern carry over to other AI assistants. The plugin is built for Claude.
 - **The assistant sends admin links instead of making the change.** Name the connector in the request ("Use the Pixfizz connector to ...") and check the project instructions include the connector rules.
 - **An answer does not match your store.** Ask the assistant which knowledge file it used, then raise a ticket in myPixfizz with a screenshot if the file is wrong.
+- **New connector tools do not show up.** A chat that was already open keeps the tool list it started with. Start a new chat after Pixfizz announces new connector tools.
 - **Limits.** Test formulas and code before applying them to a live store. Use real product photos rather than AI drawings of your product. The assistant does not replace Pixfizz support for live incidents.
 
 ---
@@ -143,3 +152,4 @@ In a new conversation inside the project, run the store discovery prompt from ai
 ## Changelog
 - 2026-11-25: New file. Plugin renamed from Pixfizz Storefront to Pixfizz Skills.
 - 2026-11-27: Connector: undo does not remove a snippet the connector created.
+- 2026-12-21: Connector: ask which stores it can access first; store key wins over the organization key and a failed store key test blocks the store; product descriptions are not written by the connector (edit in admin); snippet writes over 64 KB are refused. Claude Code terminal step marked optional. Common questions: new connector tools need a new chat.

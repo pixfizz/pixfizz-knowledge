@@ -2,12 +2,16 @@
 
 _Part of the Pixfizz Tool Settings Reference. How the mount works, what Yes / With care / No mean and how to change a setting safely: `28_TOOL_SETTINGS_REFERENCE.md` sections 1 to 5. Template-level (Shopper) unless a row says otherwise._
 
-_Last updated: 2026-11-24_
+_Last updated: 2026-12-21_
 
 ## Current version
 As recorded on 3 Nov 2026: Status: live, version 2.6.0 (per the release notes; this folder has no CHANGELOG). Replaces Document Uploader and Booklet Uploader on new products. Snippet: `product/uploader`. Mount option: `px_mount`. Prefix: `up_`.
 
+_Notes below mention 2.6.14; release status on the live parent not checked in this update (see the tool CHANGELOG)._
+
 *Not re-checked on 24 Nov 2026.*
+
+**Prints mode, from 2.6.14.** Crop to fill crops from the PDF's trim box plus 1/8 in bleed. Up to 2.6.13 it fitted the whole PDF page into the print area, so a customer PDF with crop marks and a slug printed shrunk (about 96%) and the cut showed the slug. A prints card with `"print_file": "one_up"` makes the print file one page per face (`33_PX_RATES_PRICE_CARDS.md`). *Verified by reading source and by a test order, 2026-12-16.*
 
 ## Settings
 
@@ -59,3 +63,4 @@ Things that are not set here
 ## Changelog
 
 - 2026-11-24: Page created from `28_TOOL_SETTINGS_REFERENCE.md` section 6 (one page per tool). Current version and changes since 3 Nov added from the tool source and CHANGELOG.
+- 2026-12-21: Prints mode 2.6.14: Crop to fill uses the trim box plus bleed; `print_file: "one_up"` pointer.

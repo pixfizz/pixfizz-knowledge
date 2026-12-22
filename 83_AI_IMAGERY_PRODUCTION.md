@@ -2,7 +2,7 @@
 
 **Authority Scope:** Guidance for producing AI-generated marketing imagery and video to support a Pixfizz storefront, using Higgsfield AI. This file documents a third-party tool and general production practice. Nothing in it changes Pixfizz CMS, Shopper, or Shopify integration behavior. Vendor capabilities change frequently and are tagged as such.
 
-_Last updated: 2026-11-27_
+_Last updated: 2026-12-21_
 
 ---
 
@@ -104,6 +104,13 @@ The reason this is worth stating rather than deciding case by case: preview-only
 ### A6. Never pass off a generated room or lab as the client's premises `[RULE]`
 
 Do not use a generated image of a whole room, shop or lab as a storefront hero or section image for a real business. It reads as the client's premises, it can show equipment the client does not own, and customers who know the shop see that it is fake. Use close-ups that are not location-specific instead: film strips, hands, prints, materials, textures. The same test applies to copy: do not claim "everything done in-house" when some lines are outsourced. *Confirmed by Pixfizz, 2026-09-25.*
+
+Labs and production spaces are never shown at all, even as a close-up or a mood shot: a generated lab interior reads as "this is our lab". *Confirmed by Pixfizz, 2026-12-16.*
+
+- No lab rooms, darkrooms, drying lines, film processors, light tables, chemistry shelves, printers, or staff "at work" in a workplace.
+- People or hands holding a print, a book or a product: plain seamless backdrop or a neutral home surface only, with nothing behind them that suggests a workplace.
+- Lifestyle still lifes (a table with film rolls and prints, a home wall) are fine.
+- A1 still applies: no visible edge treatment, paper texture, finish or mounting on any generated print.
 
 This does not conflict with A5: a preview-only room scene behind the customer's own product is a product visualization, not a claim about where the business is.
 
@@ -605,3 +612,4 @@ Suggested delivery: a short setup walkthrough on `help.pixfizz.com` covering sub
 - 2026-11-13: Part F: start generated product imagery from the real product preview, state real scale, nb2 with an input image defaults to edit mode.
 - 2026-11-21: B12 explicit generate mode with one or two references returns native 4K (corrects the edit-mode size as a general limit), remaster and style-family prompts; transparent print art by matting a white and black pair, white-only matte for colored flowers; recolor plates from one blank; wall art library pieces edge to edge (per-side trim, edge check, sets as separate full-bleed panels, ellipse check, geometry drawn in code, gallery wrap for light art).
 - 2026-11-27: B12 tall product art (Nano Banana 2 at 1:4, art without type and the scale laid on in mm, growth chart scale starts above the floor, tall wall scenes calibrated from a door).
+- 2026-12-21: A6: labs and production spaces are never shown (no lab rooms, darkrooms, drying lines, processors, light tables, printers or staff at work; people holding products on a plain backdrop or home surface only; lifestyle still lifes fine).

@@ -2,7 +2,7 @@
 
 **Authority Scope:** Customer-facing Q&A grounded in platform truth (files 10–32, 60). Covers Full Pixfizz / Shopper and Shopify + Pixfizz deployments. Not a developer reference — answers are written for store owners and operators.
 
-_Last updated: 2026-11-27_
+_Last updated: 2026-12-21_
 
 ---
 
@@ -84,6 +84,13 @@ Multiple Product Attributes can share the same Template (e.g. metal prints and a
 
 ---
 
+**Q: Some shared templates are labelled "Not For Use". What are they?**
+_Applies to: All_
+
+That is Pixfizz's own label for older templates in the shared catalog. You can delete them from your store. If you need the same product, copy the description and price from one of your own products. *Confirmed by Pixfizz, 2026-12-21.*
+
+---
+
 **Q: What's the difference between a design product and a static product?**
 _Applies to: All_
 
@@ -155,6 +162,13 @@ _Applies to: All_
 The design tool can display a resolution warning when an uploaded image is below the minimum DPI required for quality output. Whether this warning appears depends on your Design Tool Configuration. Customers can still proceed with a low-resolution image, so it's worth communicating minimum image requirements in your product descriptions or FAQs.
 
 Relatedly, uploading **CMYK JPEGs** (for example to business-card products) can cause print-quality problems, because the design tool and previews are built around RGB/sRGB. Advise customers to upload **sRGB** images and reserve any CMYK conversion for the fulfillment transformation step.
+
+---
+
+**Q: Can customers upload a PDF instead of a photo?**
+_Applies to: Full Pixfizz_
+
+Yes, for a one-page PDF: it becomes an image at 300 dpi that can be cropped and goes into the project and the production file. A PDF with more than one page uses page 1 only, with no warning, so a two-sided item needs one PDF per side. *Verified by query, 2026-12-17.*
 
 ---
 
@@ -366,6 +380,13 @@ Marking an order as "Canceled" in the admin is **not sufficient** on its own to 
 
 ---
 
+**Q: Why does the admin order page show options with a 0, or options the customer never chose?**
+_Applies to: Full Pixfizz_
+
+The admin order page lists every variant of the product, including number options left at 0 and options hidden from the cart. They are not ordered items. Order emails built on the email kit leave them out. See `22_OPTION_VARIANT_RENDERING.md`. *Verified by query, 2026-12-17.*
+
+---
+
 ## Section 8 — Storefront & Site Management (Full Pixfizz / Shopper)
 
 **Q: Where do I make changes to my homepage?**
@@ -512,7 +533,7 @@ cost at least one debugging session that started somewhere else.
 ## Section 12 — Design Templates
 
 **Why did part of my design not print?**
-A placeholder the customer never edits is left out of production on purpose: the platform treats it as something that was meant to be replaced. If something must always print, it must not be a placeholder. The same rule is used deliberately to show a guide in the editor that never prints (`17_DESIGN_TOOL.md` § Show in the Editor, Never Print).
+A placeholder the customer never edits is left out of production on purpose: the platform treats it as something that was meant to be replaced. This only applies to an image frame marked `placeholder="true"`; a sample photo in a frame without it is real content and prints (`19_XML_TEMPLATE_REFERENCE.md`). If something must always print, it must not be a placeholder. The same rule is used deliberately to show a guide in the editor that never prints (`17_DESIGN_TOOL.md` § Show in the Editor, Never Print).
 
 **How do I make something print that the customer never sees, like cut marks?**
 Put it on a PDF layer with `visibility="fulfillment"` in the template's XML definition (`19_XML_TEMPLATE_REFERENCE.md` § PDF Layers in Practice).
@@ -535,3 +556,4 @@ Not by a setting. It may be possible with inline pages but there is no confirmed
 - 2026-10-06: Section 5: tax cannot be set per product. Section 11: five silent failures (imported option hidden by string "false", non-atomic template import, folded scalar in a generated archive, blank empty top-level collection page, Shopify My Projects loader hang). Section 7: CORRECTED the Fulfilled status meaning (internal production status, not delivered).
 - 2026-10-09: Section 3: iPhone and iPad uploads show no progress indicator.
 - 2026-11-27: Section 8: moving a Life Event List to another account (change the account email; sharing a project does not move it).
+- 2026-12-21: Section 2: "Not For Use" shared templates. Section 3: one-page PDF uploads work, multi-page uses page 1. Section 7: 0 and hidden options on the admin order page. Section 12: unedited placeholders are left out only when the frame is marked `placeholder="true"`.

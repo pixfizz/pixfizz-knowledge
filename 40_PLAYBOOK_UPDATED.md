@@ -2,7 +2,7 @@
 
 **Authority Scope:** Operational reasoning and troubleshooting guidance.
 
-*Last updated: 2026-11-27*
+*Last updated: 2026-12-21*
 
 ------------------------------------------------------------------------
 
@@ -1053,6 +1053,46 @@ collapse them for the lab's view is **pending confirmation** — it was asked an
 
 **Check:** read the product's `print_product_id` and open `admin/print_theme/product/<id>`; compare with a working size. **Fix:** relink the product to the right template on its admin page and re-test the add to cart. Changing the template's maximum cut print quantity does nothing. *Verified on a client site, 2026-11-30.*
 
+## Edit in the Cart Opens the Wrong View: Check `cart_edit_url`
+
+A saved design-tool project reopens in the options form, or an options product opens the design tool. The product's Design custom field `cart_edit_url` decides where Edit goes (`project-edit` or `editor`); the field definition is not on Shopper 24 children by default (`51_CUSTOM_FIELDS_REFERENCE.md`).
+
+## A Customer Received Identical Items Several Times: Check `book_id` on Each Line
+
+Several order lines can point at the same project. Read `book_id` on every line before reprinting or refunding (`32_ORDER_LIFECYCLE.md`).
+
+## A Lab Reads a "0" Line on the Admin Order Page as Ordered
+
+The admin order page prints every variant, including 0-quantity and hidden ones; the order emails do not (`22_OPTION_VARIANT_RENDERING.md`).
+
+## A Custom Field Write Answers 200 but Nothing Is Saved
+
+Check, in order: the key is not a declared public custom field (shoppers can only write public fields; an admin account is exempt, so test as a guest), the admin API body is missing its wrapper, or a multitext field was sent a plain string (`61_PIXFIZZ_API.md`).
+
+## Quantity Stays at 1 on a Cut Print Product
+
+A product whose template has Cut Print ticked cannot take a quantity above 1 (December 2026 behavior; `20_SHOPPER_CART_RULES.md`, `61_PIXFIZZ_API.md` § 4).
+
+## A Product Description Change Through the AI Connector Did Not Save
+
+The connector does not write descriptions; edit in the admin (`75_AI_ASSISTANT_SETUP.md`).
+
+## The Template's Sample Photo Printed
+
+The sample image frame has no `placeholder="true"`, so the sample counts as real content (`19_XML_TEMPLATE_REFERENCE.md`).
+
+## A Long Name Prints on Two Lines but Fits on Screen
+
+Text with `shrink="true"` wraps at spaces before it shrinks (`19_XML_TEMPLATE_REFERENCE.md`, `26_CUSTOM_DESIGN_TOOLS.md`).
+
+## Only the First Page of an Uploaded PDF Was Used
+
+A multi-page PDF in a photo upload uses page 1 only, with no warning. Ask for one PDF per side (`26_CUSTOM_DESIGN_TOOLS.md`).
+
+## The White Border Chosen by the Customer Is Missing From the Production File
+
+Pixfizz does not add white borders by itself; a border option needs an element substitution or a shrunken image frame (`31_FULFILLMENT_ENGINE.md`).
+
 ## Changelog
 - 2026-03-21: Initial content from platform documentation export.
 - 2026-04-23: Added CSS snippet logs diagnostic note, password reset Liquid deprecation pattern, fulfillment template DPI failure, URL reserved parameter 404 gotcha, Stripe pending-without-payment issue, FTP original files intermittent failure.
@@ -1081,3 +1121,4 @@ collapse them for the lab's view is **pending confirmation** — it was asked an
 - 2026-11-30: iOS picker wait: nothing drawn by the page is visible, the notice screen is left on tap, when the notice shows; no spinner on iPhone.
 - 2026-12-11: New § A Lab Cannot Edit a Shared Template: It Needs Its Own Copy (copy, unpublish the shared originals, republish; a copy stops inheriting updates; MSP and own sets are separate templates per size and orientation; `is_group` pending).
 - 2026-12-11: New § one print size cannot be added to the cart: product linked to a missing template.
+- 2026-12-21: Ten symptom pointers: cart Edit opens the wrong view (`cart_edit_url`), identical items on one order (`book_id`), 0 lines on the admin order page, custom field write saves nothing, cut print quantity stuck at 1, connector does not save descriptions, template sample photo printed, long name wraps in print, multi-page PDF uses page 1, white border missing in production.
