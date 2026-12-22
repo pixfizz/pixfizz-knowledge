@@ -2,7 +2,7 @@
 
 **Authority Scope:** Shopify + Pixfizz integration architecture, snippets, metafields, cart page, and order sync.
 
-_Last updated: 2026-11-27_
+_Last updated: 2026-12-22_
 
 ---
 
@@ -64,6 +64,8 @@ Internally there are two master Shopify CMS sites: a **staging** master used to 
 | Pixfizz Static Product Code | `pixfizz.static_product_code` | Single line text | Variant-level override. Takes precedence over product-level value, same pattern as `product_sku`. |
 
 **Creating the definitions in the Shopify admin (2026 UI).** The metafield definition form fills the namespace and key as `custom.<name>` and shows it under the Name field; click that line to edit it to `pixfizz.<key>`. A definition left in `custom` is never read by the integration. *Verified in a client store's admin, 2026-11-04.*
+
+**Validation rule for `pixfizz.integration_type`.** Use `^(editor|options-to-editor|options-to-cart|photo-prints)$`. The rule published on the help page until December 2026 has no brackets, so `^` and `$` apply only to the first and last value and a wrong value such as `editor2` is accepted. *Verified by test of the expression, 2026-12-22.*
 
 ### SKU Precedence Rule
 
@@ -185,6 +187,10 @@ Five snippets must be created in the Shopify theme. All are referenced by `{% re
   Pixfizz.Shopify.launchProduct(...)
 {%- endif -%}
 ```
+The current snippet also passes `parameters.quantity`, and `parameters.draft` when it is rendered with `draft: true` (Buy Now, Personalize Later, `62_SHOPIFY_BUY_NOW_PERSONALIZE_LATER.md`). An older copy has neither.
+
+**Addons can leak between variants.** The published snippet copies the product's addon list with `Object.assign({}, product_option_addons)`, which shares the inner lists. When a variant has its own addon for an option type the product also uses, that value then applies to every variant. Use `JSON.parse(JSON.stringify(product_option_addons))`. *Verified by test, 2026-12-22.*
+
 Keep the store's existing `launchProduct` arguments in the `else` branch. Template-level for the integration (store theme snippet). *Verified, 2026-11-06 (customer confirmed the fix).*
 
 ---
@@ -195,7 +201,7 @@ Keep the store's existing `launchProduct` arguments in the `else` branch. Templa
 
 **Usage in cart template** (placed immediately after the `<img>` element inside `cart-item__image-container`):
 ```liquid
-{% render 'pixfizz-orderline-preview-handler', item: item, width: 300 %}
+{% render 'pixfizz-orderline-preview-handler', item: item, width: 600 %}
 ```
 
 **Parameters:**
@@ -219,9 +225,16 @@ onclick="{% render 'pixfizz-edit-orderline-handler', item: item %}"
 
 **Only rendered when** `item.properties._pixfizz_project_id` is present.
 
-**What it does:**
-- For `photo-prints` integration type: calls `Pixfizz.Shopify.launchPhotoPrints(parameters)`
-- For all other types: calls `Pixfizz.Shopify.launchProduct(...)` — re-opens the same editor flow with the existing project
+**What it does:** calls `Pixfizz.Shopify.launchProject(project_id, parameters, options)`.
+- `project_id` is `item.properties._pixfizz_project_id`.
+- `parameters` carries `cart: 't'`, `line_item_key`, `quantity`, `page_addon` and `option_addons`, so the existing cart line is updated.
+- `options` is `{push_state: false, design_tool: false}` for `options-to-cart` (opens the options window) and `{push_state: true, design_tool: true}` for the other types (opens the editor).
+
+**It must not call `launchProduct`.** That starts a new project, so the customer's work looks lost. The help page showed the launch handler under this snippet's name (reported by May 2026, a corrected draft was written in December 2026), so a store installed from it can have the wrong code. Check: the snippet must contain `launchProject(`.
+
+**Photo prints: open point.** The photo prints update of September 2025 also changed this snippet. That newer version is in store themes but not in the docs, so what it calls for `photo-prints` is not recorded here. Do not overwrite a working copy on a store that sells photo prints.
+
+Template-level for the integration (store theme snippet). *Verified by reading source (internal install page) and by running the printed code against a stub, 2026-12-22. Not run on a live store.*
 
 ---
 
@@ -247,6 +260,8 @@ onclick="{% render 'pixfizz-orderline-quantity-handler', item: item, cart: cart,
 - Uses `event.stopImmediatePropagation()` + `__pixfizz_addons_handled` flag to prevent double-firing
 - When deleting: updates all quantities to 0 then reloads the page (native handler not reliable for deletions)
 - Uses `fetch('/cart/update.js')` to apply all quantity changes in a single request
+
+**Cart drawer:** the published snippet looks for `event.target.closest('cart-items')`. Dawn's drawer uses `cart-drawer-items`, so there the lookup finds nothing and the change stops with an error. In the drawer use `closest('cart-items, cart-drawer-items')`. *Verified by reading Dawn 15.3.0 source and by test, 2026-12-22. Not run on a live store.*
 
 **Critical:** This handler must be present on every part of the UI that can modify or delete orderlines — not just the main cart page. In the drawer cart, on quick-buy, etc., the same handlers need to be applied.
 
@@ -342,7 +357,7 @@ style="z-index:1;"
 
 **3. Project preview replacement**
 ```liquid
-{% render 'pixfizz-orderline-preview-handler', item: item, width: 300 %}
+{% render 'pixfizz-orderline-preview-handler', item: item, width: 600 %}
 ```
 Placed immediately after the `<img>` tag, inside `cart-item__image-container`.
 
@@ -401,9 +416,8 @@ four ways:
 1. Edit-design handler. On Focal, re-entering an existing project opens the
    project-edit modal via `openModal` with a `?project_id=` query parameter.
    Calling `launchProduct` on this theme starts a NEW project instead of editing
-   the existing one. (Observed on a live Focal site. Confirm with Pixfizz support whether
-   this should also replace `launchProduct` in the standard edit-orderline
-   snippet, or stays Focal-only.)
+   the existing one. (Observed on a live Focal site. This is not Focal-only: the standard
+   edit snippet calls `launchProject`, never `launchProduct`, see § 5.)
 2. Preview image CSS. Focal's `.aspect-ratio img` rule uses absolute positioning,
    which hides the swapped-in preview. Scope an override under the line item image
    wrapper (`.line-item__image-wrapper`) to restore it.
@@ -448,7 +462,7 @@ glue and must not be removed.
 ### Payment webhook (required)
 - **Event:** Order payment
 - **Format:** JSON
-- **URL:** `https://<pixfizz-host>/webhooks/shopify/orders`
+- **URL:** not settled, see the note below
 - **Effect:** Pixfizz marks the order as "Confirmed"
 
 ### Fulfillment webhook (optional)
@@ -456,6 +470,8 @@ glue and must not be removed.
 - **Format:** JSON
 - **URL:** Same endpoint pattern
 - **Effect:** Pixfizz marks the order as "Shipped"
+
+> **Webhook address: two versions, waiting for the core developer.** This file used to give `https://<pixfizz-host>/webhooks/shopify/orders`. The help page and the internal install page give `/custom/shopify/create_order` for payment and `/custom/shopify/update_order?order[status]=S` for fulfillment. No source was found for the first one. Do not change a store that receives orders. For a new store, use the help page addresses and prove them with a paid test order. *Checked 2026-12-22.*
 
 ### Webhook signing secret
 After creating the webhook in Shopify (Settings → Notifications), copy the signing secret shown under the callback URL and paste it into the Pixfizz superadmin panel under Website → API Settings → Shopify Signing Secret.
@@ -1082,3 +1098,4 @@ Variant-value image swatches in the Shopify modal take the image's natural width
 - 2026-11-21: § 6 new subsection: Editor CSS on a Shopify + Pixfizz site (`style/editor.css` route works, edited in admin).
 - 2026-11-27: § 13 read the pickup name from `shopify_shipping_service` on a real order, Assign then Refulfill. § 19 the Personalize window caps `.card img` height; reset it scoped to the tool.
 - 2026-12-11: New § 20: one Pixfizz site per store, static products by API, metafield values as a collaborator, Horizon cart redraws and addon rows, child asset override, draft product preview, duplicate inventory tracking.
+- 2026-12-22: § 5 edit handler corrected (`launchProject`, not `launchProduct`), addon leak between variants, quantity and draft, cart drawer. § 2 validation rule. §§ 5 and 7 preview width 600. § 7a edit note is not Focal-only. § 9 webhook address marked as not settled.
